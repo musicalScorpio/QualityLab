@@ -56,6 +56,9 @@ test("writeReport writes json and markdown", async () => {
     const md = await readFile(files.mdFile, "utf8");
     assert.match(md, /# QualityLab report: demo/);
     assert.match(md, /GET \/users/);
+    const apiSuite = JSON.parse(await readFile(path.join(dir, "suite-api.json"), "utf8"));
+    assert.deepEqual(apiSuite.suites.map((suite) => suite.name), ["api"]);
+    assert.equal(apiSuite.suites[0].checks.length, 2);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
