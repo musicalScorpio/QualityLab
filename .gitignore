@@ -1,0 +1,7 @@
+node_modules/
+.qualitylab/reports/
+.qualitylab/app.json
+playwright-report/
+test-results/
+.DS_Store
+*.log
