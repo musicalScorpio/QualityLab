@@ -259,6 +259,75 @@ async function discoverScreens(root, frontendDir, config) {
   return sortScreens([...found.values()]);
 }
 
+async function detectServers({ root, config, frontendDir, frontendPackage, rootPackage, backendDir, openapi, python }) {
+  if (Array.isArray(config.servers) && config.servers.length) return [];
+  const servers = [];
+
+  if (frontendDir) {
+    const packageData = frontendDir === "." ? rootPackage : frontendPackage;
+    const script = packageData?.scripts?.dev;
+    if (script) {
+      const prefix = frontendDir === "." ? [] : ["--prefix", frontendDir];
+      const env = {};
+      const apiURL = config.api?.baseURL;
+      if (apiURL) env.VITE_API_BASE_URL = apiURL;
+      servers.push({
+        name: "web",
+        command: ["npm", ...prefix, "run", "dev", "--", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
+        url: "http://127.0.0.1:5173",
+        env,
+        timeoutMs: 120000,
+      });
+    }
+  }
+
+  if (backendDir && (python.framework === "fastapi" || openapi.url)) {
+    const modules = [
+      "backend.main",
+      "backend.app",
+      "app.main",
+      "app.app",
+      "main",
+      "app",
+    ];
+    let module = null;
+    for (const candidate of modules) {
+      const file = path.join(root, `${candidate.replaceAll(".", "/")}.py`);
+      const text = await readTextIfExists(file);
+      if (text && text.includes("FastAPI(")) {
+        module = candidate;
+        break;
+      }
+    }
+    if (module) {
+      let python = "python3";
+      for (const candidate of [".venv/bin/python", "backend/.venv/bin/python", "venv/bin/python"]) {
+        if (await fileExists(path.join(root, candidate))) {
+          python = path.join(root, candidate);
+          break;
+        }
+      }
+      const url = openapi.url || "http://127.0.0.1:8000/openapi.json";
+      const port = (() => {
+        try {
+          return new URL(url).port || "8000";
+        } catch {
+          return "8000";
+        }
+      })();
+      servers.push({
+        name: "api",
+        command: [python, "-m", "uvicorn", `${module}:app`, "--host", "127.0.0.1", "--port", port],
+        url,
+        env: { PYTHONPATH: root },
+        timeoutMs: 120000,
+      });
+    }
+  }
+
+  return servers;
+}
+
 function detectSurfaces({ frontendDir, openapi, python, rootPackage }) {
   const surfaces = new Set();
   const dependencies = packageDependencies(rootPackage);
@@ -308,11 +377,31 @@ export async function discoverApp(projectDir, config) {
     : [];
   for (const surface of declaredSurfaces) surfaces.add(surface);
 
-  if (surfaces.has("web_ui") && !config.web?.baseURL) {
+  const servers = await detectServers({
+    root,
+    config,
+    frontendDir,
+    frontendPackage,
+    rootPackage,
+    backendDir,
+    openapi,
+    python,
+  });
+  const webServer = servers.find((server) => server.name === "web");
+  const apiServer = servers.find((server) => server.name === "api");
+  const webBaseURL = config.web?.baseURL || webServer?.url || null;
+  const apiBaseURL =
+    config.api?.baseURL ||
+    (apiServer?.url ? apiServer.url.replace(/\/openapi\.json$/, "") : null);
+
+  if (surfaces.has("web_ui") && !webBaseURL) {
     warnings.push("web.baseURL is not set; UI suites will fail until it is configured");
   }
-  if (surfaces.has("rest_api") && !config.api?.baseURL && !openapi.file) {
+  if (surfaces.has("rest_api") && !apiBaseURL && !openapi.file) {
     warnings.push("api.baseURL is not set; API suites will fail until it is configured");
+  }
+  if (servers.length) {
+    warnings.push(`auto-start servers: ${servers.map((server) => server.name).join(", ")}`);
   }
 
   const dynamicScreens = screens.filter((screen) => screen.dynamic);
@@ -333,17 +422,18 @@ export async function discoverApp(projectDir, config) {
       backend: python.framework || null,
     },
     web: {
-      baseURL: config.web?.baseURL || null,
+      baseURL: webBaseURL,
       frontendDir,
       screens,
       maxPages: config.web?.maxPages ?? 25,
     },
     api: {
-      baseURL: config.api?.baseURL || null,
+      baseURL: apiBaseURL,
       openapiFile: openapi.file || null,
       openapiUrl: openapi.url || null,
       operations,
     },
+    servers,
     warnings,
   };
 }

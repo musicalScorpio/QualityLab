@@ -1,3 +1,4 @@
+import { ensureOperations } from "../operations.js";
 import { fillPath, truncate } from "../util.js";
 import { fail, runCheck, skip } from "./helpers.js";
 
@@ -8,10 +9,12 @@ export async function fuzzingSuite(ctx) {
   if (!manifest.surfaces.includes("rest_api")) {
     return [skip("fuzzing surface", "rest_api is not declared")];
   }
-  const operations = (manifest.api.operations || []).slice(
-    0,
-    config.fuzz?.maxOperations ?? 10,
-  );
+  let operations;
+  try {
+    operations = (await ensureOperations(ctx)).slice(0, config.fuzz?.maxOperations ?? 10);
+  } catch (error) {
+    return [fail("fuzzing discovery", error.message)];
+  }
   if (!operations.length) {
     return [skip("fuzzing operations", "no OpenAPI operations discovered")];
   }

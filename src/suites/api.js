@@ -1,4 +1,4 @@
-import { parseOperations } from "../discover.js";
+import { ensureOperations } from "../operations.js";
 import { fillPath, truncate } from "../util.js";
 import { ok, runCheck, skip } from "./helpers.js";
 
@@ -33,11 +33,7 @@ export async function apiSuite(ctx) {
   if (!operations.length && manifest.api.openapiUrl) {
     checks.push(
       await runCheck("openapi discovery", async () => {
-        const response = await http.request("GET", manifest.api.openapiUrl);
-        if (response.status >= 400) {
-          throw new Error(`GET ${manifest.api.openapiUrl} -> HTTP ${response.status}`);
-        }
-        operations = parseOperations(response.json);
+        operations = await ensureOperations(ctx);
         if (!operations.length) throw new Error("OpenAPI document has no operations");
         return `${operations.length} operations`;
       }),

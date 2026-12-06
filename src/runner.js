@@ -2,6 +2,7 @@ import { resolveReportDir } from "./config.js";
 import { openBrowser } from "./browser.js";
 import { createHttpClient, resolveAuth } from "./http.js";
 import { getManifest } from "./manifest.js";
+import { startServers } from "./servers.js";
 import { SUITES } from "./suites/index.js";
 import { statusOf, summarize, writeReport } from "./report.js";
 import { truncate } from "./util.js";
@@ -57,12 +58,17 @@ async function buildContext({ config, manifest, log }) {
 }
 
 export async function runQuality({ projectDir, config, manifest, suiteNames, log = () => {} }) {
+  config.web.baseURL = config.web.baseURL || manifest.web?.baseURL || null;
+  config.api.baseURL = config.api.baseURL || manifest.api?.baseURL || null;
+  config.servers = Array.isArray(config.servers) && config.servers.length ? config.servers : manifest.servers || [];
+
   const selected = SUITES.filter((suite) => suiteNames.includes(suite.name));
   const unknown = suiteNames.filter((name) => !SUITES.some((suite) => suite.name === name));
   if (unknown.length) {
     throw new Error(`Unknown suite(s): ${unknown.join(", ")}. Use "list" to see suites.`);
   }
 
+  const servers = await startServers(config, manifest.root, log);
   const ctx = await buildContext({ config, manifest, log });
   const startedAt = Date.now();
   const results = [];
@@ -93,6 +99,7 @@ export async function runQuality({ projectDir, config, manifest, suiteNames, log
     }
   } finally {
     await ctx.close().catch(() => {});
+    await servers.stop().catch(() => {});
   }
 
   const finishedAt = new Date().toISOString();
@@ -110,6 +117,7 @@ export async function runQuality({ projectDir, config, manifest, suiteNames, log
       operations: manifest.api?.operations?.length ?? 0,
       warnings: manifest.warnings ?? [],
     },
+    servers: servers.names,
     suites: results,
   };
 

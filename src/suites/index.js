@@ -4,6 +4,7 @@ import { apiSuite } from "./api.js";
 import { e2eSuite } from "./e2e.js";
 import { fuzzingSuite } from "./fuzzing.js";
 import { uiSuite } from "./ui.js";
+import { visualSuite } from "./visual.js";
 
 export const SUITES = [
   {
@@ -40,6 +41,13 @@ export const SUITES = [
     requires: "rest_api",
     usesBrowser: false,
     run: fuzzingSuite,
+  },
+  {
+    name: "visual",
+    description: "Compare every screen against Playwright snapshots",
+    requires: "web_ui",
+    usesBrowser: true,
+    run: visualSuite,
   },
   {
     name: "adversarial",

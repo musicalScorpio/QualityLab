@@ -1,3 +1,4 @@
+import { ensureOperations } from "../operations.js";
 import { fillPath, truncate } from "../util.js";
 import { fail, runCheck, skip } from "./helpers.js";
 
@@ -40,10 +41,12 @@ async function apiChecks(ctx) {
   if (!manifest.surfaces.includes("rest_api")) {
     return [skip("adversarial api", "rest_api is not declared")];
   }
-  const operations = (manifest.api.operations || []).slice(
-    0,
-    config.adversarial?.maxOperations ?? 20,
-  );
+  let operations;
+  try {
+    operations = (await ensureOperations(ctx)).slice(0, config.adversarial?.maxOperations ?? 20);
+  } catch (error) {
+    return [fail("adversarial discovery", error.message)];
+  }
   if (!operations.length) {
     return [skip("adversarial operations", "no OpenAPI operations discovered")];
   }

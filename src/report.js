@@ -82,5 +82,11 @@ export async function writeReport(reportDir, result) {
   const mdFile = path.join(reportDir, "report.md");
   await writeFile(jsonFile, `${JSON.stringify(result, null, 2)}\n`, "utf8");
   await writeFile(mdFile, markdown(result), "utf8");
+  // Per-suite history so a later single-suite run does not erase the evidence
+  // needed by other factory gates (for example the accessibility contract).
+  for (const suite of result.suites) {
+    const suiteFile = path.join(reportDir, `suite-${suite.name}.json`);
+    await writeFile(suiteFile, `${JSON.stringify({ ...result, suites: [suite] }, null, 2)}\n`, "utf8");
+  }
   return { jsonFile, mdFile };
 }

@@ -31,9 +31,16 @@ export const DEFAULT_CONFIG = {
     tags: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
     failOn: "any",
   },
+  visual: {
+    baselineDir: ".qualitylab/visual-baselines",
+    maxDiffPixelRatio: 0.01,
+    threshold: 0.1,
+    maskSelectors: [],
+  },
   adversarial: {
     maxScreens: 10,
   },
+  servers: [],
   report: {
     dir: ".qualitylab/reports",
   },
