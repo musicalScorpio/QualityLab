@@ -5,3 +5,10 @@ test-results/
 .DS_Store
 .idea/
 *.log
+
+# Local environment overrides and provider sign-in files.
+.env
+.env.*
+.codex/auth.json
+.opencode/auth.json
+.claude/.credentials.json
