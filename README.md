@@ -1,8 +1,15 @@
 # QualityLab
 
-QualityLab is an automated application-quality platform. Point it at a running website or API, optionally provide its source tree, and it discovers the application, builds a risk model, generates a test plan, executes applicable test engines, records reproducible findings, and exposes the complete run history through SQLite and a REST API.
+QualityLab is an agentic testing platform that builds a model of how an application works, then writes and runs automated tests against it. Start with a running website, a REST API, or a source checkout. Add user stories, acceptance criteria, or an OpenAPI specification to establish what the application is expected to do.
 
-QualityLab never treats a required skipped test as a pass. Authentication failures are fatal, destructive remote testing is denied by default, and every result is tied to a sortable run ID, source revision, configuration hash, seed, timestamp, tool evidence, and artifact hash.
+## How QualityLab turns architecture into tests
+
+1. **Discover the application.** The intake agent asks about the environment, available source, requirements, roles, and workflow boundaries. Discovery maps browser routes, controls, and state transitions, inventories API operations, and incorporates approved source signals when available. The application model records observed behavior, assumptions, and gaps.
+2. **Choose coverage.** The reasoning layer uses that model to select suites and prioritize important workflows. A browser-only target can exercise authenticated journeys, accessibility, and input boundaries. An API contract adds schema, error, and pagination checks. Source access can add native tests, static analysis, and a configured mutation engine.
+3. **Generate and execute tests.** Codex is the default generation harness. It proposes test steps and assertions grounded in discovery and requirements. QualityLab validates the generated cases and runs them with deterministic engines such as Playwright, axe, and API schema validators. Journey checkpoints verify outcomes across pages, including state changes and values calculated from earlier observations.
+4. **Report and refine.** The agent can target uncovered requirements with follow-up cases. Each run records findings, screenshots and traces when enabled, and blocked checks. Run history is queryable through SQLite and the REST API. External defect lists are reserved for evaluation after execution.
+
+See the [architecture and run sequence](docs/ARCHITECTURE.md) for the agent roles, handoffs, and evidence model.
 
 ## Requirements
 
@@ -219,7 +226,7 @@ Example:
 }
 ```
 
-Install and authorize only the tools appropriate to the target and environment. ZAP/Nuclei and load tests still obey QualityLab's host, mutation, destructive-action, timeout, and operator-scope controls.
+Install only the tools appropriate to the target and environment. Configure external load tools with the approved target, request rate, and duration. QualityLab applies the adapter's timeout and captures its exit status and output.
 
 ### Agentic execution and screenshot evidence
 
