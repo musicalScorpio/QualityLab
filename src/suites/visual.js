@@ -74,8 +74,12 @@ export async function visualSuite(ctx) {
       const file = path.join(baselineDir, `${slug(screen.path)}.png`);
       const baseline = await readPng(file);
       if (!baseline) {
-        await writeFile(file, image);
-        checks.push(ok(name, `baseline created at ${path.relative(manifest.root, file)}`));
+        if (settings.updateBaselines === true) {
+          await writeFile(file, image);
+          checks.push(ok(name, `baseline explicitly created at ${path.relative(manifest.root, file)}`));
+        } else {
+          checks.push(fail(name, `baseline missing at ${path.relative(manifest.root, file)}; rerun with visual.updateBaselines=true only in an authorized baseline-generation workflow`));
+        }
         continue;
       }
       const current = PNG.sync.read(image);

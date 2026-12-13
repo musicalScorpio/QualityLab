@@ -1,145 +1,85 @@
 import { ensureOperations } from "../operations.js";
-import { fillPath, truncate } from "../util.js";
+import { pathFor, queryFor } from "./api.js";
 import { fail, runCheck, skip } from "./helpers.js";
 
-const PAYLOADS = [
-  "' OR 1=1 --",
-  "<script>alert(1)</script>",
-  "../../../../etc/passwd",
-  "\x00",
-  "A".repeat(4096),
-  "%00",
-  "${jndi:ldap://127.0.0.1/a}",
-  "{{7*7}}",
-  "\u202e\u0000",
-  "'; DROP TABLE records; --",
-];
+const READ_METHODS = new Set(["GET", "HEAD"]);
+const SENSITIVE_INPUT = /authorization|credential|password|cookie|token|secret|api[-_]?key/i;
+const UNEXPECTED_TEXT = "QualityLab example — café & 雪";
+const INTERNAL_ERROR = /traceback \(most recent call last\)|fatal error:|stack trace:|sql syntax/i;
 
-const HEADERS = {
-  "X-Forwarded-For": "127.0.0.1' OR '1'='1",
-  "X-Original-URL": "/admin",
-  "X-HTTP-Method-Override": "DELETE",
-  "User-Agent": "A".repeat(4096),
-};
-
-const WRITE_METHODS = new Set(["POST", "PUT", "PATCH"]);
-const LEAKS = [
-  "traceback (most recent call last)",
-  "sqlite3.",
-  "psycopg",
-  "secret_key",
-  "password_hash",
-];
-
-function leaks(text) {
-  const body = String(text || "").toLowerCase();
-  return LEAKS.filter((marker) => body.includes(marker));
+function negativeQueries(operation) {
+  const query = queryFor(operation);
+  const candidates = (operation.parameters || []).filter((parameter) =>
+    parameter.in === "query" && parameter.name && !SENSITIVE_INPUT.test(parameter.name));
+  const required = candidates.find((parameter) => parameter.required);
+  const text = candidates.find((parameter) => parameter.schema?.type === "string");
+  const cases = [];
+  if (required) {
+    // Vary one parameter at a time so the response can be attributed to that input.
+    const omitted = { ...query };
+    delete omitted[required.name];
+    cases.push({ name: `missing ${required.name}`, query: omitted });
+  }
+  if (text) cases.push({ name: `unusual text in ${text.name}`, query: { ...query, [text.name]: UNEXPECTED_TEXT } });
+  return cases;
 }
 
 async function apiChecks(ctx) {
-  const { manifest, config, http } = ctx;
-  if (!manifest.surfaces.includes("rest_api")) {
-    return [skip("adversarial api", "rest_api is not declared")];
-  }
   let operations;
   try {
-    operations = (await ensureOperations(ctx)).slice(0, config.adversarial?.maxOperations ?? 20);
+    operations = (await ensureOperations(ctx)).filter(({ method }) => READ_METHODS.has(method));
   } catch (error) {
     return [fail("adversarial discovery", error.message)];
   }
-  if (!operations.length) {
-    return [skip("adversarial operations", "no OpenAPI operations discovered")];
-  }
-
   const checks = [];
-  for (const operation of operations) {
-    for (let index = 0; index < PAYLOADS.length; index += 1) {
-      const payload = PAYLOADS[index];
-      const name = `attack ${operation.method} ${operation.path} [${index + 1}]`;
-      checks.push(
-        await runCheck(name, async () => {
-          const response = await http.request(operation.method, fillPath(operation.path, payload), {
-            query: { q: payload, adversarial: payload },
-            body: WRITE_METHODS.has(operation.method)
-              ? {
-                  q: payload,
-                  value: payload,
-                  name: payload,
-                  title: payload,
-                  subject: payload,
-                  description: payload,
-                  email: payload,
-                  password: payload,
-                  tenant_id: payload,
-                  role: payload,
-                }
-              : undefined,
-            headers: HEADERS,
-            timeoutMs: config.api?.timeoutMs,
-          });
-          if (response.status >= 500) {
-            throw new Error(`HTTP ${response.status}: ${truncate(response.text)}`);
-          }
-          const found = leaks(response.text);
-          if (found.length) throw new Error(`Leaked internals: ${found.join(", ")}`);
-          return `HTTP ${response.status}`;
-        }),
-      );
+  const limit = Number(ctx.config.adversarial?.maxOperations) || operations.length;
+  for (const operation of operations.slice(0, limit)) {
+    const label = `${operation.method} ${operation.path}`;
+    for (const sample of negativeQueries(operation)) {
+      checks.push(await runCheck(`invalid query ${label} · ${sample.name}`, async () => {
+        const response = await ctx.http.request(operation.method, pathFor(operation), {
+          query: sample.query,
+          timeoutMs: ctx.config.api?.timeoutMs,
+        });
+        if (response.status >= 500) throw new Error(`HTTP ${response.status}`);
+        if (INTERNAL_ERROR.test(response.text || "")) throw new Error("The response exposed an internal error.");
+        return `HTTP ${response.status} without an internal error`;
+      }));
     }
   }
-  return checks;
+  return checks.length ? checks : [skip("adversarial API", "No documented query inputs for a read-only misuse check")];
 }
 
-async function uiChecks(ctx) {
-  const { manifest, config, session } = ctx;
-  if (!manifest.surfaces.includes("web_ui")) {
-    return [skip("adversarial ui", "web_ui is not declared")];
-  }
-  if (!session) {
-    return [fail("adversarial ui", "Playwright browser is not available")];
-  }
-
+async function uiChecks({ manifest, config, session }) {
+  if (!session) return [fail("adversarial UI", "Playwright browser is not available")];
   const checks = [];
-  const screens = (manifest.web.screens || []).slice(0, config.adversarial?.maxScreens ?? 10);
-  const timeout = config.web?.timeoutMs ?? 15000;
-
+  const screens = (manifest.web?.screens || []).slice(0, config.adversarial?.maxScreens ?? 10);
+  const origin = new URL(manifest.web.baseURL).origin;
   for (const screen of screens) {
-    for (let index = 0; index < Math.min(PAYLOADS.length, 3); index += 1) {
-      const payload = PAYLOADS[index];
-      const name = `attack screen ${screen.path} [${index + 1}]`;
+    checks.push(await runCheck(`unexpected query value ${screen.path}`, async () => {
+      const url = new URL(screen.resolvedPath || screen.path, origin);
+      if (url.origin !== origin) throw new Error("Screen is outside the web origin");
+      url.searchParams.set("qualitylab", UNEXPECTED_TEXT);
       const page = await session.newPage();
-      const dialogs = [];
-      const pageErrors = [];
-      page.on("dialog", async (dialog) => {
-        dialogs.push(dialog.message());
-        await dialog.dismiss().catch(() => {});
-      });
-      page.on("pageerror", (error) => pageErrors.push(error.message));
-
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
       try {
-        await page.setExtraHTTPHeaders(HEADERS);
-        const separator = screen.resolvedPath.includes("?") ? "&" : "?";
-        const response = await page.goto(
-          `${screen.resolvedPath}${separator}qualitylab=${encodeURIComponent(payload)}`,
-          { waitUntil: "domcontentloaded", timeout },
-        );
-        const status = response ? response.status() : null;
-        if (status !== null && status >= 500) throw new Error(`HTTP ${status}`);
-        if (dialogs.length) throw new Error(`JavaScript dialog fired: ${dialogs.join(", ")}`);
-        if (pageErrors.length) throw new Error(`pageerror: ${pageErrors.join("; ")}`);
-        checks.push({ name, status: "passed", detail: `HTTP ${status}` });
-      } catch (error) {
-        checks.push({ name, status: "failed", detail: error.message });
+        const response = await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: config.web?.timeoutMs ?? 15000 });
+        if (!response || response.status() >= 500) throw new Error(response ? `HTTP ${response.status()}` : "No navigation response");
+        if (errors.length) throw new Error(`Page error: ${errors[0]}`);
+        return `HTTP ${response.status()} without a page error`;
       } finally {
         await page.close().catch(() => {});
       }
-    }
+    }));
   }
-
-  return checks;
+  return checks.length ? checks : [skip("adversarial UI", "No browser screens for a misuse check")];
 }
 
 export async function adversarialSuite(ctx) {
-  const checks = [...(await apiChecks(ctx)), ...(await uiChecks(ctx))];
-  return checks;
+  const { surfaces } = ctx.manifest;
+  const checks = [];
+  if (surfaces.includes("rest_api")) checks.push(...await apiChecks(ctx));
+  if (surfaces.includes("web_ui")) checks.push(...await uiChecks(ctx));
+  return checks.length ? checks : [skip("adversarial surface", "No API or browser surface was discovered")];
 }

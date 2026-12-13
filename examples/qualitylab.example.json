@@ -1,10 +1,10 @@
 {
   "name": "My App",
-  "suites": ["api", "ui", "e2e", "accessibility", "fuzzing", "adversarial"],
+  "profile": "standard",
   "web": {
     "baseURL": "http://127.0.0.1:5173",
     "screens": [],
-    "maxPages": 25,
+    "maxPages": 0,
     "timeoutMs": 15000,
     "headless": true,
     "ignoreConsole": []
@@ -12,7 +12,21 @@
   "api": {
     "baseURL": "http://127.0.0.1:8000",
     "openapi": "/openapi.json",
-    "timeoutMs": 15000
+    "discovery": "auto",
+    "maxOperations": 0,
+    "timeoutMs": 15000,
+    "bestPractices": {
+      "requireOpenApi": true,
+      "requireDocumentationUi": true,
+      "requireVersioning": true,
+      "requireOperationIds": true,
+      "requireErrorResponses": true,
+      "requirePaginationMetadata": true,
+      "maximumPageSize": 100,
+      "maxCollectionOperations": 0,
+      "openapiPaths": [],
+      "documentationPaths": []
+    }
   },
   "fuzz": {
     "runs": 25,
@@ -23,20 +37,182 @@
     "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
     "failOn": "any"
   },
-  "auth": {
-    "login": {
-      "url": "/auth/login",
-      "body": {
-        "email": "user@example.com",
-        "password": "password"
-      },
-      "tokenPath": "token"
+  "mutation": {
+    "command": ["npx", "stryker", "run"],
+    "minimumScore": 80,
+    "scorePattern": "mutation score.*?([0-9]+(?:\\.[0-9]+)?)"
+  },
+  "performance": {
+    "maxNavigationMs": 3000,
+    "maxTransferBytes": 5000000
+  },
+  "compatibility": {
+    "browsers": ["chromium", "firefox", "webkit"],
+    "maxLayoutDifferencePx": 12,
+    "viewports": [
+      { "name": "mobile", "width": 390, "height": 844 },
+      { "name": "tablet", "width": 768, "height": 1024 },
+      { "name": "desktop", "width": 1440, "height": 900 }
+    ]
+  },
+  "evaluation": {
+    "enabled": true,
+    "directory": ".qualitylab/registries",
+    "requireDataset": false,
+    "minimumRecall": null,
+    "failBelowMinimum": false
+  },
+  "generation": {
+    "provider": "codex",
+    "required": false,
+    "fallbackToDeterministic": true,
+    "codex": {
+      "executable": "codex",
+      "model": null,
+      "modelCandidates": [],
+      "maxModelAttempts": 10,
+      "timeoutMs": 900000,
+      "ignoreUserConfig": true
     },
-    "ui": {
-      "storage": {
-        "token": "$token"
-      }
+    "opencode": {
+      "executable": "opencode",
+      "model": null,
+      "timeoutMs": 900000
+    },
+    "claude": {
+      "executable": "claude",
+      "model": null,
+      "timeoutMs": 900000
+    },
+    "pi": {
+      "executable": "pi",
+      "model": null,
+      "timeoutMs": 900000
+    },
+    "selection": null,
+    "command": {
+      "name": "external-harness",
+      "argv": [],
+      "healthcheckArgv": [],
+      "timeoutMs": 900000
     }
+  },
+  "safety": {
+    "allowDestructive": false,
+    "allowDataMutation": false,
+    "allowedHosts": [],
+    "mutationRules": []
+  },
+  "testData": {
+    "setup": null,
+    "cleanup": null
+  },
+  "security": {
+    "scanTests": false,
+    "excludePaths": []
+  },
+  "execution": {
+    "failOnSkipped": true
+  },
+  "evidence": {
+    "screenshots": "focused",
+    "fullPageScreenshots": true,
+    "traces": true
+  },
+  "coverage": {
+    "enforce": false,
+    "minimumPageRatio": 0.8,
+    "minimumControlRatio": 0.8,
+    "minimumApiOperationRatio": 0.8,
+    "minimumRequirementRatio": 0.8,
+    "minimumIdentityRatio": 1,
+    "minimumBrowserRatio": 1,
+    "minimumAssertionExecutionRatio": 0.9,
+    "requireAuthenticatedWhenConfigured": true
+  },
+  "agentic": {
+    "enabled": true,
+    "maxIterations": 2
+  },
+  "intake": {
+    "interactive": true,
+    "requireAnswers": false,
+    "answers": {
+      "environment": "local test environment owned by the application team",
+      "sourceAccess": "source-assisted; source is in this project root",
+      "authorizationScope": "configured localhost targets; no destructive actions"
+    },
+    "interview": {
+      "version": 1,
+      "agent": "intake",
+      "status": "not-started",
+      "startedAt": null,
+      "completedAt": null,
+      "entries": []
+    }
+  },
+  "clarifications": {
+    "interactive": true,
+    "requireAnswers": false,
+    "requireRequirements": false,
+    "answers": {}
+  },
+  "exploration": {
+    "testEveryLink": true,
+    "testEveryButton": true,
+    "maxLinksPerPage": 0,
+    "maxButtonsPerPage": 0,
+    "interactionTimeoutMs": 5000,
+    "settleMs": 250
+  },
+  "e2e": {
+    "startPaths": ["/"],
+    "blockedPaths": ["/logout", "/signout", "/delete", "/reset"]
+  },
+  "gherkin": {
+    "includeGeneratedTests": true,
+    "minimumScenarios": 0
+  },
+  "boundary": {
+    "maxScreens": 12,
+    "maxInputsPerScreen": 12
+  },
+  "authorization": {
+    "identities": [],
+    "cases": []
+  },
+  "adapters": {},
+  "auth": {
+    "version": 1,
+    "defaultIdentity": "customer",
+    "identities": [
+      {
+        "name": "customer",
+        "roles": ["customer"],
+        "browserForm": {
+          "loginPath": "/auth/login",
+          "fields": [
+            { "selector": "[name=email]", "credential": { "env": "QUALITYLAB_CUSTOMER_EMAIL" } },
+            { "selector": "[name=password]", "credential": { "env": "QUALITYLAB_CUSTOMER_PASSWORD" } }
+          ],
+          "submitSelector": "button[type=submit]",
+          "success": { "urlPattern": "/account" }
+        }
+      },
+      {
+        "name": "admin",
+        "roles": ["admin"],
+        "browserForm": {
+          "loginPath": "/admin/login",
+          "fields": [
+            { "selector": "[name=username]", "credential": { "env": "QUALITYLAB_ADMIN_USER" } },
+            { "selector": "[name=password]", "credential": { "env": "QUALITYLAB_ADMIN_PASSWORD" } }
+          ],
+          "submitSelector": "button[type=submit]",
+          "success": { "urlPattern": "/admin" }
+        }
+      }
+    ]
   },
   "report": {
     "dir": ".qualitylab/reports"

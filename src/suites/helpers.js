@@ -1,13 +1,33 @@
-export function ok(name, detail = null) {
-  return { name, status: "passed", detail };
+export function ok(name, detail = null, metadata = {}) {
+  return { ...metadata, name, status: "passed", detail };
 }
 
-export function fail(name, detail = "") {
-  return { name, status: "failed", detail: String(detail ?? "") };
+export function fail(name, detail = "", metadata = {}) {
+  return {
+    ...metadata,
+    name,
+    status: "failed",
+    detail: String(detail ?? ""),
+  };
 }
 
-export function skip(name, detail = null) {
-  return { name, status: "skipped", detail };
+export function skip(name, detail = null, metadata = {}) {
+  return { ...metadata, name, status: "skipped", detail };
+}
+
+const DEFAULT_IGNORED_CONSOLE_SOURCES = [
+  "google-analytics.com",
+  "analytics.google.com",
+  "doubleclick.net",
+];
+
+export function ignoredConsoleError(message, source = "", configuredPatterns = [], network = null) {
+  if (network && /ERR_BLOCKED_BY_CLIENT/.test(message) && /^https?:\/\//i.test(source)) {
+    if (!network.permits(source)) return true;
+  }
+  const value = `${message || ""} ${source || ""}`.toLowerCase();
+  return [...DEFAULT_IGNORED_CONSOLE_SOURCES, ...(configuredPatterns || [])]
+    .some((pattern) => value.includes(String(pattern).toLowerCase()));
 }
 
 export async function runCheck(name, fn) {

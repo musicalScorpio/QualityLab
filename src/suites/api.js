@@ -1,21 +1,34 @@
 import { ensureOperations } from "../operations.js";
+import { operationSafety } from "../safety.js";
 import { fillPath, truncate } from "../util.js";
 import { ok, runCheck, skip } from "./helpers.js";
+import { sampleFromSchema, statusMatches } from "../schema.js";
 
 const WRITE_METHODS = new Set(["POST", "PUT", "PATCH"]);
+const MUTATING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-function queryFor(operation) {
+export function queryFor(operation) {
   const query = {};
   for (const parameter of operation.parameters || []) {
     if (parameter.in === "query" && parameter.name) {
-      query[parameter.name] = "qualitylab";
+      query[parameter.name] = sampleFromSchema(parameter.schema);
     }
   }
   return query;
 }
 
 function bodyFor(operation) {
-  return WRITE_METHODS.has(operation.method) ? {} : undefined;
+  return WRITE_METHODS.has(operation.method) ? sampleFromSchema(operation.requestSchema) : undefined;
+}
+
+export function pathFor(operation) {
+  let output = operation.path;
+  for (const parameter of operation.parameters || []) {
+    if (parameter.in !== "path" || !parameter.name) continue;
+    const value = encodeURIComponent(String(sampleFromSchema(parameter.schema)));
+    output = output.replace(`{${parameter.name}}`, value).replace(`:${parameter.name}`, value);
+  }
+  return fillPath(output, "1");
 }
 
 export async function apiSuite(ctx) {
@@ -32,14 +45,14 @@ export async function apiSuite(ctx) {
 
   if (!operations.length && manifest.api.openapiUrl) {
     checks.push(
-      await runCheck("openapi discovery", async () => {
+      await runCheck("API discovery", async () => {
         operations = await ensureOperations(ctx);
-        if (!operations.length) throw new Error("OpenAPI document has no operations");
+        if (!operations.length) throw new Error("API discovery document has no selected operations");
         return `${operations.length} operations`;
       }),
     );
   } else if (operations.length) {
-    checks.push(ok("openapi operations", `${operations.length} operations`));
+    checks.push(ok("API operations", `${operations.length} selected operations`));
   }
 
   if (!operations.length) {
@@ -53,19 +66,33 @@ export async function apiSuite(ctx) {
     return checks;
   }
 
-  for (const operation of operations) {
+  const limit = Number(config.api?.maxOperations) || operations.length;
+  for (const operation of operations.slice(0, limit)) {
     const name = `${operation.method} ${operation.path}`;
+    const safety = operationSafety(config, { surface: "api", method: operation.method, path: operation.path, mutatesState: MUTATING_METHODS.has(operation.method), destructive: operation.method === "DELETE" });
+    if (!safety.allowed) {
+      checks.push(
+        await runCheck(`${name} non-destructive discovery`, async () => {
+          const response = await http.request("OPTIONS", pathFor(operation), { timeoutMs: config.api?.timeoutMs });
+          if (response.status >= 500) throw new Error(`OPTIONS probe returned HTTP ${response.status}`);
+          return `Route discovered; ${operation.method} was not executed because ${safety.reason}; OPTIONS HTTP ${response.status}`;
+        }),
+      );
+      continue;
+    }
     checks.push(
       await runCheck(name, async () => {
-        const response = await http.request(operation.method, fillPath(operation.path, "1"), {
+        const response = await http.request(operation.method, pathFor(operation), {
           query: queryFor(operation),
           body: bodyFor(operation),
           timeoutMs: config.api?.timeoutMs,
         });
-        if (response.status >= 500) {
-          throw new Error(`HTTP ${response.status}: ${truncate(response.text)}`);
+        const dynamicNotFound = /\{[^}]+\}/.test(operation.path) && response.status === 404;
+        const protectedRoute = [401, 403].includes(response.status);
+        if (!statusMatches(response.status, operation.responseStatuses) && !dynamicNotFound && !protectedRoute) {
+          throw new Error(`Unexpected HTTP ${response.status}; declared: ${(operation.responseStatuses || []).join(", ") || "2xx/3xx"}; ${truncate(response.text)}`);
         }
-        return `HTTP ${response.status}`;
+        return protectedRoute ? `HTTP ${response.status}; authorization boundary enforced` : dynamicNotFound ? "HTTP 404 for sampled resource; endpoint reachable" : `HTTP ${response.status}`;
       }),
     );
   }

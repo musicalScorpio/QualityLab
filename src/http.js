@@ -1,4 +1,6 @@
-import { isHttpUrl, truncate, valueAtPath } from "./util.js";
+import { isHttpUrl, valueAtPath } from "./util.js";
+import { authenticationProfile, environmentValue } from "./auth.js";
+import { resolveCredentialReference, resolveCredentialReferences } from "./credentials.js";
 
 function resolveUrl(baseURL, pathOrUrl) {
   if (isHttpUrl(pathOrUrl)) return pathOrUrl;
@@ -10,7 +12,7 @@ function resolveUrl(baseURL, pathOrUrl) {
   }
 }
 
-export function createHttpClient({ baseURL, token, timeoutMs = 15000, headers = {} }) {
+export function createHttpClient({ baseURL, token, timeoutMs = 15000, headers = {}, network = null }) {
   const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
 
   async function request(method, pathOrUrl, options = {}) {
@@ -29,12 +31,13 @@ export function createHttpClient({ baseURL, token, timeoutMs = 15000, headers = 
       headers: requestHeaders,
       signal: AbortSignal.timeout(options.timeoutMs ?? timeoutMs),
     };
+    if (options.redirect) init.redirect = options.redirect;
     if (options.body !== undefined) {
       init.body = typeof options.body === "string" ? options.body : JSON.stringify(options.body);
       requestHeaders["content-type"] = requestHeaders["content-type"] || "application/json";
     }
 
-    const response = await fetch(url, init);
+    const response = network ? await network.fetch(url, init) : await fetch(url, init);
     const text = await response.text();
     let json = null;
     try {
@@ -56,19 +59,25 @@ export function createHttpClient({ baseURL, token, timeoutMs = 15000, headers = 
   return { request, baseURL, headers: authHeaders };
 }
 
-export async function resolveAuth(config) {
-  const envToken = process.env.QUALITYLAB_AUTH_TOKEN;
-  const auth = config.auth || {};
-  const configuredToken = envToken || auth.token;
+export async function resolveAuth(config, { identity = null, network = null } = {}) {
+  const rootAuth = config.auth || {};
+  const profile = authenticationProfile(rootAuth, identity);
+  const auth = profile || rootAuth;
+  const envToken = identity ? null : process.env.QUALITYLAB_AUTH_TOKEN;
+  const referencedToken = auth.tokenCredential
+    ? await resolveCredentialReference(auth.tokenCredential, { projectDir: config.__projectDir, label: "authentication token" })
+    : auth.tokenEnv ? environmentValue(auth.tokenEnv, "authentication token") : null;
+  const configuredToken = envToken || referencedToken || auth.token;
   if (configuredToken) {
     return {
       token: configuredToken,
       headers: { Authorization: `Bearer ${configuredToken}` },
-      source: envToken ? "environment" : "config",
+      source: envToken ? "environment" : auth.tokenCredential ? `identity:${profile?.name || identity || "default"}` : referencedToken ? `environment:${auth.tokenEnv}` : profile ? `identity:${profile.name}` : "config",
+      identity: profile?.name || identity || null,
     };
   }
   if (!auth.login) {
-    return { token: null, headers: {}, source: "none" };
+    return { token: null, headers: {}, source: "none", identity: profile?.name || identity || null };
   }
 
   const baseURL = auth.login.baseURL || config.api?.baseURL || config.web?.baseURL;
@@ -78,12 +87,13 @@ export async function resolveAuth(config) {
   const client = createHttpClient({
     baseURL,
     timeoutMs: config.api?.timeoutMs ?? 15000,
+    network,
   });
   const response = await client.request(auth.login.method || "POST", auth.login.url, {
-    body: auth.login.body || {},
+    body: await resolveCredentialReferences(auth.login.body || {}, { projectDir: config.__projectDir, label: "auth.login.body" }),
   });
   if (response.status >= 400) {
-    throw new Error(`Login failed: HTTP ${response.status} ${truncate(response.text)}`);
+    throw new Error(`Login failed: HTTP ${response.status}`);
   }
   const tokenPath = auth.login.tokenPath || "token";
   const token = valueAtPath(response.json, tokenPath);
@@ -94,5 +104,6 @@ export async function resolveAuth(config) {
     token,
     headers: { Authorization: `Bearer ${token}` },
     source: "login",
+    identity: profile?.name || identity || null,
   };
 }

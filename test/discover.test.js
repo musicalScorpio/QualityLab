@@ -3,11 +3,13 @@ import test from "node:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { discoverApp, parseOperations } from "../src/discover.js";
+import { discoverApp, parseOperations, parseWordPressOperations } from "../src/discover.js";
 import { DEFAULT_CONFIG } from "../src/config.js";
+import { filterOperations } from "../src/operations.js";
 
 const OPENAPI = {
   openapi: "3.0.0",
+  security: [{ bearerAuth: [] }],
   paths: {
     "/users": {
       get: { operationId: "listUsers", parameters: [{ name: "limit", in: "query" }] },
@@ -28,6 +30,7 @@ test("parseOperations flattens every method", () => {
   const getUser = operations.find((operation) => operation.method === "GET" && operation.path === "/users/{id}");
   assert.equal(getUser.operationId, "getUser");
   assert.equal(getUser.parameters.length, 1);
+  assert.deepEqual(getUser.security, [{ bearerAuth: [] }]);
   assert.equal(operations.find((o) => o.method === "POST").hasBody, true);
   assert.equal(operations.some((o) => o.method === "PARAMETERS"), false);
 });
@@ -35,6 +38,31 @@ test("parseOperations flattens every method", () => {
 test("parseOperations tolerates missing paths", () => {
   assert.deepEqual(parseOperations({}), []);
   assert.deepEqual(parseOperations(null), []);
+});
+
+test("parseWordPressOperations inventories read and write methods with nested route regex", () => {
+  const operations = parseWordPressOperations({ routes: {
+    "/wp/v2/posts": { namespace: "wp/v2", methods: ["GET", "POST"], endpoints: [
+      { methods: ["GET"], args: { page: { type: "integer", minimum: 1 } } },
+      { methods: ["POST"], args: { title: { type: "string", required: true } } },
+    ] },
+    "/wp/v2/templates/(?P<id>([^/]+(?:/[^/]+)?)[/\\w%-]+)": { namespace: "wp/v2", methods: ["GET"], endpoints: [{ methods: ["GET"], args: {} }] },
+  } });
+  assert.equal(operations.length, 3);
+  assert.ok(operations.some((operation) => operation.method === "POST" && operation.path === "/wp-json/wp/v2/posts"));
+  assert.ok(operations.some((operation) => operation.path === "/wp-json/wp/v2/templates/{id}"));
+  assert.ok(operations.every((operation) => operation.namespace === "wp/v2"));
+  assert.equal(operations.find((operation) => operation.method === "GET" && operation.path === "/wp-json/wp/v2/posts").parameters[0].schema.minimum, 1);
+});
+
+test("WordPress operations can be restricted to relevant namespaces", () => {
+  const operations = parseWordPressOperations({ routes: {
+    "/workspace/v1/documents": { namespace: "workspace/v1", methods: ["GET"], endpoints: [{ methods: ["GET"], args: {} }] },
+    "/akismet/v1/key": { namespace: "akismet/v1", methods: ["GET"], endpoints: [{ methods: ["GET"], args: {} }] },
+  } });
+  const selected = filterOperations(operations, { includeNamespaces: ["workspace/v1"] });
+  assert.equal(selected.length, 1);
+  assert.equal(selected[0].namespace, "workspace/v1");
 });
 
 async function makeApp() {
@@ -104,6 +132,20 @@ test("discoverApp honours configured screens and declared factory surfaces", asy
       manifest.web.screens.map((screen) => screen.path),
       ["/a", "/b"],
     );
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("discoverApp treats a URL-only target as a black-box web application", async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "qualitylab-url-only-"));
+  try {
+    const config = structuredClone(DEFAULT_CONFIG);
+    config.web.baseURL = "https://example.test";
+    const manifest = await discoverApp(dir, config);
+    assert.ok(manifest.surfaces.includes("web_ui"));
+    assert.equal(manifest.web.baseURL, "https://example.test");
+    assert.deepEqual(manifest.web.screens.map((screen) => screen.path), ["/"]);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

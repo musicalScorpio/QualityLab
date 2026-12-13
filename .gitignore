@@ -1,8 +1,7 @@
 node_modules/
-.qualitylab/reports/
-.qualitylab/app.json
-.qualitylab/visual-baselines/
+.qualitylab/
 playwright-report/
 test-results/
 .DS_Store
+.idea/
 *.log

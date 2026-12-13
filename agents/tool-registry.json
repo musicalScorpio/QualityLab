@@ -1,0 +1,29 @@
+{
+  "version": 5,
+  "tools": [
+    { "id": "intake.interview", "implementation": "src/agents/intake-agent.js", "kind": "agent-service", "allowedRoles": ["intake", "orchestrator"], "sideEffects": "adaptively asks one question at a time and persists the complete question-and-answer transcript" },
+    { "id": "intake.evidence", "implementation": "src/interview.js", "kind": "reasoning-service", "allowedRoles": ["intake"], "sideEffects": "parses requirement authentication/role evidence and validates operator-confirmed OpenAPI metadata and login candidates" },
+    { "id": "intake.credentials", "implementation": "src/credentials.js", "kind": "credential-service", "allowedRoles": ["intake", "executor"], "sideEffects": "stores optional direct test credentials in a git-ignored owner-readable local JSON file and resolves credential references without copying values into evidence" },
+    { "id": "requirements.import", "implementation": "src/requirements.js", "kind": "utility-tool", "allowedRoles": ["intake"], "sideEffects": "copies operator-selected requirement documents into the evidence project" },
+    { "id": "project.discover", "implementation": "src/discover.js", "kind": "runtime-service", "allowedRoles": ["discovery"], "sideEffects": "reads source and probes configured runtime metadata" },
+    { "id": "runtime.manifest", "implementation": "src/manifest.js", "kind": "runtime-service", "allowedRoles": ["intake", "discovery", "orchestrator"], "sideEffects": "persists the cached application manifest" },
+    { "id": "application.model", "implementation": "src/intelligence.js", "kind": "reasoning-service", "allowedRoles": ["intake", "discovery"], "sideEffects": "reads project evidence and returns a structured model" },
+    { "id": "requirements.clarify", "implementation": "src/clarifications.js", "kind": "reasoning-service", "allowedRoles": ["intake", "discovery", "orchestrator"], "sideEffects": "returns questions and records supplied answers" },
+    { "id": "test.reason", "implementation": "src/reasoning.js", "kind": "reasoning-service", "allowedRoles": ["strategist"], "sideEffects": "none" },
+    { "id": "test.plan", "implementation": "src/plan.js", "kind": "planning-service", "allowedRoles": ["strategist"], "sideEffects": "none" },
+    { "id": "test.generate", "implementation": "src/generator.js", "kind": "generation-service", "allowedRoles": ["generator", "observer"], "sideEffects": "invokes an approved provider in an isolated copy and persists validated tests" },
+    { "id": "generation.select-harness", "implementation": "src/agents/harness-selection-agent.js", "kind": "agent-service", "allowedRoles": ["orchestrator"], "sideEffects": "asks for explicit operator permission and atomically records the selected alternative harness" },
+    { "id": "generation.harness", "implementation": "src/tools/harnesses.js", "kind": "generation-service", "allowedRoles": ["orchestrator", "generator"], "sideEffects": "detects supported local harness CLIs and invokes only the operator-approved provider" },
+    { "id": "test.execute", "implementation": "src/runner.js", "kind": "execution-service", "allowedRoles": ["executor", "observer"], "sideEffects": "executes selected deterministic suites against the approved target" },
+    { "id": "browser.session", "implementation": "src/browser.js", "kind": "execution-service", "allowedRoles": ["discovery", "executor"], "sideEffects": "opens isolated per-identity Playwright contexts, discovers and verifies browser-form authentication, records traces, and captures screenshot evidence" },
+    { "id": "http.client", "implementation": "src/http.js", "kind": "execution-service", "allowedRoles": ["discovery", "executor"], "sideEffects": "sends scoped HTTP requests to the configured target" },
+    { "id": "web.site-metadata", "implementation": "src/tools/site-metadata.js", "kind": "execution-service", "allowedRoles": ["discovery"], "sideEffects": "reads same-origin public site metadata and bounded sitemap documents" },
+    { "id": "process.command", "implementation": "src/tools/command.js", "kind": "utility-tool", "allowedRoles": ["orchestrator", "generator", "executor"], "sideEffects": "runs an argv-only child process with timeout and bounded output" },
+    { "id": "agent.handoff", "implementation": "src/handoff.js", "kind": "coordination-service", "allowedRoles": ["orchestrator"], "sideEffects": "validates role transitions and persists content-addressed handoff evidence" },
+    { "id": "evidence.context", "implementation": "src/run-context.js", "kind": "evidence-service", "allowedRoles": ["orchestrator", "intake", "discovery", "strategist", "generator", "executor", "observer", "evaluator", "reporter"], "sideEffects": "writes sanitized run artifacts and ledger events" },
+    { "id": "ledger.store", "implementation": "src/store.js", "kind": "persistence-service", "allowedRoles": ["orchestrator", "reporter"], "sideEffects": "writes structured run data to SQLite" },
+    { "id": "holdout.evaluate", "implementation": "src/evaluation.js", "kind": "evaluation-service", "allowedRoles": ["evaluator"], "sideEffects": "reads holdouts after execution and persists deterministic comparisons" },
+    { "id": "report.write", "implementation": "src/report.js", "kind": "reporting-service", "allowedRoles": ["reporter"], "sideEffects": "writes human and machine report formats" },
+    { "id": "service.api", "implementation": "src/api-server.js", "kind": "interface-service", "allowedRoles": ["orchestrator", "reporter"], "sideEffects": "serves authenticated run data and accepts scoped run requests" }
+  ]
+}

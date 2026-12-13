@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qualitylab.local/schemas/agent-handoff-v1.json",
+  "title": "QualityLab agent handoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "run_id", "phase", "from_role", "to_role", "status", "artifacts", "assumptions", "blockers", "gaps", "quality_gates"],
+  "properties": {
+    "protocol": { "const": "qualitylab-agent-handoff-v1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "minLength": 1 },
+    "from_role": { "type": "string", "minLength": 1 },
+    "to_role": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["ready", "blocked", "failed"] },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "path", "sha256"],
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "gaps": { "type": "array", "items": { "type": "string" } },
+    "quality_gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["passed", "failed", "not-applicable"] },
+          "detail": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

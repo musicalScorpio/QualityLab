@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { isHttpUrl, joinUrl } from "./util.js";
+import { parseOpenApi, resolveSchema } from "./schema.js";
 
 const IGNORED_DIRS = new Set([
   ".git",
@@ -156,6 +157,8 @@ async function findOpenapi(root, config, backendDir) {
 
   const candidates = [
     "openapi.json",
+    "openapi.yaml",
+    "openapi.yml",
     "api/openapi.json",
     "docs/openapi.json",
     "spec/openapi.json",
@@ -188,14 +191,41 @@ export function parseOperations(document) {
         name: parameter?.name || null,
         in: parameter?.in || null,
         required: Boolean(parameter?.required),
+        schema: resolveSchema(document, parameter?.schema),
       }));
+      const bodyContent = operation?.requestBody?.content || {};
+      const bodyMediaType = Object.keys(bodyContent).find((name) => name === "application/json") || Object.keys(bodyContent)[0] || null;
+      const responseEntries = operation?.responses && typeof operation.responses === "object"
+        ? Object.entries(operation.responses)
+        : [];
+      const responseEntry = responseEntries.find(([status]) => /^2\d\d$/.test(status))
+        || responseEntries.find(([status]) => /^2xx$/i.test(status))
+        || responseEntries.find(([status]) => status.toLowerCase() === "default")
+        || responseEntries[0]
+        || null;
+      const responseContent = responseEntry?.[1]?.content || {};
+      const responseMediaType = Object.keys(responseContent).find((name) => name === "application/json")
+        || Object.keys(responseContent).find((name) => name.endsWith("+json"))
+        || Object.keys(responseContent)[0]
+        || null;
       operations.push({
         method: verb,
         path: route,
         operationId: operation?.operationId || null,
         summary: operation?.summary || null,
+        tags: Array.isArray(operation?.tags) ? operation.tags : [],
+        deprecated: Boolean(operation?.deprecated),
         hasBody: Boolean(operation?.requestBody),
+        requestBodyRequired: Boolean(operation?.requestBody?.required),
+        requestBodyMediaType: bodyMediaType,
+        requestSchema: resolveSchema(document, bodyMediaType ? bodyContent[bodyMediaType]?.schema : null),
+        responseStatuses: operation?.responses && typeof operation.responses === "object"
+          ? Object.keys(operation.responses)
+          : [],
+        responseMediaType,
+        responseSchema: resolveSchema(document, responseMediaType ? responseContent[responseMediaType]?.schema : null),
         parameters,
+        security: Array.isArray(operation?.security) ? operation.security : Array.isArray(document?.security) ? document.security : [],
       });
     }
   }
@@ -203,6 +233,101 @@ export function parseOperations(document) {
     if (a.path !== b.path) return a.path.localeCompare(b.path);
     return a.method.localeCompare(b.method);
   });
+}
+
+function wordpressSchema(argument = {}) {
+  const type = Array.isArray(argument.type) ? argument.type.find((item) => item !== "null") : argument.type;
+  const schema = { type: type || (argument.enum ? "string" : "string") };
+  for (const key of ["default", "minimum", "maximum", "minLength", "maxLength", "format"]) {
+    if (argument[key] !== undefined) schema[key] = argument[key];
+  }
+  if (Array.isArray(argument.enum)) schema.enum = argument.enum;
+  if (argument.items) schema.items = wordpressSchema(argument.items);
+  return schema;
+}
+
+function replaceWordPressNamedGroups(route) {
+  const input = String(route);
+  let output = "";
+  for (let index = 0; index < input.length;) {
+    if (!input.startsWith("(?P<", index)) {
+      output += input[index];
+      index += 1;
+      continue;
+    }
+    const nameEnd = input.indexOf(">", index + 4);
+    if (nameEnd < 0) { output += input[index]; index += 1; continue; }
+    const name = input.slice(index + 4, nameEnd);
+    let depth = 1;
+    let cursor = nameEnd + 1;
+    for (; cursor < input.length && depth > 0; cursor += 1) {
+      if (input[cursor] === "\\") { cursor += 1; continue; }
+      if (input[cursor] === "(") depth += 1;
+      else if (input[cursor] === ")") depth -= 1;
+    }
+    if (depth !== 0) { output += input[index]; index += 1; continue; }
+    output += `{${name}}`;
+    index = cursor;
+  }
+  return output;
+}
+
+function wordpressPath(route) {
+  return replaceWordPressNamedGroups(route)
+    .replace(/\(\?:\/\{([A-Za-z0-9_]+)\}\)\?/g, "/{$1}")
+    .replace(/\\\//g, "/");
+}
+
+export function parseWordPressOperations(document) {
+  if (!document?.routes || typeof document.routes !== "object") return [];
+  const operations = [];
+  const seen = new Set();
+  for (const [rawRoute, route] of Object.entries(document.routes)) {
+    if (!route || typeof route !== "object") continue;
+    const discoveredPath = wordpressPath(rawRoute);
+    const convertedPath = discoveredPath === "/" ? "/wp-json/" : `/wp-json${discoveredPath}`;
+    if (/[()\[\]|+*]/.test(convertedPath)) continue;
+    const endpoints = Array.isArray(route.endpoints) ? route.endpoints : [];
+    const routeMethods = Array.isArray(route.methods) ? route.methods : [];
+    const methods = new Set(routeMethods.map((method) => String(method).toUpperCase()));
+    for (const endpoint of endpoints) for (const method of endpoint.methods || []) methods.add(String(method).toUpperCase());
+    for (const method of methods) {
+      if (!METHODS.has(method)) continue;
+      const endpoint = endpoints.find((item) => (item.methods || []).map((value) => String(value).toUpperCase()).includes(method)) || {};
+      const args = endpoint.args && typeof endpoint.args === "object" ? endpoint.args : {};
+      const parameters = Object.entries(args).map(([name, argument]) => ({
+        name,
+        in: convertedPath.includes(`{${name}}`) ? "path" : "query",
+        required: Boolean(argument?.required),
+        schema: wordpressSchema(argument),
+      }));
+      const key = `${method} ${convertedPath}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      operations.push({
+        method,
+        path: convertedPath,
+        namespace: route.namespace || null,
+        operationId: `wordpress_${method.toLowerCase()}_${convertedPath.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "")}`,
+        summary: `${route.namespace || "wordpress"} ${method} ${convertedPath}`,
+        hasBody: ["POST", "PUT", "PATCH"].includes(method),
+        requestBodyRequired: false,
+        requestBodyMediaType: "application/json",
+        requestSchema: null,
+        responseStatuses: [],
+        parameters,
+        source: "wordpress-rest-index",
+      });
+    }
+  }
+  return operations.sort((a, b) => a.path.localeCompare(b.path) || a.method.localeCompare(b.method));
+}
+
+export function parseApiDocument(document, discovery = "auto") {
+  if (discovery === "wordpress" || (discovery === "auto" && document?.routes && !document?.paths)) {
+    return parseWordPressOperations(document);
+  }
+  return parseOperations(document);
 }
 
 function makeScreen(route, extra = {}) {
@@ -233,7 +358,9 @@ async function discoverScreens(root, frontendDir, config) {
         .filter(Boolean),
     );
   }
-  if (!frontendDir) return [];
+  // A black-box website has no local frontend tree, but it still has a root
+  // screen that the runtime crawler can expand into the same-origin graph.
+  if (!frontendDir) return config.web?.baseURL ? [makeScreen("/")] : [];
 
   const sourceRoot = (await dirExists(path.join(root, frontendDir, "src")))
     ? path.join(root, frontendDir, "src")
@@ -328,11 +455,11 @@ async function detectServers({ root, config, frontendDir, frontendPackage, rootP
   return servers;
 }
 
-function detectSurfaces({ frontendDir, openapi, python, rootPackage }) {
+function detectSurfaces({ frontendDir, openapi, python, rootPackage, config }) {
   const surfaces = new Set();
   const dependencies = packageDependencies(rootPackage);
-  if (frontendDir) surfaces.add("web_ui");
-  if (openapi.file || openapi.url || python.framework || API_DEPENDENCIES.some((name) => dependencies[name])) {
+  if (frontendDir || config.web?.baseURL) surfaces.add("web_ui");
+  if (config.api?.baseURL || openapi.file || openapi.url || python.framework || API_DEPENDENCIES.some((name) => dependencies[name])) {
     surfaces.add("rest_api");
   }
   if (rootPackage?.bin || python.scripts) surfaces.add("cli");
@@ -356,14 +483,15 @@ export async function discoverApp(projectDir, config) {
 
   let operations = [];
   if (openapi.file) {
-    const document = await readJsonIfExists(openapi.file);
+    const document = parseOpenApi(await readTextIfExists(openapi.file));
     if (document) {
       operations = parseOperations(document);
     } else {
       warnings.push(`Could not parse OpenAPI file: ${path.relative(root, openapi.file)}`);
     }
   } else if (openapi.url) {
-    warnings.push(`OpenAPI operations will be fetched at run time from ${openapi.url}`);
+    const discoveryLabel = config.api?.discovery === "wordpress" ? "WordPress REST" : "OpenAPI";
+    warnings.push(`${discoveryLabel} operations will be fetched at run time from ${openapi.url}`);
   }
 
   const screens = await discoverScreens(root, frontendDir, config);
@@ -371,7 +499,7 @@ export async function discoverApp(projectDir, config) {
     warnings.push("No UI routes discovered; defaulting to /");
   }
 
-  const surfaces = detectSurfaces({ frontendDir, openapi, python, rootPackage });
+  const surfaces = detectSurfaces({ frontendDir, openapi, python, rootPackage, config });
   const declaredSurfaces = Array.isArray(factoryConfig?.factory?.qa?.surfaces)
     ? factoryConfig.factory.qa.surfaces.filter((surface) => KNOWN_SURFACES.has(surface))
     : [];

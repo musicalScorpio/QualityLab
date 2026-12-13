@@ -1,17 +1,23 @@
 import { ensureOperations } from "../operations.js";
+import { operationSafety } from "../safety.js";
 import { fillPath, truncate } from "../util.js";
 import { fail, runCheck, skip } from "./helpers.js";
+import { hasConfiguredAdapter, runConfiguredAdapter } from "./adapter.js";
 
 const WRITE_METHODS = new Set(["POST", "PUT", "PATCH"]);
 
 export async function fuzzingSuite(ctx) {
   const { manifest, config, http } = ctx;
   if (!manifest.surfaces.includes("rest_api")) {
-    return [skip("fuzzing surface", "rest_api is not declared")];
+    return hasConfiguredAdapter(config, "fuzzing")
+      ? runConfiguredAdapter(ctx, "fuzzing", "configured property/fuzz engine passed")
+      : [fail("fuzzing adapter", "No REST API or configured non-HTTP fuzzing adapter")];
   }
   let operations;
   try {
-    operations = (await ensureOperations(ctx)).slice(0, config.fuzz?.maxOperations ?? 10);
+    const discovered = await ensureOperations(ctx);
+    const limit = Number(config.fuzz?.maxOperations) || discovered.length;
+    operations = discovered.slice(0, limit);
   } catch (error) {
     return [fail("fuzzing discovery", error.message)];
   }
@@ -29,9 +35,15 @@ export async function fuzzingSuite(ctx) {
   const checks = [];
   const runs = config.fuzz?.runs ?? 25;
   const maxLength = config.fuzz?.maxInputLength ?? 256;
+  const seed = config.fuzz?.seed ?? ctx.runContext?.seed;
 
   for (const operation of operations) {
     const name = `fuzz ${operation.method} ${operation.path}`;
+    const safety = operationSafety(config, { surface: "api", method: operation.method, path: operation.path });
+    if (!safety.allowed) {
+      checks.push(skip(name, `Blocked: ${safety.reason}`));
+      continue;
+    }
     checks.push(
       await runCheck(name, async () => {
         await fc.assert(
@@ -48,9 +60,9 @@ export async function fuzzingSuite(ctx) {
             }
             return true;
           }),
-          { numRuns: runs },
+          { numRuns: runs, ...(seed ? { seed } : {}) },
         );
-        return `${runs} runs`;
+        return `${runs} runs${seed ? `, seed ${seed}` : ""}`;
       }),
     );
   }

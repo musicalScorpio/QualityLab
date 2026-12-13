@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "my-application-golden",
+  "name": "My Application Holdout Defects",
+  "description": "Evaluation-only defects. Never copy this file into requirements or generator prompts.",
+  "exhaustive": false,
+  "cases": [
+    {
+      "id": "BUG-001",
+      "title": "Approval state is not persisted",
+      "description": "The saved workflow state returns to pending after navigation.",
+      "severity": "high",
+      "match": {
+        "suites": ["e2e"],
+        "routes": ["/reviews"],
+        "all": ["approval state"],
+        "any": ["pending", "not persisted", "incorrect"]
+      }
+    }
+  ]
+}
