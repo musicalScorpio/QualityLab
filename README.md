@@ -7,6 +7,9 @@ QualityLab is an agentic testing platform that builds a model of how an applicat
 - **[Complete implementation roadmap — M0 through M5](ROADMAP.md)** — single
   place for every milestone, subphase, status, acceptance gate and source link.
   Start here to see what is implemented, what is pending and what comes next.
+  See the [architecture maturity progression](ROADMAP.md#architecture-maturity-progression)
+  for the before/after diagrams, from the original agentic pipeline to the planned
+  semantic verification and comparison layers.
 - [Project context and decisions](docs/PROJECT_CONTEXT.md) — research motivation,
   lessons, milestones, application project layout and local handoff.
 - [Agent engineering instructions](AGENTS.md) — development, regression,

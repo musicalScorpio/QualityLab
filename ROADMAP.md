@@ -48,6 +48,226 @@ must not become agent memory. The graph is local, opt-in, using Node.js/SQLite
 and Python/RDFLib/Turtle, SHACL, OWL RL and SPARQL. No mandatory Neo4j or hosted
 graph service. Use approved harnesses and explicit model budgets only.
 
+### Architecture maturity progression
+
+The engineering sequence is intentional: **automate verification first, establish
+an experimental baseline second, add deterministic semantics third, verify the
+semantic infrastructure before introducing an LLM, then turn validated knowledge
+into extra tests and measure its value.** We did not begin by embedding an
+ontology into the existing agents or by giving them unrestricted graph access.
+Each increment adds a responsibility and an independently testable boundary.
+
+The diagrams below show architectural evolution, not six competing pipelines.
+**Blue** = original functionality retained; **green** = implemented addition;
+**purple, dashed border** = proposed addition; **amber** = restricted evaluation
+or private data. M0–M1.1 are in the repository. M2–M5 are design projections.
+
+#### Starting point — Autonomous Quality Verification (before M0)
+
+```mermaid
+flowchart TD
+    INPUT[Application + clean requirements + API contract] --> INTAKE[Intake and role scoping] --> DISC[Discovery and application model]
+    DISC --> PLAN[Strategy and test planning] --> GEN[Generation harness] --> EXEC[Existing test engines]
+    EXEC --> FREEZE[Frozen run evidence] --> REPORT[Existing evaluation and reporting]
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    class INPUT,INTAKE,DISC,PLAN,GEN,EXEC,FREEZE,REPORT old
+```
+
+QualityLab could already discover UI/API surfaces, build an application model
+and runtime state graph, reason about suite selection, generate scenarios,
+execute checks and report evidence. This is real autonomous verification, not
+merely a script generator. **There was no explicit RDF/OWL domain ontology or
+SHACL semantic compiler.** The original model and deterministic reasoning are
+valuable and remain intact. Existing evaluation already freezes execution
+evidence before optional holdout scoring; it is not a knowledge source.
+[Original detailed architecture](docs/ARCHITECTURE.md).
+
+#### M0 — Establish the baseline, without changing testing
+
+```mermaid
+flowchart LR
+    OLD[Original QualityLab workflow] --> F[Frozen run evidence] --> R[Existing reports]
+    F --> B[Read-only baseline capture] --> S[Immutable baseline snapshot]
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    classDef done fill:#DDF4E5,stroke:#27824B,color:#164B2D
+    class OLD,F,R old
+    class B,S done
+```
+
+**Maturity gained:** reproducibility and experimental discipline. Preserve the
+original source revision, run evidence identity and baseline metadata. Define
+fair A/B/C comparisons before changing the verification engine. M0 does not
+introduce the ontology or score new defects; historical local capture is pending.
+The baseline command reads frozen evidence in read-only mode and writes a
+separate snapshot. [Benchmark protocol](benchmarks/README.md).
+
+#### M1 — Layer a deterministic semantic foundation beside the existing workflow
+
+```mermaid
+flowchart TD
+    D[Approved requirements + registered discovery evidence] --> P[Existing planning, generation and execution] --> F[Frozen regular results]
+    D --> E[Allowlisted evidence projection] --> C[Deterministic RDF compiler]
+    V[Reusable ontology + schema + SHACL shapes] --> C
+    C --> G[Validated per-app asserted graph] --> Q[OWL RL + fixed SPARQL queries]
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    classDef done fill:#DDF4E5,stroke:#27824B,color:#164B2D
+    class D,P,F old
+    class E,C,V,G,Q done
+```
+
+**Maturity gained:** explicit semantics, provenance, typed relationships,
+scoped identity, structural validation and repeatable knowledge queries. M1
+uses opt-in projection of pre-execution discovery artifacts. Its convenience
+flag runs after the regular workflow but does not read findings to make the
+graph; it can also run against discovery-only evidence. There is no LLM in this
+new semantic path, no business-rule invention, and no change to existing test
+verdicts. [Semantic architecture](docs/SEMANTIC_ARCHITECTURE.md).
+
+#### M1.1 — Independently verify the new semantic layer before trusting it
+
+```mermaid
+flowchart TD
+    C[M1 deterministic projection + compiler] --> S[Disposable synthetic run]
+    A[Independent golden author] --> O[Pre-frozen expected graph + query answers]
+    S --> E[Independent exact automated evaluation]
+    O --> E
+    T[Independent adversarial and metamorphic tests] --> G[Combined semantic gate]
+    M[Curated compiler and projector mutants] --> G
+    E --> G
+    R[Existing QualityLab regression suite] --> G
+    G --> V[Verified semantic foundation]
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    classDef done fill:#DDF4E5,stroke:#27824B,color:#164B2D
+    classDef restricted fill:#FFF0D6,stroke:#B7791F,color:#74430C
+    class R old
+    class C,S,E,T,M,G,V done
+    class A,O restricted
+```
+
+**Maturity gained:** independently verified infrastructure, not simply a larger
+ontology. Freeze synthetic oracles independently, test negative and metamorphic
+cases, kill curated mutants in disposable copies, retain original regressions.
+Four categories of semantic validation weakness were corrected; the golden
+expectations were not changed. The final measured gate includes 144/144 regular
+regressions, 993/993 golden checks and 35/35 curated mutations killed. These
+are developer-side engine tests, **never runtime discovery input**. The
+[verification report](docs/M1_1_VERIFICATION.md) records results and limitations.
+
+#### M2 — Discover domain knowledge automatically (planned)
+
+```mermaid
+flowchart TD
+    D[Clean, registered discovery evidence] --> OLD[Existing regular verification]
+    D --> M1[M1 deterministic semantic foundation]
+    D --> E[Scoped evidence packet]
+    E --> A[Isolated LLM ontology discovery agent] --> J[Typed domain candidates]
+    E --> CR[Optional independent critic]
+    J --> V[Deterministic evidence and scope validation]
+    J -. optional review .-> CR
+    CR -. advisory candidates .-> V
+    M1 --> V
+    V --> G[Validated domain graph]
+    V --> U[Unsupported, unknown or conflicting claims]
+    G --> F[Frozen ontology snapshot]
+    U --> F
+    F --> EV[Independent semantic evaluation]
+    H[Protected synthetic holdout] --> EV
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    classDef done fill:#DDF4E5,stroke:#27824B,color:#164B2D
+    classDef future fill:#F1E8FB,stroke:#8052B5,color:#43265E,stroke-dasharray: 5 3
+    classDef restricted fill:#FFF0D6,stroke:#B7791F,color:#74430C
+    class D,OLD old
+    class M1 done
+    class E,A,J,CR,V,G,U,F,EV future
+    class H restricted
+```
+
+**Maturity gained (if gates pass):** probabilistic interpretation on top of the
+deterministic foundation. The discovery agent can propose new concepts,
+attributes, relations, states, constraints and questions from clean evidence.
+The compiler and policy, not the model, control accepted facts. The critic
+uses the same isolated evidence; neither sees evaluation answers; no evaluation
+feedback to discovery. M2 must prove the capability boundary and ontology
+quality before producing any additional test obligations. [M2 detailed plan](docs/M2_IMPLEMENTATION_PLAN.md).
+
+#### M3 — Use qualified semantic knowledge to add verification (planned)
+
+```mermaid
+flowchart TD
+    D[Clean application discovery] --> R[Existing strategy and generation]
+    D --> K[M1 + M2 validated domain knowledge] --> O[Additional semantic obligations]
+    O --> S[Scoped executable scenarios and assertions]
+    R --> X[Existing automated execution engines]
+    S --> X
+    X --> F[Frozen regular and semantic evidence] --> P[Existing reports + traceable semantic results]
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    classDef future fill:#F1E8FB,stroke:#8052B5,color:#43265E,stroke-dasharray: 5 3
+    class D,R,X old
+    class K,O,S,F,P future
+```
+
+**Maturity gained (planned):** reason over validated relationships, constraints,
+and transitions to create extra executable, source-backed assertions, rather
+than relying only on discovered screens and conventional test strategy. Scope
+and safety stay authoritative; unresolved or inferred rules are not automatic
+failures. Existing Playwright/API and other appropriate engines are reused,
+not replaced. Freeze both sources of execution evidence before independent
+comparison.
+
+#### M4 — Test the hypothesis, not the agent's confidence (planned)
+
+```mermaid
+flowchart TD
+    I[Pinned target or unseen variant, clean inputs, roles and reset policy] --> A[A: regular QualityLab baseline]
+    I --> B[B: regular QualityLab + equivalent extra budget]
+    I --> C[C: regular QualityLab + semantic verification]
+    A --> FA[Frozen A results]
+    B --> FB[Frozen B results]
+    C --> FC[Frozen C results]
+    FA --> E[Isolated automated scoring under one fixed policy]
+    FB --> E
+    FC --> E
+    H[Protected defect inventory and labels] --> E
+    E --> R[Verified detections, recall, cost, uncertainty and comparison]
+    classDef old fill:#E3EFFB,stroke:#3272B5,color:#16365D
+    classDef future fill:#F1E8FB,stroke:#8052B5,color:#43265E,stroke-dasharray: 5 3
+    classDef restricted fill:#FFF0D6,stroke:#B7791F,color:#74430C
+    class I,A old
+    class B,C,FA,FB,FC,E,R future
+    class H restricted
+```
+
+**Maturity gained (planned):** an independently scored comparative experiment.
+C vs B is the crucial matched-budget comparison; C vs A is also reported.
+Both existing and semantic checks are automated, and no known-defect inventory,
+matching details or scoring feedback enters any arm. A null or negative result
+is informative. No measured defect lift is claimed now.
+
+#### M5 — Evolve semantic knowledge over application versions (planned)
+
+```mermaid
+flowchart LR
+    V1[Prior validated graph] --> DELTA[Evidence change and invalidation policy]
+    V2[New approved evidence] --> DELTA
+    DELTA --> G[New immutable scoped graph version]
+    G --> U[Authorized semantic retrieval if justified]
+    G --> T[Independent full rebuild equivalence and drift tests]
+    U --> P[Future semantic planning]
+    classDef future fill:#F1E8FB,stroke:#8052B5,color:#43265E,stroke-dasharray: 5 3
+    class V1,V2,DELTA,G,U,T,P future
+```
+
+**Maturity gained (conditional):** knowledge can evolve and be reused safely
+without preserving stale or unsupported rules. Compare incremental results
+against full rebuilds; measure whether retrieval and storage changes pay off.
+MCP, GraphRAG or a graph database are optional decisions only after actual
+need, not required dependencies. Do not recycle evaluator results as memory.
+
+**Design maturity in one sentence:** from automated checks and evidence, to
+reproducibility, to structured knowledge, to independent knowledge quality, to
+isolated automatic ontology discovery, to evidence-backed semantic action, to
+measured comparative outcomes and governed reuse.
+
 ## 2. Milestone dashboard
 
 | Phase | Deliverable | Status | Exit condition |
