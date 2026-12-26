@@ -2,6 +2,23 @@
 
 QualityLab is an agentic testing platform that builds a model of how an application works, then writes and runs automated tests against it. Start with a running website, a REST API, or a source checkout. Add user stories, acceptance criteria, or an OpenAPI specification to establish what the application is expected to do.
 
+## Project handoff and roadmap
+
+- [Project context and decisions](docs/PROJECT_CONTEXT.md) — research motivation,
+  lessons, milestones, application project layout and local handoff.
+- [Agent engineering instructions](AGENTS.md) — development, regression,
+  isolation, blind evaluation and evidence rules.
+- [Semantic architecture](docs/SEMANTIC_ARCHITECTURE.md) and
+  [M1.1 verification](docs/M1_1_VERIFICATION.md) — implemented foundations and
+  independent automated gate results.
+- [M2 automatic ontology discovery plan](docs/M2_IMPLEMENTATION_PLAN.md) —
+  proposed agent, deterministic/LLM boundary, isolated evidence, evals,
+  checkpoints and application pilots. **M2 is planned, not implemented.**
+
+Framework updates can be pulled from Git; original Toolshop/AcademyBugs
+application projects, `.qualitylab/` runs, credentials and separate benchmark
+holdouts must stay local and are not part of this repository.
+
 ## QualityLab 2.0 — two layers of quality verification
 
 The research question is whether automatically discovered semantic knowledge can
