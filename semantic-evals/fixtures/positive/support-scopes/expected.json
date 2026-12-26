@@ -1,0 +1,1579 @@
+{
+  "required_triples": [
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:09ad18216020a11e8c835d6fa55e0c533282aba2734683bc2b236a1f23f2f179>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:09ad18216020a11e8c835d6fa55e0c533282aba2734683bc2b236a1f23f2f179>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:09ad18216020a11e8c835d6fa55e0c533282aba2734683bc2b236a1f23f2f179>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/runtimeGraph/pages/3\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:09ad18216020a11e8c835d6fa55e0c533282aba2734683bc2b236a1f23f2f179>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/runtimeGraph/pages/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:4c1da3ca70fd666035b984ecb496cecbec0b8170238b4a2438dd82adf8540138>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:4c1da3ca70fd666035b984ecb496cecbec0b8170238b4a2438dd82adf8540138>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:4c1da3ca70fd666035b984ecb496cecbec0b8170238b4a2438dd82adf8540138>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/runtimeGraph/edges/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:4c1da3ca70fd666035b984ecb496cecbec0b8170238b4a2438dd82adf8540138>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:5492c3c3f9ae1d1e8f478e9d6a013b1016959e924fb26b14181cfbb46864968f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:5492c3c3f9ae1d1e8f478e9d6a013b1016959e924fb26b14181cfbb46864968f>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:5492c3c3f9ae1d1e8f478e9d6a013b1016959e924fb26b14181cfbb46864968f>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/screens/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:5492c3c3f9ae1d1e8f478e9d6a013b1016959e924fb26b14181cfbb46864968f>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:616c00df7fb025fcb11b8f2c279248d64e269116d0be45df68d53f2cc7c369b8>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:616c00df7fb025fcb11b8f2c279248d64e269116d0be45df68d53f2cc7c369b8>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:616c00df7fb025fcb11b8f2c279248d64e269116d0be45df68d53f2cc7c369b8>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/runtimeGraph/pages/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:616c00df7fb025fcb11b8f2c279248d64e269116d0be45df68d53f2cc7c369b8>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:8b1854122b43acd6d6742caf24405df7fc744a913a18f43305892a6ea6927691>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:8b1854122b43acd6d6742caf24405df7fc744a913a18f43305892a6ea6927691>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-model.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:8b1854122b43acd6d6742caf24405df7fc744a913a18f43305892a6ea6927691>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/requirements/userStories/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:8b1854122b43acd6d6742caf24405df7fc744a913a18f43305892a6ea6927691>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:9305871cfdb2245abd6f6369afbc85c491a31dc7ed0428292415ce55e30724f0>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:9305871cfdb2245abd6f6369afbc85c491a31dc7ed0428292415ce55e30724f0>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-model.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:9305871cfdb2245abd6f6369afbc85c491a31dc7ed0428292415ce55e30724f0>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/requirements/acceptanceCriteria/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:9305871cfdb2245abd6f6369afbc85c491a31dc7ed0428292415ce55e30724f0>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/runtimeGraph/pages/2\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:af02a187daf8f0533a4d2a04f35dce9e092ac507239cbfcba70c8b76175579ee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:af02a187daf8f0533a4d2a04f35dce9e092ac507239cbfcba70c8b76175579ee>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:af02a187daf8f0533a4d2a04f35dce9e092ac507239cbfcba70c8b76175579ee>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/web/runtimeGraph/edges/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:af02a187daf8f0533a4d2a04f35dce9e092ac507239cbfcba70c8b76175579ee>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:e60f943ff503b1f9363c108be6944c78ae6a0913c97975a0d4466f22ba573d31>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#EvidenceReference>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:e60f943ff503b1f9363c108be6944c78ae6a0913c97975a0d4466f22ba573d31>",
+      "<https://qualitylab.dev/ontology/core#artifact>",
+      "\"application-model.json\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:e60f943ff503b1f9363c108be6944c78ae6a0913c97975a0d4466f22ba573d31>",
+      "<https://qualitylab.dev/ontology/core#pointer>",
+      "\"/requirements/acceptanceCriteria/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:evidence:e60f943ff503b1f9363c108be6944c78ae6a0913c97975a0d4466f22ba573d31>",
+      "<https://qualitylab.dev/ontology/core#sha256>",
+      "\"93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#IdentityAlias>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Screen>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"Agent cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#observedFor>",
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#path>",
+      "\"/cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#role>",
+      "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Screen>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"Agent queue\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#observedFor>",
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#path>",
+      "\"/queue\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#role>",
+      "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:09ad18216020a11e8c835d6fa55e0c533282aba2734683bc2b236a1f23f2f179>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Screen>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"Requester cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#observedFor>",
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#path>",
+      "\"/cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#role>",
+      "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#AcceptanceCriterion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"An agent can view a work queue.\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#externalId>",
+      "\"SUP-1-b\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#requirementFile>",
+      "\"docs/qualitylab-requirements/domain.md\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:9305871cfdb2245abd6f6369afbc85c491a31dc7ed0428292415ce55e30724f0>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Screen>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"Public entry\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#path>",
+      "\"/cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#role>",
+      "\"anonymous\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:5492c3c3f9ae1d1e8f478e9d6a013b1016959e924fb26b14181cfbb46864968f>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#UserStory>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"Support user can view a case labelled \\\"résumé\\\".\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#externalId>",
+      "\"SUP-1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#requirementFile>",
+      "\"docs/qualitylab-requirements/domain.md\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:8b1854122b43acd6d6742caf24405df7fc744a913a18f43305892a6ea6927691>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#AcceptanceCriterion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"A case detail can be opened.\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#externalId>",
+      "\"SUP-1-a\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#requirementFile>",
+      "\"docs/qualitylab-requirements/domain.md\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:e60f943ff503b1f9363c108be6944c78ae6a0913c97975a0d4466f22ba573d31>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#IdentityAlias>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Screen>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/2000/01/rdf-schema#label>",
+      "\"Requester case detail\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#observedFor>",
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#path>",
+      "\"/cases/detail\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#projectId>",
+      "\"support-scopes\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#role>",
+      "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#runId>",
+      "\"01ARZ3NDEKTSV4RRFFQ69G5FAV\"^^<http://www.w3.org/2001/XMLSchema#string>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:616c00df7fb025fcb11b8f2c279248d64e269116d0be45df68d53f2cc7c369b8>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#RelationshipEvidence>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad>",
+      "<https://qualitylab.dev/ontology/core#from>",
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad>",
+      "<https://qualitylab.dev/ontology/core#predicate>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:af02a187daf8f0533a4d2a04f35dce9e092ac507239cbfcba70c8b76175579ee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad>",
+      "<https://qualitylab.dev/ontology/core#to>",
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#RelationshipEvidence>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8>",
+      "<https://qualitylab.dev/ontology/core#from>",
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8>",
+      "<https://qualitylab.dev/ontology/core#predicate>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:4c1da3ca70fd666035b984ecb496cecbec0b8170238b4a2438dd82adf8540138>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8>",
+      "<https://qualitylab.dev/ontology/core#to>",
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#RelationshipEvidence>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a>",
+      "<https://qualitylab.dev/ontology/core#from>",
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a>",
+      "<https://qualitylab.dev/ontology/core#predicate>",
+      "<https://qualitylab.dev/ontology/core#observedFor>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:616c00df7fb025fcb11b8f2c279248d64e269116d0be45df68d53f2cc7c369b8>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a>",
+      "<https://qualitylab.dev/ontology/core#to>",
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#RelationshipEvidence>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899>",
+      "<https://qualitylab.dev/ontology/core#from>",
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899>",
+      "<https://qualitylab.dev/ontology/core#predicate>",
+      "<https://qualitylab.dev/ontology/core#observedFor>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:09ad18216020a11e8c835d6fa55e0c533282aba2734683bc2b236a1f23f2f179>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899>",
+      "<https://qualitylab.dev/ontology/core#to>",
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#RelationshipEvidence>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256>",
+      "<https://qualitylab.dev/ontology/core#from>",
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256>",
+      "<https://qualitylab.dev/ontology/core#predicate>",
+      "<https://qualitylab.dev/ontology/core#observedFor>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:a3c4241da013e87af35f1989854232f9bd7a00a8309b3e28162f52d12f82dabe>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256>",
+      "<https://qualitylab.dev/ontology/core#to>",
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#RelationshipEvidence>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5>",
+      "<https://qualitylab.dev/ontology/core#from>",
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5>",
+      "<https://qualitylab.dev/ontology/core#predicate>",
+      "<https://qualitylab.dev/ontology/core#observedFor>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5>",
+      "<https://qualitylab.dev/ontology/core#source>",
+      "<urn:qualitylab:project:support-scopes:evidence:2573892027c57bd51d4d9ec4b33e5c42f6bb6b69e589aa7853f990810d51090b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:relationship:e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5>",
+      "<https://qualitylab.dev/ontology/core#to>",
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>"
+    ]
+  ],
+  "forbidden_triples": [
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Observed>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Assertion>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessConcept>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#BusinessRule>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Finding>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>",
+      "<https://qualitylab.dev/ontology/core#Observation>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#navigatesTo>",
+      "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Discovered>"
+    ],
+    [
+      "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+      "<https://qualitylab.dev/ontology/core#status>",
+      "<https://qualitylab.dev/ontology/core#Specified>"
+    ]
+  ],
+  "competency_questions": [
+    {
+      "id": "q-explicit-record-status",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?kind ?status WHERE {?record a ?kind ; ql:status ?status .}",
+      "rows": [
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+          "kind": "<https://qualitylab.dev/ontology/core#UserStory>",
+          "status": "<https://qualitylab.dev/ontology/core#Specified>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+          "kind": "<https://qualitylab.dev/ontology/core#AcceptanceCriterion>",
+          "status": "<https://qualitylab.dev/ontology/core#Specified>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+          "kind": "<https://qualitylab.dev/ontology/core#AcceptanceCriterion>",
+          "status": "<https://qualitylab.dev/ontology/core#Specified>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+          "kind": "<https://qualitylab.dev/ontology/core#IdentityAlias>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+          "kind": "<https://qualitylab.dev/ontology/core#IdentityAlias>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+          "kind": "<https://qualitylab.dev/ontology/core#Screen>",
+          "status": "<https://qualitylab.dev/ontology/core#Discovered>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "kind": "<https://qualitylab.dev/ontology/core#Screen>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "kind": "<https://qualitylab.dev/ontology/core#Screen>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "kind": "<https://qualitylab.dev/ontology/core#Screen>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "kind": "<https://qualitylab.dev/ontology/core#Screen>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        }
+      ]
+    },
+    {
+      "id": "q-inferred-interface-membership",
+      "scope": "inferred",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?label WHERE {?record a ql:Interface ; rdfs:label ?label .}",
+      "rows": [
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+          "label": "\"Public entry\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "label": "\"Requester cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "label": "\"Requester case detail\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "label": "\"Agent cases\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "label": "\"Agent queue\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        }
+      ]
+    },
+    {
+      "id": "q-inferred-requirement-membership",
+      "scope": "inferred",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?externalId WHERE {?record a ql:Requirement ; ql:externalId ?externalId .}",
+      "rows": [
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+          "externalId": "\"SUP-1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+          "externalId": "\"SUP-1-a\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+          "externalId": "\"SUP-1-b\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        }
+      ]
+    },
+    {
+      "id": "q-inferred-record-count",
+      "scope": "inferred",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT (COUNT(DISTINCT ?record) AS ?count) WHERE {?record a ql:DiscoveryRecord ; ql:source ?source .}",
+      "rows": [
+        {
+          "count": "\"10\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+        }
+      ]
+    },
+    {
+      "id": "q-provenance-per-record",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?artifact ?hash ?pointer WHERE {?record ql:status ?status ; ql:source ?source . ?source ql:artifact ?artifact ; ql:sha256 ?hash ; ql:pointer ?pointer .}",
+      "rows": [
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f>",
+          "artifact": "\"application-model.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/requirements/userStories/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42>",
+          "artifact": "\"application-model.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/requirements/acceptanceCriteria/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5>",
+          "artifact": "\"application-model.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/requirements/acceptanceCriteria/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/runtimeGraph/pages/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/runtimeGraph/pages/2\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/screens/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/runtimeGraph/pages/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/runtimeGraph/pages/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/runtimeGraph/pages/2\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "artifact": "\"application-manifest.json\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "hash": "\"cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "pointer": "\"/web/runtimeGraph/pages/3\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        }
+      ]
+    },
+    {
+      "id": "q-operation-payload-separation",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?property ?direction ?datatype ?path ?method WHERE {?property ql:describesOperation ?operation ; ql:direction ?direction ; ql:dataType ?datatype . ?operation ql:path ?path ; ql:method ?method .}",
+      "rows": []
+    },
+    {
+      "id": "q-role-alias-associations",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?screen ?role ?identity ?label WHERE {?screen ql:observedFor ?identity ; ql:role ?role . ?identity rdfs:label ?label .}",
+      "rows": [
+        {
+          "screen": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "role": "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "identity": "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+          "label": "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "screen": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "role": "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "identity": "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+          "label": "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "screen": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "role": "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "identity": "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+          "label": "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "screen": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "role": "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "identity": "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+          "label": "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        }
+      ]
+    },
+    {
+      "id": "q-no-cross-role-navigation",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?from ?to WHERE {?from ql:navigatesTo ?to ; ql:role ?a . ?to ql:role ?b . FILTER (?a != ?b)}",
+      "rows": []
+    },
+    {
+      "id": "q-no-invented-assertions",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?kind WHERE { VALUES ?kind {ql:BusinessConcept ql:BusinessRule ql:Assertion ql:Finding ql:Observation} ?record a ?kind }",
+      "rows": []
+    },
+    {
+      "id": "q-link-provenance-reification",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?link ?from ?to ?predicate ?pointer WHERE {?link a ql:RelationshipEvidence ; ql:from ?from ; ql:to ?to ; ql:predicate ?predicate ; ql:source ?source . ?source ql:pointer ?pointer .}",
+      "rows": [
+        {
+          "link": "<urn:qualitylab:project:support-scopes:relationship:e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5>",
+          "from": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "to": "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+          "predicate": "<https://qualitylab.dev/ontology/core#observedFor>",
+          "pointer": "\"/web/runtimeGraph/pages/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "link": "<urn:qualitylab:project:support-scopes:relationship:ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a>",
+          "from": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "to": "<urn:qualitylab:project:support-scopes:record:e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737>",
+          "predicate": "<https://qualitylab.dev/ontology/core#observedFor>",
+          "pointer": "\"/web/runtimeGraph/pages/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "link": "<urn:qualitylab:project:support-scopes:relationship:d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256>",
+          "from": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "to": "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+          "predicate": "<https://qualitylab.dev/ontology/core#observedFor>",
+          "pointer": "\"/web/runtimeGraph/pages/2\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "link": "<urn:qualitylab:project:support-scopes:relationship:bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899>",
+          "from": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "to": "<urn:qualitylab:project:support-scopes:record:0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751>",
+          "predicate": "<https://qualitylab.dev/ontology/core#observedFor>",
+          "pointer": "\"/web/runtimeGraph/pages/3\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "link": "<urn:qualitylab:project:support-scopes:relationship:77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8>",
+          "from": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "to": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "predicate": "<https://qualitylab.dev/ontology/core#navigatesTo>",
+          "pointer": "\"/web/runtimeGraph/edges/0\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        },
+        {
+          "link": "<urn:qualitylab:project:support-scopes:relationship:3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad>",
+          "from": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "to": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "predicate": "<https://qualitylab.dev/ontology/core#navigatesTo>",
+          "pointer": "\"/web/runtimeGraph/edges/1\"^^<http://www.w3.org/2001/XMLSchema#string>"
+        }
+      ]
+    },
+    {
+      "id": "q-asserted-versus-inferred-class-membership",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record WHERE {?record a ql:DiscoveryRecord .}",
+      "rows": []
+    },
+    {
+      "id": "q-distinct-observed-vs-discovered-screens",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?path ?role ?status WHERE {?record a ql:Screen ; ql:path ?path ; ql:role ?role ; ql:status ?status}",
+      "rows": [
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db>",
+          "path": "\"/cases\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "role": "\"anonymous\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "status": "<https://qualitylab.dev/ontology/core#Discovered>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc>",
+          "path": "\"/cases\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "role": "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b>",
+          "path": "\"/cases/detail\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "role": "\"requester\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee>",
+          "path": "\"/cases\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "role": "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        },
+        {
+          "record": "<urn:qualitylab:project:support-scopes:record:2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a>",
+          "path": "\"/queue\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "role": "\"agent\"^^<http://www.w3.org/2001/XMLSchema#string>",
+          "status": "<https://qualitylab.dev/ontology/core#Observed>"
+        }
+      ]
+    }
+  ],
+  "production_queries": {
+    "inventory": [
+      {
+        "kind": "https://qualitylab.dev/ontology/core#AcceptanceCriterion",
+        "count": "2"
+      },
+      {
+        "kind": "https://qualitylab.dev/ontology/core#DiscoveryRecord",
+        "count": "10"
+      },
+      {
+        "kind": "https://qualitylab.dev/ontology/core#IdentityAlias",
+        "count": "2"
+      },
+      {
+        "kind": "https://qualitylab.dev/ontology/core#Requirement",
+        "count": "3"
+      },
+      {
+        "kind": "https://qualitylab.dev/ontology/core#Screen",
+        "count": "5"
+      },
+      {
+        "kind": "https://qualitylab.dev/ontology/core#UserStory",
+        "count": "1"
+      }
+    ],
+    "navigation": [
+      {
+        "fromPath": "/cases",
+        "toPath": "/cases/detail",
+        "role": "requester"
+      },
+      {
+        "fromPath": "/cases",
+        "toPath": "/queue",
+        "role": "agent"
+      }
+    ],
+    "requirements-without-semantic-assertions": [
+      {
+        "criterion": "urn:qualitylab:project:support-scopes:record:e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42",
+        "externalId": "SUP-1-a"
+      },
+      {
+        "criterion": "urn:qualitylab:project:support-scopes:record:a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5",
+        "externalId": "SUP-1-b"
+      }
+    ]
+  }
+}

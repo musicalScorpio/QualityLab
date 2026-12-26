@@ -29,7 +29,11 @@
     "test:semantic": "node tools/semantic-checks.mjs",
     "validate:agents": "node ./tools/validate-agent-definitions.mjs",
     "qualitylab": "node ./bin/qualitylab.js",
-    "serve": "node ./bin/qualitylab.js serve"
+    "serve": "node ./bin/qualitylab.js serve",
+    "test:semantic:golden": "node tools/semantic-evals.mjs golden",
+    "test:semantic:independent": "node tools/semantic-evals.mjs independent",
+    "test:semantic:mutation": "node tools/semantic-evals.mjs mutation",
+    "test:semantic:eval": "node tools/semantic-evals.mjs gate"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",

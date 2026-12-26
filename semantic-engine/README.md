@@ -27,3 +27,6 @@ also be selected with an absolute `QUALITYLAB_SEMANTIC_PYTHON` path.
 The process operates in a temporary working directory with a minimal environment.
 It is trusted local code, not a security sandbox. The graph can contain sensitive
 application information and inherits the evidence project's access restrictions.
+
+Run the additional M1.1 developer evaluation gates using `npm run test:semantic:eval`
+from the repository checkout. See [semantic evaluations](../semantic-evals/README.md).

@@ -96,6 +96,30 @@ No full OS sandbox is asserted for the trusted compiler. M2 will require
 separate least-privilege execution and verified retrieval boundaries before
 allowing any LLM to inspect application knowledge.
 
+## M1.1: semantic evaluation gate
+
+M1.1 evaluates the compiler separately from applications and known defects.
+An independent agent creates a golden corpus from the public vocabulary,
+schema and graph contract, a second agent authors adverse and metamorphic
+scenarios, and a third creates a curated mutation catalog. The golden runner
+passes only synthetic evidence to a staged copy of the compiler, freezes the
+output, then compares it against expected graphs and competency question
+answers. The mutation runner applies single semantic violations to disposable
+copies and requires every one to be detected by automated tests, with a clean
+baseline and original source integrity check.
+
+The contract now also matches source JSON pointer categories at the compiler
+boundary (requirement indexes, explicit API operation/property pointers and
+runtime/static screen/edge pointers). Property direction and direct
+relationship origin must agree with evidence, and routes containing dot
+segments are invalid. The projector also rejects malformed HTTP method types
+and array-valued schema property maps rather than inventing valid facts. These defense-in-depth checks were motivated by
+independent synthetic negative tests, not target application defects.
+
+See [M1.1 semantic evaluation](../semantic-evals/README.md) for evidence
+governance, actual command usage and limitations. Evaluation of business truth
+and LLM-generated domain discovery remains an M2 objective.
+
 ## Later milestones
 
 - M2: LLM proposes new domain classes, properties, relationships, business rules

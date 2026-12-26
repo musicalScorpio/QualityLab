@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "projectId": "support-scopes",
+  "runId": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+  "records": [
+    {
+      "id": "c65afbf59c8d0eb87f3292dd6a44b4a72aaee9d27d86e1da1639eb450b083c8f",
+      "kind": "UserStory",
+      "label": "Support user can view a case labelled \"résumé\".",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97",
+        "pointer": "/requirements/userStories/0"
+      },
+      "attributes": {
+        "externalId": "SUP-1",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "e595badb867300608dded2120b54d9a6009c8dd7d6a41a0da121560dd0a7ae42",
+      "kind": "AcceptanceCriterion",
+      "label": "A case detail can be opened.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97",
+        "pointer": "/requirements/acceptanceCriteria/0"
+      },
+      "attributes": {
+        "externalId": "SUP-1-a",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "a30da87cc5d8df18bb7043280c7a944bcaa22b75295d2e84d0e5f4cfcc9789c5",
+      "kind": "AcceptanceCriterion",
+      "label": "An agent can view a work queue.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "93cd0f9b46a5eaf7dace9470ba6f789ace5e5e14af939587296c991649df1b97",
+        "pointer": "/requirements/acceptanceCriteria/1"
+      },
+      "attributes": {
+        "externalId": "SUP-1-b",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737",
+      "kind": "IdentityAlias",
+      "label": "requester",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/0"
+      },
+      "attributes": {}
+    },
+    {
+      "id": "0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751",
+      "kind": "IdentityAlias",
+      "label": "agent",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/2"
+      },
+      "attributes": {}
+    },
+    {
+      "id": "c64881730d159652de34f4d612ad7abf26e1983d1ffd2df2f6691ca6916489db",
+      "kind": "Screen",
+      "label": "Public entry",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "abc",
+        "pointer": "/web/screens/0"
+      },
+      "attributes": {
+        "path": "/cases",
+        "role": "anonymous"
+      }
+    },
+    {
+      "id": "90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc",
+      "kind": "Screen",
+      "label": "Requester cases",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/0"
+      },
+      "attributes": {
+        "path": "/cases",
+        "role": "requester"
+      }
+    },
+    {
+      "id": "f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b",
+      "kind": "Screen",
+      "label": "Requester case detail",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/1"
+      },
+      "attributes": {
+        "path": "/cases/detail",
+        "role": "requester"
+      }
+    },
+    {
+      "id": "0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee",
+      "kind": "Screen",
+      "label": "Agent cases",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/2"
+      },
+      "attributes": {
+        "path": "/cases",
+        "role": "agent"
+      }
+    },
+    {
+      "id": "2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a",
+      "kind": "Screen",
+      "label": "Agent queue",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/3"
+      },
+      "attributes": {
+        "path": "/queue",
+        "role": "agent"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "e57bb4d12f019d00907af5e9424fc12c0c3b58bbd4470f4b93fc853e2e5261a5",
+      "kind": "observedFor",
+      "from": "90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc",
+      "to": "e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/0"
+      }
+    },
+    {
+      "id": "ae245d18f59d76689324a5e256ac4e9c942290c2dec1d74a7d4d7397ed85ea7a",
+      "kind": "observedFor",
+      "from": "f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b",
+      "to": "e70d86d8b315ee6b8ab1e53c2b09fc0766b76c2b82dc86078038931f0d739737",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/1"
+      }
+    },
+    {
+      "id": "d19e539083cd81435f0a9a5163e42571bb1e0d4d3b863fd459033f123eff2256",
+      "kind": "observedFor",
+      "from": "0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee",
+      "to": "0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/2"
+      }
+    },
+    {
+      "id": "bf44b0321647d1ee8c60867c258cf60e8712a386fde0a3c1e6ababb7176f3899",
+      "kind": "observedFor",
+      "from": "2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a",
+      "to": "0191ac3815842d5409a1d7a9ba6b5c39f19dbeb82b9f7efd522b116e9fe3a751",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/pages/3"
+      }
+    },
+    {
+      "id": "77e5e5d010f5c47dcdcf50713465e99d10f95aa86f6f100c71f333024cb311f8",
+      "kind": "navigatesTo",
+      "from": "90324a5ec9c1b40789cd6508ddbce1a6042a9fbc83c7be84a3935e3125d73fdc",
+      "to": "f4628de31d65cff15048edc010a53535b53ff75503a60b4c2efa9bcdfa162d2b",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/edges/0"
+      }
+    },
+    {
+      "id": "3f777b1379fc1de7003e4c8ec26da1ef5c90c214b2d64c3a175e815dca5788ad",
+      "kind": "navigatesTo",
+      "from": "0fda830b640425b0a916debf4783d1551ec125520d65df957a360936fb218eee",
+      "to": "2e5434c6fdf6faff3307cb3e958b6ae74af7267c0c8842d78584be9c48d6907a",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "cf622fe64c651d748a9aa8f0b25347ecaa5c6e3191d79a20f128ee98971b8bd4",
+        "pointer": "/web/runtimeGraph/edges/1"
+      }
+    }
+  ],
+  "omissions": {
+    "unapprovedRequirement": 1,
+    "invalidRecord": 2,
+    "unresolvedNavigation": 3
+  }
+}

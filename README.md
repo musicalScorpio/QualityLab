@@ -13,6 +13,7 @@ while preserving approved product intent, safe scope and reproducible evidence.
 | --- | --- | --- |
 | Autonomous Quality Verification | Existing intake, UI/API discovery, strategy, generation, execution, coverage and reporting | Existing, unchanged |
 | Semantic Quality Intelligence (M0/M1) | Read-only baseline capture, deterministic evidence projection, RDF compilation, SHACL validation, OWL RL and SPARQL | Implemented, opt-in |
+| Semantic evaluation (M1.1) | Independent exact golden graphs and competency queries, adversarial/metamorphic tests, curated mutation testing | Implemented, developer-only |
 | Semantic Quality Intelligence (M2/M3) | LLM-driven discovery of new concepts and business rules, semantic test obligations and execution | Planned |
 | Comparative evaluation (M4/M5) | Budget-matched comparisons, incremental semantic memory and broader reuse | Planned; no measured defect lift yet |
 
@@ -76,6 +77,55 @@ M1 does not yet infer domain concepts from natural language, implement semantic
 business oracles, or generate additional scenarios. Its semantic assertion-gap
 query is not the existing coverage metric.
 
+### M1.1 — Independently evaluate the semantic engine
+
+Before adding an LLM ontology discovery agent, verify the quality of the
+deterministic semantic infrastructure. Run the automated gates from a source
+checkout (after installing the optional Python environment above):
+
+```bash
+npm test
+npm run test:semantic:eval
+```
+
+The optional evaluation command runs the original semantic integration tests,
+golden oracle checks, independent adversarial and metamorphic tests, and curated compiler and evidence
+projection mutation matrices. Individual commands are available:
+
+```bash
+npm run test:semantic:golden
+npm run test:semantic:independent
+npm run test:semantic:mutation
+```
+
+The golden corpus contains independently authored synthetic projects (library
+roles, observatory booking API, support role scopes, an empty snapshot), 19
+negative cases, 556 exact asserted RDF triples and 48 competency questions.
+Expected graphs and answer multisets are specified before compiler execution,
+not snapshots accepted from its output. The evaluator tests actual fixed
+production queries as well as independent competency queries. A generated
+graph with a wrong or invented triple fails even if it has the correct count.
+
+Three independent agent workstreams authored the initial golden corpus,
+adversarial tests and mutation runner. They used the public contract and
+synthetic fixtures; none used any real application's known bugs or prior
+benchmark findings. Execution of these tests is deterministic, fully automated,
+and requires no additional model calls. See the
+[independent agent protocol](semantic-evals/agents/README.md) for reproducing
+the authoring workflow with an approved harness.
+
+M1.1's mutation gate requires every curated mutant to be killed; a timeout,
+invalid mutation, or failing baseline is an infrastructure failure rather than
+a successful kill. Results are saved to the git-ignored
+`semantic-evals/reports/golden.json`, `semantic-evals/reports/mutations.json`,
+and `semantic-evals/reports/projection-mutations.json`.
+A 100% curated mutation score does not claim exhaustive defect detection.
+
+The [M1.1 evaluation guide](semantic-evals/README.md) documents the commands,
+fixture provenance, interpretation and limits. Developer goldens are deliberately
+not application discovery inputs. M2 must isolate its model-powered agents from
+the evaluator and its answers before evaluating automatic ontology discovery.
+
 ### LLM vs deterministic knowledge engineering
 
 The design separates LLM interpretation (M2: candidate domain concepts,
@@ -109,6 +159,7 @@ unmatched findings. No benchmark or improvement is claimed by M1.
 | [`ontology/`](ontology/README.md) | Universal OWL vocabulary, SHACL shapes, JSON schema and SPARQL queries; domain and pattern extension points |
 | [`semantic-engine/`](semantic-engine/README.md) | Optional local Python compiler, reasoning, validation and tests |
 | `src/semantic/` | Read-only Node adapter, provenance projection and baseline snapshots |
+| [`semantic-evals/`](semantic-evals/README.md) | Independent golden corpus, evaluator, agent-authored adversarial tests and compiler mutations (M1.1) |
 | [`benchmarks/`](benchmarks/README.md) | Baseline protocol, reproducibility and equal-budget experiment |
 | [Semantic architecture](docs/SEMANTIC_ARCHITECTURE.md) | Detailed data flow, scope, governance and planned evolution |
 

@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "projectId": "library-roles",
+  "runId": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+  "records": [
+    {
+      "id": "9502e8ab4a7462d6d87cd82c18885248c4816ebebc35e0c5a888f13beb93bdf8",
+      "kind": "UserStory",
+      "label": "A patron may browse the public catalogue.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "3dc510a287bd52157038a13a7b0e063632b56581a009260c2772f2e29686a181",
+        "pointer": "/requirements/userStories/0"
+      },
+      "attributes": {
+        "externalId": "LIB-1",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "9502e8ab4a7462d6d87cd82c18885248c4816ebebc35e0c5a888f13beb93bdf8",
+      "kind": "AcceptanceCriterion",
+      "label": "Borrowable items can be listed.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "3dc510a287bd52157038a13a7b0e063632b56581a009260c2772f2e29686a181",
+        "pointer": "/requirements/acceptanceCriteria/0"
+      },
+      "attributes": {
+        "externalId": "LIB-1-a",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "0cd9a7b2de17b0ce756c8c41e36246055e06bb8fa756f9390600c8ff80a4d50a",
+      "kind": "AcceptanceCriterion",
+      "label": "A staff member can register a loan.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "3dc510a287bd52157038a13a7b0e063632b56581a009260c2772f2e29686a181",
+        "pointer": "/requirements/acceptanceCriteria/1"
+      },
+      "attributes": {
+        "externalId": "LIB-1-b",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "60dd3914fd6094e4af38268da3f707dfdfdbc2bb49624190e6d7c65575d00db7",
+      "kind": "ApiOperation",
+      "label": "GET /books",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/0"
+      },
+      "attributes": {
+        "path": "/books",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "0adedbdd42889342dfd9921adee1de3fc2d684d517f33baf80d796bf60fccb8c",
+      "kind": "ApiOperation",
+      "label": "POST /loans",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/1"
+      },
+      "attributes": {
+        "path": "/loans",
+        "method": "POST"
+      }
+    },
+    {
+      "id": "e1fe02fbd783217d8fa48e276f45ca156258cc5a1d8a72f5dc6c5b9de461f19b",
+      "kind": "ApiProperty",
+      "label": "bookId",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/0/responseSchema/properties/bookId"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "string"
+      }
+    },
+    {
+      "id": "67e8e4d3606192b37d8aa2d1ced17796379a4df02ce01e5b7642cbed6915f2f0",
+      "kind": "ApiProperty",
+      "label": "bookId",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/1/requestSchema/properties/bookId"
+      },
+      "attributes": {
+        "direction": "request",
+        "dataType": "string"
+      }
+    },
+    {
+      "id": "b138e91c503d2a8e2340cff9dfe25ea024731e16609891996d51a5cb9859a49a",
+      "kind": "ApiProperty",
+      "label": "loanId",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/1/responseSchema/properties/loanId"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "integer"
+      }
+    },
+    {
+      "id": "f54e8691af17ddadd8d95a15a1a77041fcaf382a7f42ee5f3e4c36463924e4b2",
+      "kind": "IdentityAlias",
+      "label": "patron",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/0"
+      },
+      "attributes": {}
+    },
+    {
+      "id": "0865b68b04711587c20cab8021800e965bf58d4beeea0e8605d65670863eb5be",
+      "kind": "IdentityAlias",
+      "label": "staff",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/2"
+      },
+      "attributes": {}
+    },
+    {
+      "id": "8bc7aadcf738ec351645d398b1044dd6c74a2187d8ae292d0934c0816bdc8218",
+      "kind": "Screen",
+      "label": "Patron catalogue",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/0"
+      },
+      "attributes": {
+        "path": "/catalogue",
+        "role": "patron"
+      }
+    },
+    {
+      "id": "93ce2f6c15287ffc602afd9fee05dfeeea38151e796b4ac635be2a16229adba5",
+      "kind": "Screen",
+      "label": "Patron book detail",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/1"
+      },
+      "attributes": {
+        "path": "/books/detail",
+        "role": "patron"
+      }
+    },
+    {
+      "id": "d8ffd036f9c38d2007c72addcfb5021e3d08d8292d7b31c92786db72cd13c715",
+      "kind": "Screen",
+      "label": "Staff catalogue",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/2"
+      },
+      "attributes": {
+        "path": "/catalogue",
+        "role": "staff"
+      }
+    },
+    {
+      "id": "9b3be9ba9d67f45ce14560d4d5045e61cab008cb4d3544bc8a56cbb3aa44aedf",
+      "kind": "Screen",
+      "label": "Staff loan register",
+      "status": "observed",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/3"
+      },
+      "attributes": {
+        "path": "/loans/register",
+        "role": "staff"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "c6a63a50f56e1eed45e797b8ba8f529c0e144766be8ce9e386c2959bc728ad67",
+      "kind": "navigatesTo",
+      "from": "8bc7aadcf738ec351645d398b1044dd6c74a2187d8ae292d0934c0816bdc8218",
+      "to": "93ce2f6c15287ffc602afd9fee05dfeeea38151e796b4ac635be2a16229adba5",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/edges/0"
+      }
+    },
+    {
+      "id": "506ce221123828023d64de16bd40339a2875e74ee9f7e6c5a58a3065a8a4fbe4",
+      "kind": "navigatesTo",
+      "from": "d8ffd036f9c38d2007c72addcfb5021e3d08d8292d7b31c92786db72cd13c715",
+      "to": "9b3be9ba9d67f45ce14560d4d5045e61cab008cb4d3544bc8a56cbb3aa44aedf",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/edges/1"
+      }
+    },
+    {
+      "id": "925530f66c7282d44647dfe712c1278bae0ac40b24a6355fbec3a69f8c2a9831",
+      "kind": "observedFor",
+      "from": "8bc7aadcf738ec351645d398b1044dd6c74a2187d8ae292d0934c0816bdc8218",
+      "to": "f54e8691af17ddadd8d95a15a1a77041fcaf382a7f42ee5f3e4c36463924e4b2",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/0"
+      }
+    },
+    {
+      "id": "1c06d92966c08ca200d0a373e5fb28c71fba1762cea48715cd689016532dac79",
+      "kind": "observedFor",
+      "from": "93ce2f6c15287ffc602afd9fee05dfeeea38151e796b4ac635be2a16229adba5",
+      "to": "f54e8691af17ddadd8d95a15a1a77041fcaf382a7f42ee5f3e4c36463924e4b2",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/1"
+      }
+    },
+    {
+      "id": "aa10fc683e3ae8e49345a10e88946487f19895642bffc65c75d01fa5a011d371",
+      "kind": "observedFor",
+      "from": "d8ffd036f9c38d2007c72addcfb5021e3d08d8292d7b31c92786db72cd13c715",
+      "to": "0865b68b04711587c20cab8021800e965bf58d4beeea0e8605d65670863eb5be",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/2"
+      }
+    },
+    {
+      "id": "3c5009ef4cfd9cf71bcd96623de73e640ccd3372e53e89652cb338283c6e7b2a",
+      "kind": "observedFor",
+      "from": "9b3be9ba9d67f45ce14560d4d5045e61cab008cb4d3544bc8a56cbb3aa44aedf",
+      "to": "0865b68b04711587c20cab8021800e965bf58d4beeea0e8605d65670863eb5be",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/web/runtimeGraph/pages/3"
+      }
+    },
+    {
+      "id": "541ec37e3401ca01f93e8b3c167faa84abc1601880985e1e99677c70e3e8d3e4",
+      "kind": "describesOperation",
+      "from": "e1fe02fbd783217d8fa48e276f45ca156258cc5a1d8a72f5dc6c5b9de461f19b",
+      "to": "60dd3914fd6094e4af38268da3f707dfdfdbc2bb49624190e6d7c65575d00db7",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/0/responseSchema/properties/bookId"
+      }
+    },
+    {
+      "id": "ce458f41e3a58d269ef98b71ba1f330eaec50630e349a82e30af6efe8e119970",
+      "kind": "describesOperation",
+      "from": "67e8e4d3606192b37d8aa2d1ced17796379a4df02ce01e5b7642cbed6915f2f0",
+      "to": "0adedbdd42889342dfd9921adee1de3fc2d684d517f33baf80d796bf60fccb8c",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/1/requestSchema/properties/bookId"
+      }
+    },
+    {
+      "id": "5aee19f558c2d294609e88067b8aaeeef1866015ea3e1c1ae2885b43a561d9cf",
+      "kind": "describesOperation",
+      "from": "b138e91c503d2a8e2340cff9dfe25ea024731e16609891996d51a5cb9859a49a",
+      "to": "0adedbdd42889342dfd9921adee1de3fc2d684d517f33baf80d796bf60fccb8c",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "335f79fb9bd6de6318c38c4c14137b456756f3a33235df5f6278897b3595fa06",
+        "pointer": "/api/operations/1/responseSchema/properties/loanId"
+      }
+    }
+  ],
+  "omissions": {
+    "unapprovedRequirement": 0,
+    "invalidRecord": 0,
+    "unresolvedNavigation": 0
+  }
+}

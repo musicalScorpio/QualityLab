@@ -68,3 +68,8 @@ methodology and synthetic leakage checks. Historical external application runs
 and fresh equal-budget experiments must be captured from the operator's local
 evidence projects. M1 produces graphs, not new test execution or defect lift.
 M4 will implement automated comparisons.
+
+M1.1 independently evaluates the semantic infrastructure using synthetic golden
+graphs, competency questions, negative tests and curated mutations. These are
+not application defect inventories or measurements of defect discovery lift.
+See [the separate semantic evaluation gate](../semantic-evals/README.md).
