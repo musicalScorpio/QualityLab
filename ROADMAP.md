@@ -1,7 +1,7 @@
 # QualityLab — Semantic Quality Intelligence roadmap
 
 **Last updated:** 2026-12-26
-**Current milestone:** M2.0 is next; no M2 implementation has started.
+**Current milestone:** M2.0 — ready for implementation; no M2 implementation has started.
 **Scope:** Add ontology-driven verification to the existing autonomous QualityLab
 workflow, without replacing it. This is the single consolidated implementation
 plan and milestone status index. Detailed contracts and evidence live in linked
@@ -59,8 +59,8 @@ Each increment adds a responsibility and an independently testable boundary.
 
 The diagrams below show architectural evolution, not six competing pipelines.
 **Blue** = original functionality retained; **green** = implemented addition;
-**purple, dashed border** = proposed addition; **amber** = restricted evaluation
-or private data. M0–M1.1 are in the repository. M2–M5 are design projections.
+**purple, dashed border** = scheduled addition (not yet implemented); **amber** = restricted evaluation
+or private data. M0–M1.1 are in the repository. M2–M5 show the design of the remaining implementation phases.
 
 #### Starting point — Autonomous Quality Verification (before M0)
 
@@ -153,7 +153,7 @@ regressions, 993/993 golden checks and 35/35 curated mutations killed. These
 are developer-side engine tests, **never runtime discovery input**. The
 [verification report](docs/M1_1_VERIFICATION.md) records results and limitations.
 
-#### M2 — Discover domain knowledge automatically (planned)
+#### M2 — Discover domain knowledge automatically
 
 ```mermaid
 flowchart TD
@@ -182,7 +182,7 @@ flowchart TD
     class H restricted
 ```
 
-**Maturity gained (if gates pass):** probabilistic interpretation on top of the
+**Maturity objective:** probabilistic interpretation on top of the
 deterministic foundation. The discovery agent can propose new concepts,
 attributes, relations, states, constraints and questions from clean evidence.
 The compiler and policy, not the model, control accepted facts. The critic
@@ -190,7 +190,7 @@ uses the same isolated evidence; neither sees evaluation answers; no evaluation
 feedback to discovery. M2 must prove the capability boundary and ontology
 quality before producing any additional test obligations. [M2 detailed plan](docs/M2_IMPLEMENTATION_PLAN.md).
 
-#### M3 — Use qualified semantic knowledge to add verification (planned)
+#### M3 — Use qualified semantic knowledge to add verification
 
 ```mermaid
 flowchart TD
@@ -206,7 +206,7 @@ flowchart TD
     class K,O,S,F,P future
 ```
 
-**Maturity gained (planned):** reason over validated relationships, constraints,
+**Maturity objective:** reason over validated relationships, constraints,
 and transitions to create extra executable, source-backed assertions, rather
 than relying only on discovered screens and conventional test strategy. Scope
 and safety stay authoritative; unresolved or inferred rules are not automatic
@@ -214,7 +214,7 @@ failures. Existing Playwright/API and other appropriate engines are reused,
 not replaced. Freeze both sources of execution evidence before independent
 comparison.
 
-#### M4 — Test the hypothesis, not the agent's confidence (planned)
+#### M4 — Test the hypothesis, not the agent's confidence
 
 ```mermaid
 flowchart TD
@@ -237,13 +237,13 @@ flowchart TD
     class H restricted
 ```
 
-**Maturity gained (planned):** an independently scored comparative experiment.
+**Maturity objective:** an independently scored comparative experiment.
 C vs B is the crucial matched-budget comparison; C vs A is also reported.
 Both existing and semantic checks are automated, and no known-defect inventory,
 matching details or scoring feedback enters any arm. A null or negative result
 is informative. No measured defect lift is claimed now.
 
-#### M5 — Evolve semantic knowledge over application versions (planned)
+#### M5 — Evolve semantic knowledge over application versions
 
 ```mermaid
 flowchart LR
@@ -257,7 +257,7 @@ flowchart LR
     class V1,V2,DELTA,G,U,T,P future
 ```
 
-**Maturity gained (conditional):** knowledge can evolve and be reused safely
+**Maturity objective:** knowledge can evolve and be reused safely
 without preserving stale or unsupported rules. Compare incremental results
 against full rebuilds; measure whether retrieval and storage changes pay off.
 MCP, GraphRAG or a graph database are optional decisions only after actual
@@ -275,16 +275,16 @@ measured comparative outcomes and governed reuse.
 | M0 | Baseline capture and experimental protocol | **Implemented**; real historical snapshots pending | Read-only baseline tooling, preserved original revision, blind comparison design |
 | M1 | Deterministic evidence-to-ontology foundation | **Implemented and verified** | Validated, provenance-linked, queryable snapshot; ordinary workflow unchanged |
 | M1.1 | Independent semantic evaluation and hardening | **Implemented and verified** | Original regressions, exact goldens, competency queries, adversarial and mutation gates pass |
-| M2 | Automatic ontology discovery agent | **Planned** | Isolated, useful, grounded domain discovery passes independent gates and pilots |
-| M3 | Semantic test obligations and execution | **Planned** | Additional executable, evidence-backed, safe tests; normal suite preserved |
-| M4 | Comparative experiment and independent defect verification | **Planned** | Frozen, budget-matched results; reproducible evaluation with limitations |
-| M5 | Incremental semantic knowledge and reuse | **Planned** | Versioned, scoped, justified reuse without erosion of blindness or correctness |
+| M2 | Automatic ontology discovery agent | **Not started** | Isolated, useful, grounded domain discovery passes independent gates and pilots |
+| M3 | Semantic test obligations and execution | **Not started** | Additional executable, evidence-backed, safe tests; normal suite preserved |
+| M4 | Comparative experiment and independent defect verification | **Not started** | Frozen, budget-matched results; reproducible evaluation with limitations |
+| M5 | Incremental semantic knowledge and reuse | **Not started** | Versioned, scoped, justified reuse without erosion of blindness or correctness |
 
 Status means implementation/evaluation of the stated deliverable, not an
 assertion that the overall hypothesis has been proven. M0/M1/M1.1 subphase IDs
 below are retrospective navigation labels for already delivered work; M2.0–M2.5
-retain the existing detailed plan. M3–M5 subphase breakdowns are proposed and
-must be reviewed before implementation, not previously agreed acceptance gates.
+retain the existing detailed plan. M3–M5 are included in the implementation roadmap; finalize detailed contracts
+and quantitative gates at the start of each phase, before executing it.
 
 ## 3. M0 — Baseline and experimental integrity
 
@@ -371,7 +371,7 @@ limitations. 100% applies to the curated mutation catalogs only.
 [projector mutations](semantic-evals/projection-mutations.mjs),
 [agent protocol](semantic-evals/agents/README.md), [verification report](docs/M1_1_VERIFICATION.md).
 
-## 6. M2 — Automatic ontology discovery (next)
+## 6. M2 — Automatic ontology discovery
 
 **Goal:** Automatically derive supported concepts, attributes, relationships,
 role/tenant scope, states, constraints and unknowns from clean approved
@@ -383,14 +383,14 @@ without evidence. M2 measures ontology quality, not actual defect lift.
 
 | Subphase | Deliverable / gate | Status |
 | --- | --- | --- |
-| **M2.0** | Freeze candidate JSON contract, evidence eligibility, scoped identities, competency questions, uncertainty policy, independent golden protocol, and a separately permissioned novel holdout. | **Next** |
-| M2.1 | Extend versioned evidence projection and build an isolated model adapter, fake-harness tests, bounded passes/spend, checkpoints and fail-closed recovery. Prove forbidden data cannot be accessed by a discovery worker. | Planned |
-| M2.2 | Implement structured ontology discovery specialist; compare deterministic/no-LLM extraction and single-pass vs bounded multi-pass LLM; stable IDs, typed candidates, evidence citations. | Planned |
-| M2.3 | Optional independent critic with the same clean input; deterministic evidence checks, conflict disposition, scoped RDF compilation, SHACL/OWL RL, query outputs and immutable snapshots. | Planned |
-| M2.4 | Independent synthetic semantic goldens, adversarial/metamorphic tests, validator/harness mutations, repeated matched-budget real-model evaluations; include rejected proposals and abstention. | Planned |
-| M2.5 | Pilot blind automatic discovery on existing local AcademyBugs and Toolshop projects (not their bug lists or historical findings). Freeze each ontology, coverage/uncertainty and costs; stop if isolation or source intent is insufficient. | Planned |
+| **M2.0** | Freeze candidate JSON contract, evidence eligibility, scoped identities, competency questions, uncertainty policy, independent golden protocol, and a separately permissioned novel holdout. | **Ready to begin** |
+| M2.1 | Extend versioned evidence projection and build an isolated model adapter, fake-harness tests, bounded passes/spend, checkpoints and fail-closed recovery. Prove forbidden data cannot be accessed by a discovery worker. | Not started |
+| M2.2 | Implement structured ontology discovery specialist; compare deterministic/no-LLM extraction and single-pass vs bounded multi-pass LLM; stable IDs, typed candidates, evidence citations. | Not started |
+| M2.3 | Optional independent critic with the same clean input; deterministic evidence checks, conflict disposition, scoped RDF compilation, SHACL/OWL RL, query outputs and immutable snapshots. | Not started |
+| M2.4 | Independent synthetic semantic goldens, adversarial/metamorphic tests, validator/harness mutations, repeated matched-budget real-model evaluations; include rejected proposals and abstention. | Not started |
+| M2.5 | Pilot blind automatic discovery on existing local AcademyBugs and Toolshop projects (not their bug lists or historical findings). Freeze each ontology, coverage/uncertainty and costs; stop if isolation or source intent is insufficient. | Not started |
 
-**Proposed gates, to pre-register before M2 evaluation:** all prior automated
+**Acceptance targets, to pre-register before M2 evaluation:** all prior automated
 regressions pass; 100% valid accepted schema/references/SHACL; zero leakage,
 cross-tenant contamination or unsupported authoritative rules; concept and
 relation precision ≥90%, recall ≥80%; competency answers ≥90%; all curated
@@ -400,7 +400,7 @@ and budget. An accepted empty graph cannot pass useful-recall gates. Compare
 single and multi-pass strategies including an independent critic versus a
 matched-budget no-critic run; no tuning with holdout results. See the detailed
 [M2 implementation plan](docs/M2_IMPLEMENTATION_PLAN.md) for the contract,
-workflow, acceptance design, security and proposed commands/files.
+workflow, acceptance design, security and implementation commands/files.
 
 **Isolation is a hard prerequisite:** a read-only filesystem or prompt policy
 alone cannot stop a harness from reading excluded data. Use an actual capability
@@ -408,28 +408,27 @@ boundary (isolated execution with permitted mounts/egress or a tool-free
 text-only model adapter) and verify it with synthetic canaries. Never enable
 provider fallback or paid inference without consent. No M2 repository code exists yet.
 
-**Proposed locations:** `agents/ontology-discovery.agent.md`, optional
+**Implementation locations:** `agents/ontology-discovery.agent.md`, optional
 `agents/ontology-critic.agent.md`, `src/semantic/discovery/`, versioned schemas
 and shapes in `ontology/`, compiler under `semantic-engine/`, developer
-fixtures/gates under `semantic-evals/m2/`. These are planned paths, not links to
-implemented files. Keep all application artifacts in their local project.
+fixtures/gates under `semantic-evals/m2/`. These paths will be created during M2; they do not exist yet. Keep all application artifacts in their local project.
 
-## 7. M3 — Semantic test obligations and autonomous execution (proposed)
+## 7. M3 — Semantic test obligations and autonomous execution
 
 **Goal:** Layer additional tests onto the regular QualityLab workflow using
 validated domain knowledge, without making hypotheses or missing observations
 into product requirements. Reuse existing test engines and providers.
 
-| Subphase | Deliverable / proposed gate | Status |
+| Subphase | Deliverable / acceptance gate | Status |
 | --- | --- | --- |
-| M3.0 | Specify a typed semantic obligation contract (rule, source, role/tenant scope, preconditions, actions, expected outcome, safe boundary and evidence). Independent synthetic oracles distinguish authoritative rules from hypotheses. | Planned |
-| M3.1 | Deterministic planning from validated constraints, allowed state transitions and relationship invariants; prioritize coverage gaps, deduplicate against existing scenarios and quantify additional obligation coverage. | Planned |
-| M3.2 | Specialist scenario/generation integration: produce scoped executable Playwright/UI or API checks, and other supported checks when intent/access warrants. Treat executable plans as untrusted; validate actions and approved data/reset policy. | Planned |
-| M3.3 | Execute through existing approved harnesses; record assertion-level evidence, traceability, blocked/unknown outcomes, reproducible reruns and snapshots. Preserve default mode, ledger and regular findings. | Planned |
-| M3.4 | Independent golden obligation/expectation tests, metamorphic and mutation gates, negative boundary tests and recovery. Require reproducible checks and zero unsupported release-blocking assertions or unauthorized actions. | Planned |
-| M3.5 | Run the additive semantic flow on scoped local app projects; freeze regular plus semantic evidence before scoring; no bug inventories enter either path. | Planned |
+| M3.0 | Specify a typed semantic obligation contract (rule, source, role/tenant scope, preconditions, actions, expected outcome, safe boundary and evidence). Independent synthetic oracles distinguish authoritative rules from hypotheses. | Not started |
+| M3.1 | Deterministic planning from validated constraints, allowed state transitions and relationship invariants; prioritize coverage gaps, deduplicate against existing scenarios and quantify additional obligation coverage. | Not started |
+| M3.2 | Specialist scenario/generation integration: produce scoped executable Playwright/UI or API checks, and other supported checks when intent/access warrants. Treat executable plans as untrusted; validate actions and approved data/reset policy. | Not started |
+| M3.3 | Execute through existing approved harnesses; record assertion-level evidence, traceability, blocked/unknown outcomes, reproducible reruns and snapshots. Preserve default mode, ledger and regular findings. | Not started |
+| M3.4 | Independent golden obligation/expectation tests, metamorphic and mutation gates, negative boundary tests and recovery. Require reproducible checks and zero unsupported release-blocking assertions or unauthorized actions. | Not started |
+| M3.5 | Run the additive semantic flow on scoped local app projects; freeze regular plus semantic evidence before scoring; no bug inventories enter either path. | Not started |
 
-**Proposed exit condition:** regular tests still pass and semantic mode is
+**Exit condition:** regular tests still pass and semantic mode is
 opt-in; each accepted expected outcome traces to a qualified rule/approved
 source; uncertain claims are deferred rather than failures; generated tests
 are runnable, safe, and evaluated independently. Measure scenario overlap and
@@ -437,22 +436,22 @@ new assertions, not number of generated scripts alone. All actual test verdicts
 are automated. Detailed thresholds, CLI and integration contracts must be
 agreed at M3.0 after M2 exit. No M3 code currently exists.
 
-## 8. M4 — Controlled comparative evaluation (proposed)
+## 8. M4 — Controlled comparative evaluation
 
 **Goal:** Test the research hypothesis without bias from known defects. M2
 ontology correctness and M3 test validity are necessary but are not evidence
 that the overall method discovers more defects.
 
-| Subphase | Deliverable / proposed gate | Status |
+| Subphase | Deliverable / acceptance gate | Status |
 | --- | --- | --- |
-| M4.0 | Pre-register hypotheses, pin target revisions/data/clean requirements, role identities, safety and reset rules, repeat count, budgets and evaluator matching policy. Prepare protected ground truth and unseen variants separately. | Planned |
-| M4.1 | Capture an original QualityLab baseline (A), plus conventional QualityLab with equivalent extra generation/execution budget (B). Capture model/harness versions, actual spend, run hashes and incomplete checks. | Planned |
-| M4.2 | Run ontology-enhanced QualityLab (C) on matched conditions and B-equivalent total budget; repeat and freeze all output before scoring. Avoid cross-arm memory or feedback. | Planned |
-| M4.3 | Automated isolated evaluator independently reproduces/deduplicates findings, matches to protected inventory, separates unmatched, unknown and false positives. Test matching itself with independent synthetic goldens and mutations. | Planned |
-| M4.4 | Compute unique verified defects, recall against independently established truth, precision where labels warrant, novel verified findings, assertion coverage, cost, tokens, wall time and repeated-run variability. Compare C vs B and C vs A; report failures as well as successes. | Planned |
-| M4.5 | Publish reproducible methodology, aggregate results/limitations and whether hypothesis is supported; keep sensitive evidence and hidden answers out of prompts/repository. Do not feed scoring back to discovery. | Planned |
+| M4.0 | Pre-register hypotheses, pin target revisions/data/clean requirements, role identities, safety and reset rules, repeat count, budgets and evaluator matching policy. Prepare protected ground truth and unseen variants separately. | Not started |
+| M4.1 | Capture an original QualityLab baseline (A), plus conventional QualityLab with equivalent extra generation/execution budget (B). Capture model/harness versions, actual spend, run hashes and incomplete checks. | Not started |
+| M4.2 | Run ontology-enhanced QualityLab (C) on matched conditions and B-equivalent total budget; repeat and freeze all output before scoring. Avoid cross-arm memory or feedback. | Not started |
+| M4.3 | Automated isolated evaluator independently reproduces/deduplicates findings, matches to protected inventory, separates unmatched, unknown and false positives. Test matching itself with independent synthetic goldens and mutations. | Not started |
+| M4.4 | Compute unique verified defects, recall against independently established truth, precision where labels warrant, novel verified findings, assertion coverage, cost, tokens, wall time and repeated-run variability. Compare C vs B and C vs A; report failures as well as successes. | Not started |
+| M4.5 | Publish reproducible methodology, aggregate results/limitations and whether hypothesis is supported; keep sensitive evidence and hidden answers out of prompts/repository. Do not feed scoring back to discovery. | Not started |
 
-**Proposed exit condition:** fixed scoring after freeze, reproducible automated
+**Exit condition:** fixed scoring after freeze, reproducible automated
 results with integrity and budgets verified, fair resource comparison, no
 biased defect input. A negative result is a legitimate completed experiment,
 not a reason to change the scoring policy. Historical runs may be descriptive;
@@ -461,21 +460,21 @@ answers may already be represented in model training; use unseen variants and
 label this limitation. [M0 benchmark protocol](benchmarks/README.md) remains
 the detailed comparison methodology.
 
-## 9. M5 — Incremental semantic knowledge, reuse and governance (proposed)
+## 9. M5 — Incremental semantic knowledge, reuse and governance
 
 **Goal:** Make validated semantic knowledge reusable over application versions
 where measured outcomes justify the additional complexity. Do not introduce a
 managed graph database simply because we have an ontology.
 
-| Subphase | Deliverable / proposed gate | Status |
+| Subphase | Deliverable / acceptance gate | Status |
 | --- | --- | --- |
-| M5.0 | Define versioning and change semantics: compare evidence fingerprints, detect added/removed/changed specifications and observations, establish identity and invalidation policy. | Planned |
-| M5.1 | Implement incremental snapshot/diff and provenance-aware dependency invalidation; obsolete/stale facts excluded from authoritative decisions. Version history remains immutable. | Planned |
-| M5.2 | If M4 justifies it, reuse generic semantic patterns and scoped retrieval across agents within authorized project/version/tenant boundaries. Never import evaluator outcomes or protected test answers. | Planned |
-| M5.3 | Benchmark local graph storage/query performance; evaluate scoped MCP or GraphRAG only if retrieval workload and security requirements warrant. No mandatory Neo4j. | Planned |
-| M5.4 | Independent version-drift, stale-knowledge, access-boundary, corruption/recovery, golden and mutation tests; compare incremental vs full rebuild correctness and cost. | Planned |
+| M5.0 | Define versioning and change semantics: compare evidence fingerprints, detect added/removed/changed specifications and observations, establish identity and invalidation policy. | Not started |
+| M5.1 | Implement incremental snapshot/diff and provenance-aware dependency invalidation; obsolete/stale facts excluded from authoritative decisions. Version history remains immutable. | Not started |
+| M5.2 | If M4 justifies it, reuse generic semantic patterns and scoped retrieval across agents within authorized project/version/tenant boundaries. Never import evaluator outcomes or protected test answers. | Not started |
+| M5.3 | Benchmark local graph storage/query performance; evaluate scoped MCP or GraphRAG only if retrieval workload and security requirements warrant. No mandatory Neo4j. | Not started |
+| M5.4 | Independent version-drift, stale-knowledge, access-boundary, corruption/recovery, golden and mutation tests; compare incremental vs full rebuild correctness and cost. | Not started |
 
-**Proposed exit condition:** persisted knowledge is version-aware, scoped,
+**Exit condition:** persisted knowledge is version-aware, scoped,
 reproducible, and no stale or unauthorized facts influence verdicts; measurable
 benefit over rebuilding justifies continued investment. Defer new technologies
 if there is no demonstrated need. No M5 implementation has begun.
@@ -517,7 +516,7 @@ See [project instructions](AGENTS.md) and [M1.1 verification](docs/M1_1_VERIFICA
 | `AcademyBugs/.qualitylab/` | Separate private application run history, baseline and semantic snapshots |
 | `.qualitylab/benchmarks/baselines/<run-id>.json` | M0 capture, per application project |
 | `.qualitylab/ontology/runs/<run-id>/snapshot-*/` | Existing M1 evidence, asserted RDF graph and summary |
-| `.qualitylab/ontology/runs/<run-id>/discovery-*/` | Proposed M2 domain discovery artifacts, separate per app |
+| `.qualitylab/ontology/runs/<run-id>/discovery-*/` | M2 domain discovery artifacts (created during M2), separate per app |
 | Separately permissioned evaluator workspace | Frozen scoring, holdouts and private defect inventories; never accessible to discovery |
 
 Local application projects already exist on the owner's Mac. Their run histories
@@ -528,8 +527,7 @@ handoff and safe historic baseline capture commands.
 ## 12. Decision record and next action
 
 The current code baseline is the published M0/M1 and M1.1 implementation plus
-planning documentation. No full defect-lift result has been measured. **Next:
-start M2.0 only after agreement on the structured discovery and independent
+planning documentation. No full defect-lift result has been measured. **Start M2.0 by finalizing the structured discovery and independent
 holdout/evaluation contract.** Keep all of the regular verification functionality
 in parallel. M0.4 can be captured on the Mac independently of M2 synthetic work.
 
