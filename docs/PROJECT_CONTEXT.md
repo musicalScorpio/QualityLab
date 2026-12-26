@@ -101,8 +101,10 @@ must not directly mutate the trusted graph or define arbitrary executable rules.
 | M4 — measurable comparison | Matched-budget and independently scored experiments, using frozen outputs and blind defect evaluation. Planned. |
 | M5 — semantic memory and evolution | Incremental version-aware graphs, retrieval/MCP only if justified. Planned. |
 
-The M0/M1 and M1.1 implementation commits are `3912987` and `89f3073`.
-The last implementation verification recorded 144/144 default regression tests,
+The published M0/M1 and M1.1 implementation commits are `2520461` and
+`f60e3ad`. The original local commits `3912987` and `89f3073` had identical
+source trees at publication. The M1.1 implementation verification recorded
+144/144 default regression tests,
 23/23 independent golden cases, 993/993 golden checks, 48/48 competency
 questions, 556/556 exact expected triples with no extra triples, 27/27 curated
 compiler mutants and 8/8 projector mutants killed. These are synthetic
@@ -111,6 +113,10 @@ runs exposed provenance/pointer consistency and projector input-validation
 weaknesses; independent tests caught them, fixes were made without changing
 golden expectations. Read the full [verification record](M1_1_VERIFICATION.md)
 for all gates, before/after figures, mutation scope and browser limitations.
+The later M1.1.6 unified verification kickoff (`102be4b`) passed all seven
+current stages, including 149/149 default regression tests, and the first
+GitHub Actions run completed successfully. See [verification gates](VERIFICATION_GATES.md)
+and [local Codex handoff](LOCAL_CODEX_HANDOFF.md).
 
 ## App projects and their local evidence
 

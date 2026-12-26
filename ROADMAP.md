@@ -524,7 +524,8 @@ The first complete kickoff passed all seven currently implemented stages in
 checks and 35/35 curated mutants. See the verification record for the existing
 compatible Chromium used in the restricted development environment; the
 standard browser download and GitHub-hosted execution have not been verified
-by that local run.
+by that local run. The separate first GitHub Actions run for `102be4b`
+subsequently completed successfully: [workflow run 52009565941](https://github.com/musicalScorpio/QualityLab/actions/runs/52009565941).
 See [verification gates](docs/VERIFICATION_GATES.md) for exact commands,
 conditions, failure recovery and validation evidence. Previous individual
 commands remain available for diagnosing a failure, but do not replace the
@@ -548,6 +549,10 @@ publish those directories. See [project context](docs/PROJECT_CONTEXT.md) for
 handoff and safe historic baseline capture commands.
 
 ## 12. Decision record and next action
+
+**Local Codex continuation:** read the [M2–M4 handoff](docs/LOCAL_CODEX_HANDOFF.md)
+for the verified published baseline, reading order, local evidence boundaries
+and precise development sequence.
 
 The current code baseline is the published M0/M1 and M1.1 implementation plus
 planning documentation. No full defect-lift result has been measured. **Start M2.0 by finalizing the structured discovery and independent

@@ -4,6 +4,9 @@ QualityLab is an agentic testing platform that builds a model of how an applicat
 
 ## Project handoff and roadmap
 
+- **[Local Codex handoff — M2 through M4](docs/LOCAL_CODEX_HANDOFF.md)** —
+  start here when resuming development on the Mac; published baseline, reading
+  order, local evidence boundaries and the next implementation sequence.
 - **[Complete implementation roadmap — M0 through M5](ROADMAP.md)** — single
   place for every milestone, subphase, status, acceptance gate and source link.
   Start here to see what is implemented, what is pending and what comes next.

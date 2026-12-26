@@ -1,5 +1,6 @@
 # QualityLab — instructions for coding agents
 
+For a new local Codex session, start with the [M2–M4 local handoff](docs/LOCAL_CODEX_HANDOFF.md).
 Read [ROADMAP.md](ROADMAP.md) first for each milestone, subphase and status.
 Read [README.md](README.md), [project context](docs/PROJECT_CONTEXT.md),
 [semantic architecture](docs/SEMANTIC_ARCHITECTURE.md), and the

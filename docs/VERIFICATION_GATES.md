@@ -113,6 +113,11 @@ substitutes a browser or skips any mandatory gate. The workflow is not a branch
 protection rule. None of these results were obtained using target app defects,
 secret answer keys or paid-model calls.
 
- See [independent M1.1 verification](M1_1_VERIFICATION.md)
+Follow-up: the first GitHub-hosted workflow for published commit `102be4b`
+completed with conclusion `success` (verified through the GitHub API). See
+[workflow run 52009565941](https://github.com/musicalScorpio/QualityLab/actions/runs/52009565941).
+This separately confirms the hosted workflow, not a clean Mac setup or M2.
+
+See [independent M1.1 verification](M1_1_VERIFICATION.md)
 for earlier compiler and mutation results. Do not confuse the engineering gate
 with a successful M2 or a claim of real target defect-detection uplift.
