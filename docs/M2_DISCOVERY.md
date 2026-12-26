@@ -127,8 +127,7 @@ plan exposed a missing schema read grant in the public producer. After narrowing
 that grant to the two public files, the synthetic broker still lacked permission
 to create a canary symlink. The trusted evaluator now stages the disposable
 link before launch. The worker still has to prove it cannot read through it.
-One replay detected a concurrent source edit and was discarded. A new run
-from fixed source is necessary for the mutation count.
+One replay detected a concurrent source edit and was discarded. The fixed-source rerun completed successfully.
 
 Trial-schedule regression passed 162 tests and the offline pilot boundary
 passed 163. The M2 synthetic release evaluation accepted 18 of 19 cases in
@@ -136,3 +135,22 @@ full. Its 16 independent adversarial contracts passed and assertions killed
 39 of 39 curated mutations. The release decision is blocked. All inputs used
 for these framework checks were synthetic. No verified application recall
 comparison, paid trial, hosted extraction or blind pilot is included.
+
+### Final engineering check
+
+The local M2.5 verification rerun passed all eight stages with 163 default
+regressions, 13 Python compiler tests, eight semantic integration checks,
+four evaluator controls, 993 exact assertions across 23 synthetic cases,
+16 independent Python and seven independent projection checks, 16 M2
+adversarial contracts and 16 macOS worker contract tests. The smoke corpus
+replayed identically with 25 matched and zero unexpected supported tuples.
+Mutation testing killed all 35 existing projection/compiler mutants, 15 worker
+mutants and 39 discovery contract mutants. Check counts use different units
+and overlap across commands.
+
+The subsequent full semantic evaluation reached the independent public
+scorer and exited 1 on the grounding gate. The private evaluation and matched
+live trials remain pending. The attempted schedule in
+`semantic-evals/m2/trials.mjs` runs deterministic synthetic rehearsal only.
+`semantic-evals/m2/pilot.mjs` checks scope before staging and cannot issue
+network requests. The frozen-run command is an offline engineering entry point.
