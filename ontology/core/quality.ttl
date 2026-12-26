@@ -1,0 +1,54 @@
+@prefix ql: <https://qualitylab.dev/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://qualitylab.dev/ontology/core> a owl:Ontology ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:comment "Domain-neutral quality vocabulary, independent of benchmark defects." .
+
+ql:DiscoveryRecord a owl:Class .
+ql:Requirement a owl:Class ; rdfs:subClassOf ql:DiscoveryRecord .
+ql:UserStory a owl:Class ; rdfs:subClassOf ql:Requirement .
+ql:AcceptanceCriterion a owl:Class ; rdfs:subClassOf ql:Requirement .
+ql:Interface a owl:Class ; rdfs:subClassOf ql:DiscoveryRecord .
+ql:ApiOperation a owl:Class ; rdfs:subClassOf ql:Interface .
+ql:ApiProperty a owl:Class ; rdfs:subClassOf ql:DiscoveryRecord .
+ql:Screen a owl:Class ; rdfs:subClassOf ql:Interface .
+ql:IdentityAlias a owl:Class ; rdfs:subClassOf ql:DiscoveryRecord ;
+    rdfs:comment "An observed testing identity label; not a grant of permission." .
+ql:RelationshipEvidence a owl:Class .
+ql:EvidenceReference a owl:Class .
+ql:KnowledgeStatus a owl:Class .
+ql:Specified a ql:KnowledgeStatus .
+ql:Discovered a ql:KnowledgeStatus .
+ql:Observed a ql:KnowledgeStatus .
+
+# Reserved vocabulary for M2/M3. M1 cannot assert that an inferred rule is true.
+ql:BusinessConcept a owl:Class .
+ql:BusinessRule a owl:Class .
+ql:Assertion a owl:Class .
+ql:Observation a owl:Class .
+ql:Finding a owl:Class .
+
+ql:source a owl:ObjectProperty ; rdfs:range ql:EvidenceReference .
+ql:status a owl:ObjectProperty ; rdfs:range ql:KnowledgeStatus .
+ql:projectId a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:runId a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:artifact a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:sha256 a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:pointer a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:externalId a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:requirementFile a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:path a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:method a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:role a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:direction a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:dataType a owl:DatatypeProperty ; rdfs:range xsd:string .
+ql:from a owl:ObjectProperty .
+ql:to a owl:ObjectProperty .
+ql:predicate a owl:ObjectProperty .
+ql:describesOperation a owl:ObjectProperty .
+ql:observedFor a owl:ObjectProperty .
+ql:navigatesTo a owl:ObjectProperty .
+ql:verifies a owl:ObjectProperty .

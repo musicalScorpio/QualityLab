@@ -1,0 +1,6 @@
+PREFIX ql: <https://qualitylab.dev/ontology/core#>
+SELECT ?criterion ?externalId WHERE {
+  ?criterion a ql:AcceptanceCriterion ; ql:externalId ?externalId .
+  FILTER NOT EXISTS { ?assertion a ql:Assertion ; ql:verifies ?criterion . }
+}
+ORDER BY ?externalId ?criterion

@@ -12,3 +12,8 @@ test-results/
 .codex/auth.json
 .opencode/auth.json
 .claude/.credentials.json
+
+# Optional local semantic development environment.
+.venv-semantic/
+__pycache__/
+*.pyc

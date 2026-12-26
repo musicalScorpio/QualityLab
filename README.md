@@ -2,6 +2,122 @@
 
 QualityLab is an agentic testing platform that builds a model of how an application works, then writes and runs automated tests against it. Start with a running website, a REST API, or a source checkout. Add user stories, acceptance criteria, or an OpenAPI specification to establish what the application is expected to do.
 
+## QualityLab 2.0 — two layers of quality verification
+
+The research question is whether automatically discovered semantic knowledge can
+improve autonomous defect discovery compared with conventional agentic testing
+at an equivalent computational budget. The goal is zero manual test execution,
+while preserving approved product intent, safe scope and reproducible evidence.
+
+| Layer | Responsibility | Status |
+| --- | --- | --- |
+| Autonomous Quality Verification | Existing intake, UI/API discovery, strategy, generation, execution, coverage and reporting | Existing, unchanged |
+| Semantic Quality Intelligence (M0/M1) | Read-only baseline capture, deterministic evidence projection, RDF compilation, SHACL validation, OWL RL and SPARQL | Implemented, opt-in |
+| Semantic Quality Intelligence (M2/M3) | LLM-driven discovery of new concepts and business rules, semantic test obligations and execution | Planned |
+| Comparative evaluation (M4/M5) | Budget-matched comparisons, incremental semantic memory and broader reuse | Planned; no measured defect lift yet |
+
+```mermaid
+flowchart TD
+    App[Application, approved requirements, API contract] --> Discovery[Existing intake and discovery]
+    Discovery --> Classic[Layer 1: strategy, generation, execution]
+    Classic --> Evidence[Frozen execution evidence]
+    Discovery --> Ontology[Layer 2: M1 deterministic semantic snapshot]
+    Ontology --> Graph[RDF, SHACL, OWL RL, SPARQL]
+    Graph -. M2/M3 planned .-> Future[LLM ontology discovery and additional test obligations]
+    Future -. planned .-> Classic
+    Evidence --> Evaluation[Independent post-run evaluator]
+    Hidden[Hidden defect registry - evaluator only] --> Evaluation
+```
+
+**Backward compatibility:** normal commands and configurations do not import
+Python or enable ontology processing. No existing suite, ledger schema,
+generation harness, coverage gate or report format is replaced. The optional
+M1 snapshot does not add tests or change an existing verdict.
+
+### Quick start: optional semantic foundation
+
+First install the normal Node dependencies using the existing instructions
+below. To enable semantic processing, also create a local Python 3.10+ environment:
+
+```bash
+python3 -m venv .venv-semantic
+.venv-semantic/bin/python -m pip install -r semantic-engine/requirements.txt
+npm run test:semantic
+```
+
+The interpreter can be overridden via an absolute
+`QUALITYLAB_SEMANTIC_PYTHON` path. Run the existing workflow as usual, then
+inspect and project a finished run without re-testing the application:
+
+```bash
+node bin/qualitylab.js runs --project ../MySite_Quality
+node bin/qualitylab.js baseline --project ../MySite_Quality --run <run-id>
+node bin/qualitylab.js ontology --project ../MySite_Quality --run <run-id>
+```
+
+Alternatively, run your existing command with `--ontology` to build a
+semantic snapshot after the regular run (or `discover --runtime --ontology`
+for a discovery-only run). The optional snapshot failure does not alter the
+regular outcome; the standalone ontology command fails independently.
+
+```text
+MySite_Quality/.qualitylab/
+├── runs/<run-id>/                  # Original immutable run evidence
+├── benchmarks/baselines/<run-id>.json
+└── ontology/runs/<run-id>/snapshot-*/
+    ├── evidence.json              # Allowlisted structured facts
+    ├── application.ttl            # Project-specific asserted RDF
+    └── summary.json               # Validation, hashes and competency queries
+```
+
+The snapshot contains sourced requirements, API inventory, discovered routes,
+role-scoped observed screen transitions and explicit schema declarations.
+M1 does not yet infer domain concepts from natural language, implement semantic
+business oracles, or generate additional scenarios. Its semantic assertion-gap
+query is not the existing coverage metric.
+
+### LLM vs deterministic knowledge engineering
+
+The design separates LLM interpretation (M2: candidate domain concepts,
+attributes, relationships, and business rules with evidence) from deterministic
+construction (M1: constrained JSON, identity, RDF, SHACL, OWL RL, fixed SPARQL).
+Expected behavior, observed behavior, and proposed knowledge must remain
+distinct. SHACL validates the graph structure, not whether a business rule is
+true. The LLM will not directly edit the ontology or generate arbitrary
+executable rules.
+
+### Blind evaluation and experimental integrity
+
+Known or manually reported defects, holdout inventories, evaluator outputs and
+patterns derived from those answers must never enter discovery, ontology
+engineering, agent prompts, test planning, semantic memory or training/tuning.
+Evaluation occurs only after evidence is frozen. M1 projects only allowlisted,
+hash-verified discovery artifacts and passes no project path to the trusted
+compiler; it does not read any evaluation data. The next LLM-enabled layer
+requires a separate permission boundary, not merely instructions in a prompt.
+
+Compare the original architecture, original architecture with equivalent
+extra testing budget, and ontology-enhanced architecture using the same
+independent scoring policy and pinned target data. Report unique verified
+defects, recall, precision where ground truth exists, coverage, cost, time and
+unmatched findings. No benchmark or improvement is claimed by M1.
+
+### Where to find the new layer
+
+| Path | Responsibility |
+| --- | --- |
+| [`ontology/`](ontology/README.md) | Universal OWL vocabulary, SHACL shapes, JSON schema and SPARQL queries; domain and pattern extension points |
+| [`semantic-engine/`](semantic-engine/README.md) | Optional local Python compiler, reasoning, validation and tests |
+| `src/semantic/` | Read-only Node adapter, provenance projection and baseline snapshots |
+| [`benchmarks/`](benchmarks/README.md) | Baseline protocol, reproducibility and equal-budget experiment |
+| [Semantic architecture](docs/SEMANTIC_ARCHITECTURE.md) | Detailed data flow, scope, governance and planned evolution |
+
+The new layer uses RDFLib and local Turtle files, not Neo4j or hosted
+infrastructure. Existing Node.js, SQLite, Playwright and generation harnesses
+remain in place.
+
+---
+
 ## How QualityLab turns architecture into tests
 
 1. **Discover the application.** The intake agent asks about the environment, available source, requirements, roles, and workflow boundaries. Discovery maps browser routes, controls, and state transitions, inventories API operations, and incorporates approved source signals when available. The application model records observed behavior, assumptions, and gaps.

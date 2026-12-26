@@ -1,0 +1,48 @@
+@prefix ql: <https://qualitylab.dev/ontology/core#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ql:RecordShape a sh:NodeShape ;
+    sh:targetClass ql:DiscoveryRecord ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ql:EvidenceReference ] ;
+    sh:property [ sh:path ql:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (ql:Specified ql:Discovered ql:Observed) ] ;
+    sh:property [ sh:path ql:projectId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:runId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+ql:EvidenceShape a sh:NodeShape ;
+    sh:targetClass ql:EvidenceReference ;
+    sh:property [ sh:path ql:artifact ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("application-model.json"^^xsd:string "application-manifest.json"^^xsd:string) ] ;
+    sh:property [ sh:path ql:sha256 ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[a-f0-9]{64}$" ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:pointer ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^/" ; sh:datatype xsd:string ] .
+
+ql:RequirementShape a sh:NodeShape ;
+    sh:targetClass ql:Requirement ;
+    sh:property [ sh:path ql:externalId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:requirementFile ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:status ; sh:hasValue ql:Specified ] .
+
+ql:OperationShape a sh:NodeShape ;
+    sh:targetClass ql:ApiOperation ;
+    sh:property [ sh:path ql:path ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^/" ] ;
+    sh:property [ sh:path ql:method ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+ql:PropertyShape a sh:NodeShape ;
+    sh:targetClass ql:ApiProperty ;
+    sh:property [ sh:path ql:direction ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:dataType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path ql:describesOperation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ql:ApiOperation ] .
+
+ql:ScreenShape a sh:NodeShape ;
+    sh:targetClass ql:Screen ;
+    sh:property [ sh:path ql:path ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^/" ] ;
+    sh:property [ sh:path ql:role ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+ql:RelationshipShape a sh:NodeShape ;
+    sh:targetClass ql:RelationshipEvidence ;
+    sh:property [ sh:path ql:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ql:EvidenceReference ] ;
+    sh:property [ sh:path ql:from ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ql:DiscoveryRecord ] ;
+    sh:property [ sh:path ql:to ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ql:DiscoveryRecord ] ;
+    sh:property [ sh:path ql:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (ql:navigatesTo ql:observedFor ql:describesOperation) ] .

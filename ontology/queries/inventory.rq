@@ -1,0 +1,8 @@
+PREFIX ql: <https://qualitylab.dev/ontology/core#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?kind (COUNT(DISTINCT ?record) AS ?count) WHERE {
+  VALUES ?kind { ql:UserStory ql:AcceptanceCriterion ql:ApiOperation ql:ApiProperty ql:Screen ql:IdentityAlias ql:Requirement ql:DiscoveryRecord }
+  ?record rdf:type ?kind ; ql:source ?evidence .
+}
+GROUP BY ?kind
+ORDER BY ?kind
