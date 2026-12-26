@@ -19,7 +19,7 @@ async function pythonExecutable() {
   try { await access(local); return local; } catch { return process.platform === "win32" ? "python" : "python3"; }
 }
 
-async function compile(document) {
+export async function compile(document, mode = "evidence") {
   const cwd = await mkdtemp(path.join(os.tmpdir(), "qualitylab-semantic-"));
   try {
     const executable = await pythonExecutable();
@@ -28,7 +28,7 @@ async function compile(document) {
       // This is input isolation, not an OS sandbox. The local compiler is trusted code.
       const env = { PATH: process.env.PATH || "", HOME: cwd, TMPDIR: cwd, PYTHONNOUSERSITE: "1", PYTHONUTF8: "1", PYTHONDONTWRITEBYTECODE: "1" };
       if (process.platform === "win32") Object.assign(env, { SYSTEMROOT: process.env.SYSTEMROOT, TEMP: cwd, TMP: cwd });
-      const child = spawn(executable, [engineFile], { cwd, env, shell: false, stdio: ["pipe", "pipe", "pipe"] });
+      const child = spawn(executable, [engineFile, ...(mode === "domain" ? ["--domain"] : [])], { cwd, env, shell: false, stdio: ["pipe", "pipe", "pipe"] });
       let output = [], size = 0, failure = null;
       const timer = setTimeout(() => { failure = new Error("Semantic compiler timed out"); child.kill("SIGKILL"); }, 120000);
       child.stdout.on("data", (chunk) => {

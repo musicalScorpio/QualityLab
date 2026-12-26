@@ -113,3 +113,7 @@ Agent behavior changes require all of the following:
 - add or update automated validation tests;
 - run `npm run validate:agents` and the complete test suite;
 - preserve backward compatibility or increment the definition version.
+
+## Opt-in domain discovery
+
+During MODELING_APPLICATION the orchestrator can request a shadow handoff from semantic-discovery. This role receives only the brokered M2 packet. Separate concept, rule and workflow contexts send anonymous claims to the challenger. The validator decides promotion, then signs off the domain graph using evidence pointers, disposition gates and artifact hashes. No result flows to the planner or executor in this milestone. The full protocol is in docs/M2_DISCOVERY.md.

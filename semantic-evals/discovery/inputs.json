@@ -1,0 +1,96 @@
+[
+  [
+    "Parcel belongs to Conveyor."
+  ],
+  [
+    "A curator may have at most 8 active exhibits. Trustees are exempt."
+  ],
+  [
+    "A sponsor must have at least 2 credits."
+  ],
+  [
+    "Each producer must have exactly 12 samples."
+  ],
+  [
+    "A pilot may have at most 18 bookings unless suspended."
+  ],
+  [
+    "A visitor must not export notes."
+  ],
+  [
+    "A custodian may open cabinets."
+  ],
+  [
+    "Member must return badges."
+  ],
+  [
+    "Assignment may transition from Draft to Ready."
+  ],
+  [
+    "Ledger must not transition from Sealed to Editable."
+  ],
+  [
+    "Parcel requires label when mode is express."
+  ],
+  [
+    "Invoice.total must be greater than discount in USD."
+  ],
+  [
+    "Shipment.weight must be less than capacity in kg."
+  ],
+  [
+    "A visitor may enter only if escorted."
+  ],
+  [
+    "A boat may have several motors."
+  ],
+  [
+    "A sponsor must not open archives.",
+    "A sponsor may open archives."
+  ],
+  [
+    "Each rider must have at least 6 tokens.",
+    "Each rider may have at most 3 tokens."
+  ],
+  [
+    "A caravan may have at most 9 crates. Drivers are exempt."
+  ],
+  [
+    "A token requires expiration."
+  ],
+  [
+    "A pilot may have at most 12 bookings unless suspended."
+  ],
+  [
+    "Budget.current must be equal to cap in EUR."
+  ],
+  [
+    "A watcher may not delete feeds."
+  ],
+  [
+    "A guest may have at most 1 active reservation except on Fridays."
+  ],
+  [
+    "A member must have at least 1 pass if enrolled."
+  ],
+  [
+    "Account requires email.",
+    "Account requires phone."
+  ],
+  [
+    "Account requires phone.",
+    "Account requires email."
+  ],
+  [
+    "Vessel belongs to Fleet."
+  ],
+  [
+    "A terminal may have at most 3 ports."
+  ],
+  [
+    "A terminal may have at most 4 ports."
+  ],
+  [
+    "A terminal may have at most 4 ports. Contractors are exempt."
+  ]
+]

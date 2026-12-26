@@ -125,7 +125,7 @@ function signInVisibilityChecks(discovery, execution) {
   }));
 }
 
-export async function executeQualityRun({ projectDir, config, profile = "standard", suiteNames = null, discoveryOnly = false, refresh = true, log = () => {}, onCreated = null, onIntakeQuestions = null, onQuestions = null, prepareGeneration = null }) {
+export async function executeQualityRun({ projectDir, config, profile = "standard", suiteNames = null, discoveryOnly = false, semanticDiscovery = null, refresh = true, log = () => {}, onCreated = null, onIntakeQuestions = null, onQuestions = null, prepareGeneration = null }) {
   const root = path.resolve(projectDir);
   const effectiveConfig = structuredClone(config);
   if (!discoveryOnly && effectiveConfig.generation?.required && (effectiveConfig.generation.provider || "codex") === "codex") {
@@ -262,13 +262,30 @@ export async function executeQualityRun({ projectDir, config, profile = "standar
     });
     finishPhase("passed", { risks: model.risks.length, sourceFiles: model.sourceInventory.sourceFiles, clarificationQuestions: questions.length, unresolvedRequired: model.clarifications.unresolvedRequired.length });
 
+    let shadow;
+    if (semanticDiscovery) {
+      try {
+        const { discoverDomain } = await import("./semantic/discovery/index.js");
+        const { readRegisteredArtifact } = await import("./semantic/artifacts.js");
+        const active = { root, db: store.db, run: { run_id: runId } };
+        const initial = await readRegisteredArtifact(active, "application-model.json", "application-model");
+        const inventory = await readRegisteredArtifact(active, "application-manifest.json", "application-manifest");
+        shadow = await discoverDomain({
+          root, runId, policyFile: semanticDiscovery.policyFile, provider: semanticDiscovery.provider,
+          model: JSON.parse(initial.bytes), manifest: JSON.parse(inventory.bytes),
+          artifactHashes: { model: initial.sha256, manifest: inventory.sha256 },
+        });
+      } catch {
+        shadow = { status: "blocked", stage: "snapshot" };
+      }
+    }
     if (discoveryOnly) {
       beginPhase("REPORTING");
       const { summary, reportFile } = discoveryReport;
       run.writeJson("summary.json", summary, "run-summary");
       store.updateRun(runId, { status: "passed", summary, finished: true });
       finishPhase("passed", summary);
-      return { ...summary, runId, runDir: run.runDir, database: store.file, reportFile };
+      return { ...summary, ...(shadow && { semanticDiscovery: shadow }), runId, runDir: run.runDir, database: store.file, reportFile };
     }
 
     beginPhase("PLANNING_TESTS");
@@ -476,7 +493,7 @@ export async function executeQualityRun({ projectDir, config, profile = "standar
     run.writeJson("summary.json", summary, "run-summary");
     store.updateRun(runId, { status: result.status, summary, finished: true });
     finishPhase("passed", summary);
-    return { ...result, runId, database: store.file, runDir: run.runDir, discoveryReport: discoveryReport.reportFile, findings };
+    return { ...result, ...(shadow && { semanticDiscovery: shadow }), runId, database: store.file, runDir: run.runDir, discoveryReport: discoveryReport.reportFile, findings };
   } catch (error) {
     if (activePhase) finishPhase("failed", { error: error.message });
     run.event({ phase: "FAILED", level: "error", event: "run_failed", message: error.message });

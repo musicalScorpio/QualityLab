@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "phases": [
+    "MODELING_APPLICATION"
+  ],
+  "kinds": [
+    "requirement",
+    "navigation",
+    "declaration"
+  ],
+  "acceptedAuthorities": [
+    "specification",
+    "contract"
+  ],
+  "observedOnly": [
+    "navigation"
+  ],
+  "default": "deny",
+  "maxItems": 128,
+  "maxPacketBytes": 24000,
+  "maxCandidates": 128,
+  "maxRepairAttempts": 0,
+  "questions": [
+    "concepts",
+    "relationships",
+    "exceptions",
+    "observations",
+    "disputed",
+    "gaps"
+  ],
+  "limits": {
+    "precision": 0.9,
+    "recall": 0.8,
+    "competency": 0.9,
+    "leakage": 0,
+    "unsupported": 0,
+    "mutation": 1
+  }
+}

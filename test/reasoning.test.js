@@ -65,7 +65,7 @@ test("explicit unavailable suites remain selected but produce a prerequisite gap
 
 test("agent definition is versioned and content-addressed", () => {
   assert.equal(QUALITYLAB_AGENT.id, "qualitylab-orchestrator");
-  assert.equal(QUALITYLAB_AGENT.version, 7);
+  assert.equal(QUALITYLAB_AGENT.version, 8);
   assert.match(AGENT_DEFINITION_HASH, /^[a-f0-9]{64}$/);
   assert.ok(AGENT_RESOURCE_FILES.includes("orchestrator.agent.md"));
   assert.equal(new Set(AGENT_RESOURCE_FILES).size, AGENT_RESOURCE_FILES.length);

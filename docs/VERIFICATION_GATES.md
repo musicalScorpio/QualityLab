@@ -41,7 +41,7 @@ checkout, because `npm ci` rebuilds `node_modules`.
 | 4 — golden | `semantic-evals/test_harness.py` and `run_golden.py` | Oracle self-tests, exact positive/negative graphs, fixed and independent competency queries |
 | 5 — independent | `semantic-evals/independent/` | Separate Python adversarial/metamorphic and JS projection suites; nonempty suites without skips |
 | 6 — mutation | Curated JS projection and Python compiler matrices | Clean baseline; every configured mutant killed; surviving, invalid, or timed-out mutants fail |
-| 7 — M2 (future) | Ontology discovery contract, isolation, golden/holdout, repeated-model and mutation evaluations | Integrate mandatory automated M2 gates as these capabilities are implemented. Not executed or marked passed by the present kickoff. |
+| 7 — Discovery infrastructure | Scoped CLI integration in the semantic stage, independent discovery contract tests, evaluator controls, 39 validator mutations and on macOS the isolated replay and worker mutations | Engineering verification. Run the separate synthetic quality check below for release. |
 
 The gates run in serial to avoid inter-stage contention for browser or fixture
 resources. Mutation engines retain their own defined bounded parallelism and
@@ -121,3 +121,21 @@ This separately confirms the hosted workflow, not a clean Mac setup or M2.
 See [independent M1.1 verification](M1_1_VERIFICATION.md)
 for earlier compiler and mutation results. Do not confuse the engineering gate
 with a successful M2 or a claim of real target defect-detection uplift.
+
+## M2 discovery release decision
+
+\`npm run verify\` checks the application regression and engineering gates.
+The macOS integration fixture uses a synthetic loopback service and an
+OS-constrained worker. The frozen producer can read its two public JSON
+schemas. Its parent stages the symlink probe inside a disposable directory.
+Other platforms run the portable checks. They cannot attest macOS containment.
+
+Run \`npm run test:semantic:eval\` for the full semantic suite including
+extraction quality, or \`npm run test:semantic:m2\` for the independent
+synthetic contracts, mutations, scoring controls and public qualification.
+A nonzero score exit blocks qualification. Preserve the original fixture
+digests and evaluator order. The independently permissioned private holdout,
+model trials and blind pilots each require their own verified results.
+
+See [the frozen evaluation contract](M2_PROTOCOL_V1.md) and
+[implementation status](M2_DISCOVERY.md) for the decision and limitations.

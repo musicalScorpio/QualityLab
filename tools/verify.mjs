@@ -67,7 +67,7 @@ export function createPlan(reportDir, environment = process.env) {
     step("regression", "Complete default QualityLab regression (no semantic opt-in)", [n(["--test", "--test-concurrency=1", "--test-reporter=tap"], { env: regression, validate: validateTapSummary })]),
     step("semantic", "Semantic compiler units and Node/Python integration", [
       py(["-m", "unittest", "discover", "-s", "semantic-engine/tests", "-v"], { env: clean, validate: validateUnittestSummary }),
-      n(["--test", "--test-concurrency=1", "--test-reporter=tap", "test/semantic.test.js"], { env: semantic, validate: validateTapSummary }),
+      n(["--test", "--test-concurrency=1", "--test-reporter=tap", "test/semantic.test.js", "test/semantic-discovery.test.js"], { env: semantic, validate: validateTapSummary }),
     ]),
     step("golden", "Independent golden evaluator and exact competency queries", [
       py(["-m", "unittest", "discover", "-s", "semantic-evals", "-p", "test_harness.py", "-v"], { env: clean, validate: validateUnittestSummary }),
@@ -80,6 +80,12 @@ export function createPlan(reportDir, environment = process.env) {
     step("mutation", "Curated projector and compiler mutations", [
       n(["semantic-evals/projection-mutations.mjs", "--report", path.join(reportDir, "projection-mutations.json")], { env: clean }),
       py(["semantic-evals/mutations.py", "--report", path.join(reportDir, "mutations.json")], { env: clean }),
+    ]),
+    step("discovery", "Synthetic discovery contracts, evaluator controls and mutations", [
+      n(["--test", "--test-reporter=tap", "semantic-evals/m2/adversarial/contracts.mjs"], { env: clean, validate: validateTapSummary }),
+      n(["semantic-evals/m2/adversarial/mutations.mjs"], { env: clean }),
+      n(["semantic-evals/m2/oracle/check.mjs"], { env: clean }),
+      ...(process.platform === "darwin" ? [n(["tools/semantic-evals.mjs","discovery"], { env: clean })] : []),
     ]),
   ];
 }

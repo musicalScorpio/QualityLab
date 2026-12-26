@@ -36,6 +36,7 @@ Commands:
   serve       Start the versioned REST API and SSE event service
   runs        List persisted runs
   baseline    Record a finished run as a historical benchmark (--run <id>)
+  ontology-discover   Extract a scoped domain graph from --run and --semantic-discovery
   ontology    Build a read-only semantic snapshot from a finished run (--run <id>)
   show        Show one persisted run (--run <id>)
   replay      Re-run a prior test suite, or replay saved generated cases with --generated
@@ -53,6 +54,8 @@ Options:
   --target <url>    Alias for --web-url when testing a website
   --api-url <url>   Override the API target URL
   --requirements <file>  Import a user-story, AC, PRD, or specification file (repeatable)
+  --semantic-discovery <policy>  Opt-in M2 discovery using an external absolute approval file
+  --resume-checkpoint <dir>  Reuse validated receipts for an interrupted scoped attempt
   --ontology         With run/discover --runtime, build an optional M1 snapshot after execution
   --agentic          Require the selected generation provider and a meaningful generated-test floor
   --test-count <n>   Optional minimum of distinct generated cases (1-100)
@@ -88,6 +91,15 @@ function parseArgs(argv) {
     else if (token === "--api-url") args.apiURL = argv[++index];
     else if (token === "--requirements") (args.requirements ||= []).push(argv[++index]);
     else if (token === "--agentic") args.agentic = true;
+    else if (token === "--resume-checkpoint") {
+      args.resumeCheckpoint = argv[++index];
+      if (!args.resumeCheckpoint || !path.isAbsolute(args.resumeCheckpoint)) throw new Error("Supply an absolute checkpoint directory");
+    }
+    else if (token === "--semantic-discovery") {
+      args.semanticPolicy = argv[++index];
+      if (!args.semanticPolicy || !path.isAbsolute(args.semanticPolicy)) throw new Error("Supply an absolute approval policy");
+    }
+    else if (token === "--semantic-codex") args.semanticCodex = true;
     else if (token === "--ontology") args.ontology = true;
     else if (token === "--test-count") args.testCount = Number(argv[++index]);
     else if (token === "--non-interactive") args.nonInteractive = true;
@@ -321,6 +333,9 @@ async function commandRun(args, log, { discoveryOnly = false } = {}) {
     profile: args.profile || config.profile || "standard",
     suiteNames,
     discoveryOnly,
+    semanticDiscovery: args.semanticPolicy ? {
+      policyFile: args.semanticPolicy, provider: args.semanticCodex ? "codex" : "local",
+    } : null,
     prepareGeneration: (runConfig) => prepareRequiredGeneration({ projectDir, config: runConfig, args, log }),
     refresh: args.refresh !== false,
     log: args.json ? () => {} : log,
@@ -333,6 +348,10 @@ async function commandRun(args, log, { discoveryOnly = false } = {}) {
   });
   // Opt-in M1 projection is separate from the regular run and its result. A
   // missing Python runtime or invalid graph cannot change baseline test outcomes.
+  if (!args.json && result.semanticDiscovery) {
+    const attempt = result.semanticDiscovery;
+    log(attempt.status === "completed" ? 'Domain discovery: ' + attempt.directory : 'Domain discovery blocked at ' + attempt.stage);
+  }
   if (args.ontology) {
     try {
       const { buildSemanticSnapshot } = await import("./semantic/bridge.js");
@@ -731,6 +750,9 @@ export async function main(argv) {
   }
 
   try {
+    if (args.resumeCheckpoint && command !== "ontology-discover") throw new Error("Resume requires ontology-discover");
+    if (args.semanticCodex && !args.semanticPolicy) throw new Error("--semantic-codex requires --semantic-discovery");
+    if (args.semanticPolicy && command !== "ontology-discover" && command !== "run" && !(command === "discover" && args.runtime)) throw new Error("--semantic-discovery requires run or discover --runtime");
     if (args.ontology && command !== "run" && !(command === "discover" && args.runtime)) throw new Error("--ontology requires run or discover --runtime");
     switch (command) {
       case "init":
@@ -747,6 +769,14 @@ export async function main(argv) {
         return commandRuns(args, log);
       case "show":
         return commandShow(args, log);
+      case "ontology-discover": {
+        if (!args.semanticPolicy || args.semanticCodex) throw new Error("Frozen discovery requires a scoped policy and local inference");
+        const { discoverFrozen } = await import("./semantic/discovery/index.js");
+        const attempt = await discoverFrozen(args.project, args.runId, args.semanticPolicy, args.resumeCheckpoint);
+        if (args.json) console.log(JSON.stringify(attempt, null, 2));
+        else log(attempt.status === "completed" ? "Domain graph saved in " + attempt.directory : "Blocked at " + attempt.stage);
+        return attempt.status === "completed" ? 0 : 1;
+      }
       case "ontology": {
         const { buildSemanticSnapshot } = await import("./semantic/bridge.js");
         const snapshot = await buildSemanticSnapshot(args.project, args.runId);

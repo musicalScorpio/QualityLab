@@ -16,7 +16,9 @@ const results = dir => JSON.parse(readFileSync(path.join(dir, "summary.json"), "
 test("full mandatory verification plan runs every stage in order and uses per-run semantic reports", t => {
   const dir = temp(t);
   const plan = createPlan(dir);
-  assert.deepEqual(plan.map(g => g.id), ["setup", "agents", "regression", "semantic", "golden", "independent", "mutation"]);
+  assert.deepEqual(plan.map(g => g.id), ["setup", "agents", "regression", "semantic", "golden", "independent", "mutation", "discovery"]);
+  assert.ok(plan[3].commands[1].args.includes("test/semantic-discovery.test.js"));
+  assert.ok(plan[7].commands[1].args.includes("semantic-evals/m2/adversarial/mutations.mjs"));
   assert.equal(plan[2].commands[0].env.QUALITYLAB_TEST_SEMANTIC, undefined);
   assert.match(plan[2].commands[0].env.QUALITYLAB_SEMANTIC_PYTHON, /intentionally-unavailable-python$/);
   assert.equal(plan[3].commands[1].env.QUALITYLAB_TEST_SEMANTIC, "1");

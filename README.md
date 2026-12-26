@@ -24,7 +24,8 @@ QualityLab is an agentic testing platform that builds a model of how an applicat
   independent automated gate results.
 - [M2 automatic ontology discovery plan](docs/M2_IMPLEMENTATION_PLAN.md) —
   proposed agent, deterministic/LLM boundary, isolated evidence, evals,
-  checkpoints and application pilots. **M2 is planned, not implemented.**
+  checkpoints and application pilots. The [local M2 implementation](docs/M2_DISCOVERY.md)
+  supports opt-in shadow discovery. Independent quality acceptance and live pilots remain blocked.
 
 Framework updates can be pulled from Git; original Toolshop/AcademyBugs
 application projects, `.qualitylab/` runs, credentials and separate benchmark
@@ -42,7 +43,8 @@ while preserving approved product intent, safe scope and reproducible evidence.
 | Autonomous Quality Verification | Existing intake, UI/API discovery, strategy, generation, execution, coverage and reporting | Existing, unchanged |
 | Semantic Quality Intelligence (M0/M1) | Read-only baseline capture, deterministic evidence projection, RDF compilation, SHACL validation, OWL RL and SPARQL | Implemented, opt-in |
 | Semantic evaluation (M1.1) | Independent exact golden graphs and competency queries, adversarial/metamorphic tests, curated mutation testing | Implemented, developer-only |
-| Semantic Quality Intelligence (M2/M3) | LLM-driven discovery of new concepts and business rules, semantic test obligations and execution | Planned |
+| Semantic discovery (M2) | Approved input, role-specific extraction, challenge, rule validation and a separate domain graph | Local prototype under evaluation |
+| Semantic verification (M3) | Additional test obligations and execution | Planned |
 | Comparative evaluation (M4/M5) | Budget-matched comparisons, incremental semantic memory and broader reuse | Planned; no measured defect lift yet |
 
 ```mermaid

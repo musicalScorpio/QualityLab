@@ -14,10 +14,10 @@ test("complete agent system is structurally valid and implementation-backed", ()
     suites: result.suites,
   }, {
     status: "passed",
-    definitionVersion: 7,
-    specialistRoles: 8,
-    definitionFiles: 9,
-    tools: 24,
+    definitionVersion: 8,
+    specialistRoles: 9,
+    definitionFiles: 10,
+    tools: 25,
     suites: 31,
   });
   assert.equal(result.definitionHash, AGENT_DEFINITION_HASH);

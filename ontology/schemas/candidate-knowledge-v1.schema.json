@@ -1,0 +1,271 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:qualitylab:candidate-knowledge-v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "candidates": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "type": "string",
+            "pattern": "^E[1-9][0-9]{0,5}$"
+          },
+          "type": {
+            "enum": [
+              "concept",
+              "relationship",
+              "attribute",
+              "role",
+              "state",
+              "rule",
+              "workflow",
+              "question"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\u0000-\\u001f<>]+$"
+          },
+          "predicate": {
+            "enum": [
+              "named",
+              "belongsTo",
+              "property",
+              "actor",
+              "state",
+              "minCount",
+              "maxCount",
+              "exactCount",
+              "required",
+              "minimum",
+              "maximum",
+              "enum",
+              "format",
+              "allowed",
+              "forbidden",
+              "obligatory",
+              "requires",
+              "transition",
+              "forbidTransition",
+              "lt",
+              "gt",
+              "eq",
+              "navigatesTo",
+              "unknown"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "^[^\\u0000-\\u001f<>]+$"
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "condition": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "exception": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "evidence",
+          "type",
+          "subject",
+          "predicate",
+          "value",
+          "scope",
+          "condition",
+          "exception",
+          "unit"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "concept"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "named"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "relationship"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "belongsTo"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "attribute"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "property"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "role"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "actor"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "state"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "state"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "rule"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "minCount",
+                    "maxCount",
+                    "exactCount",
+                    "required",
+                    "minimum",
+                    "maximum",
+                    "enum",
+                    "format",
+                    "allowed",
+                    "forbidden",
+                    "obligatory",
+                    "requires",
+                    "transition",
+                    "forbidTransition",
+                    "lt",
+                    "gt",
+                    "eq"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "workflow"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "navigatesTo"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "question"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "predicate": {
+                  "enum": [
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "candidates"
+  ]
+}

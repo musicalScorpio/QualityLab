@@ -22,14 +22,27 @@ const mutation = [
   node("semantic-evals/projection-mutations.mjs"),
   py("semantic-evals/mutations.py", "--report", "semantic-evals/reports/mutations.json"),
 ];
+const discovery = [
+  node("--test", "semantic-evals/discovery/contracts.mjs"),
+  node("semantic-evals/discovery/blind.mjs"),
+  node("semantic-evals/discovery/mutations.mjs"),
+];
+const synthetic = [
+  node("--test", "semantic-evals/m2/adversarial/contracts.mjs"),
+  node("semantic-evals/m2/adversarial/mutations.mjs"),
+  node("semantic-evals/m2/oracle/check.mjs"),
+  node("semantic-evals/m2/oracle/score.mjs"),
+];
 const stages = {
+  synthetic,
+  discovery,
   golden,
   independent,
   mutation,
-  gate: [node("tools/semantic-checks.mjs"), ...golden, ...independent, ...mutation],
+  gate: [node("tools/semantic-checks.mjs"), ...golden, ...independent, ...mutation, ...discovery, ...synthetic],
 };
 if (!Object.hasOwn(stages, mode)) {
-  console.error("Usage: node tools/semantic-evals.mjs [golden|independent|mutation|gate]");
+  console.error("Usage: node tools/semantic-evals.mjs [golden|independent|mutation|discovery|synthetic|gate]");
   process.exit(2);
 }
 for (const [command, args] of stages[mode]) {

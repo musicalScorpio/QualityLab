@@ -5,7 +5,10 @@ import sys
 
 def main():
     try:
-        from compiler import compile_document
+        if sys.argv[1:] == ["--domain"]:
+            from domain import compile_domain as compile_document
+        else:
+            from compiler import compile_document
         # Limit input size, do not print untrusted document or validation details to logs.
         raw = sys.stdin.buffer.read(32 * 1024 * 1024 + 1)
         if len(raw) > 32 * 1024 * 1024:

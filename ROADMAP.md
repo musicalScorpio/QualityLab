@@ -1,7 +1,7 @@
 # QualityLab — Semantic Quality Intelligence roadmap
 
 **Last updated:** 2026-12-26
-**Current milestone:** M2.0 — ready for implementation; no M2 implementation has started.
+**Current milestone:** M2.4 — [local discovery and pilot readiness](docs/M2_DISCOVERY.md). Synthetic qualification is blocked.
 **Scope:** Add ontology-driven verification to the existing autonomous QualityLab
 workflow, without replacing it. This is the single consolidated implementation
 plan and milestone status index. Detailed contracts and evidence live in linked
@@ -60,7 +60,7 @@ Each increment adds a responsibility and an independently testable boundary.
 The diagrams below show architectural evolution, not six competing pipelines.
 **Blue** = original functionality retained; **green** = implemented addition;
 **purple, dashed border** = scheduled addition (not yet implemented); **amber** = restricted evaluation
-or private data. M0–M1.1 are in the repository. M2–M5 show the design of the remaining implementation phases.
+or private data. M0–M1.1 are in the repository. M2 is in local evaluation. M3–M5 describe later implementation phases.
 
 #### Starting point — Autonomous Quality Verification (before M0)
 
@@ -275,7 +275,7 @@ measured comparative outcomes and governed reuse.
 | M0 | Baseline capture and experimental protocol | **Implemented**; real historical snapshots pending | Read-only baseline tooling, preserved original revision, blind comparison design |
 | M1 | Deterministic evidence-to-ontology foundation | **Implemented and verified** | Validated, provenance-linked, queryable snapshot; ordinary workflow unchanged |
 | M1.1 | Independent semantic evaluation and hardening | **Implemented and verified** | Original regressions, exact goldens, competency queries, adversarial and mutation gates pass |
-| M2 | Automatic ontology discovery agent | **Not started** | Isolated, useful, grounded domain discovery passes independent gates and pilots |
+| M2 | Automatic ontology discovery agent | **In progress** | Isolated, useful, grounded domain discovery passes independent gates and pilots |
 | M3 | Semantic test obligations and execution | **Not started** | Additional executable, evidence-backed, safe tests; normal suite preserved |
 | M4 | Comparative experiment and independent defect verification | **Not started** | Frozen, budget-matched results; reproducible evaluation with limitations |
 | M5 | Incremental semantic knowledge and reuse | **Not started** | Versioned, scoped, justified reuse without erosion of blindness or correctness |
@@ -384,12 +384,12 @@ without evidence. M2 measures ontology quality, not actual defect lift.
 
 | Subphase | Deliverable / gate | Status |
 | --- | --- | --- |
-| **M2.0** | Freeze candidate JSON contract, evidence eligibility, scoped identities, competency questions, uncertainty policy, independent golden protocol, and a separately permissioned novel holdout. | **Ready to begin** |
-| M2.1 | Extend versioned evidence projection and build an isolated model adapter, fake-harness tests, bounded passes/spend, checkpoints and fail-closed recovery. Prove forbidden data cannot be accessed by a discovery worker. | Not started |
-| M2.2 | Implement structured ontology discovery specialist; compare deterministic/no-LLM extraction and single-pass vs bounded multi-pass LLM; stable IDs, typed candidates, evidence citations. | Not started |
-| M2.3 | Optional independent critic with the same clean input; deterministic evidence checks, conflict disposition, scoped RDF compilation, SHACL/OWL RL, query outputs and immutable snapshots. | Not started |
-| M2.4 | Independent synthetic semantic goldens, adversarial/metamorphic tests, validator/harness mutations, repeated matched-budget real-model evaluations; include rejected proposals and abstention. | Not started |
-| M2.5 | Pilot blind automatic discovery on existing local AcademyBugs and Toolshop projects (not their bug lists or historical findings). Freeze each ontology, coverage/uncertainty and costs; stop if isolation or source intent is insufficient. | Not started |
+| **M2.0** | Freeze candidate JSON contract, evidence eligibility, scoped identities, competency questions, uncertainty policy, independent golden protocol, and a separately permissioned novel holdout. | Protocol sealed |
+| M2.1 | Extend versioned evidence projection and build an isolated model adapter, fake-harness tests, bounded passes/spend, checkpoints and fail-closed recovery. Prove forbidden data cannot be accessed by a discovery worker. | Local isolation exercised, hosted inference blocked |
+| M2.2 | Implement structured ontology discovery specialist; compare deterministic/no-LLM extraction and single-pass vs bounded multi-pass LLM; stable IDs, typed candidates, evidence citations. | Offline implementation and replay tested, model comparison pending |
+| M2.3 | Optional independent critic with the same clean input; deterministic evidence checks, conflict disposition, scoped RDF compilation, SHACL/OWL RL, query outputs and immutable snapshots. | Local critic and graph integration tested |
+| M2.4 | Independent synthetic semantic goldens, adversarial/metamorphic tests, validator/harness mutations, repeated matched-budget real-model evaluations; include rejected proposals and abstention. | Blocked by independent synthetic quality and provider limits |
+| M2.5 | Pilot blind automatic discovery on existing local AcademyBugs and Toolshop projects (not their bug lists or historical findings). Freeze each ontology, coverage/uncertainty and costs; stop if isolation or source intent is insufficient. | Preflight only, pilots blocked |
 
 **Acceptance targets, to pre-register before M2 evaluation:** all prior automated
 regressions pass; 100% valid accepted schema/references/SHACL; zero leakage,
@@ -513,7 +513,7 @@ npm run verify
 | 4 | Independent exact golden graphs and competency queries |
 | 5 | Independent adversarial/metamorphic compiler and projector tests |
 | 6 | All curated compiler and projector mutations |
-| 7 | M2 discovery evaluation — add to the mandatory kickoff when M2 is implemented; no fake passing gate today |
+| 7 | Discovery engineering checks in verify, independent synthetic release scoring in npm run test:semantic:m2 |
 
 A failed setup or gate blocks downstream stages. Every kickoff writes a new
 `verification-reports/<run-id>/summary.json`, detailed logs and golden/mutation
@@ -554,12 +554,7 @@ handoff and safe historic baseline capture commands.
 for the verified published baseline, reading order, local evidence boundaries
 and precise development sequence.
 
-The current code baseline is the published M0/M1 and M1.1 implementation plus
-planning documentation. No full defect-lift result has been measured. **Start M2.0 by finalizing the structured discovery and independent
-holdout/evaluation contract.** Keep all of the regular verification functionality
-in parallel. M0.4 can be captured on the Mac independently of M2 synthetic work.
-
-Update this roadmap as each subphase is actually delivered: status, source
-links, tested commit, reproducible command/gate results, limitations and any
-approved change to plan. Update the detailed engineering docs for contracts and
-verification, but keep this file the single entry point for phase-level progress.
+The local M2 feature branch adds opt-in deterministic discovery to the
+published M0–M1.1 baseline. See [M2 validation status](docs/M2_DISCOVERY.md)
+for the open synthetic qualification gate, matched model trials and pilot
+scope. M0.4 can be captured separately under the approved baseline protocol.

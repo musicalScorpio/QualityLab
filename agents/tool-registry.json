@@ -1,6 +1,7 @@
 {
-  "version": 5,
+  "version": 6,
   "tools": [
+    { "id": "domain.discover", "implementation": "src/semantic/discovery/index.js", "kind": "reasoning-service", "allowedRoles": ["semantic-discovery", "orchestrator"], "sideEffects": "Freezes private M2 artifacts and starts isolated local workers. Hosted inference is blocked by the local spending policy." },
     { "id": "intake.interview", "implementation": "src/agents/intake-agent.js", "kind": "agent-service", "allowedRoles": ["intake", "orchestrator"], "sideEffects": "adaptively asks one question at a time and persists the complete question-and-answer transcript" },
     { "id": "intake.evidence", "implementation": "src/interview.js", "kind": "reasoning-service", "allowedRoles": ["intake"], "sideEffects": "parses requirement authentication/role evidence and validates operator-confirmed OpenAPI metadata and login candidates" },
     { "id": "intake.credentials", "implementation": "src/credentials.js", "kind": "credential-service", "allowedRoles": ["intake", "executor"], "sideEffects": "stores optional direct test credentials in a git-ignored owner-readable local JSON file and resolves credential references without copying values into evidence" },

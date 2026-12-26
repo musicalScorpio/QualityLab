@@ -26,7 +26,7 @@ export async function openFrozenRun(projectDir, runId) {
 
 // Reject symlinks on every component, including intermediate directories. A registry
 // symlink must never be opened through a filename that appears to be a discovery artifact.
-async function regularFile(root, relative) {
+export async function regularFile(root, relative) {
   const parts = relative.split("/");
   if (parts.some((p) => !p || p === "." || p === ".." || p.includes("\\"))) throw new Error("Unsafe artifact path");
   let current = root;

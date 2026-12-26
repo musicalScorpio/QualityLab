@@ -1,0 +1,63 @@
+@prefix d: <urn:qualitylab:domain:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+d:ClaimShape a sh:NodeShape ;
+    sh:targetClass d:Claim ;
+    sh:property [ sh:path d:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path d:predicate ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path d:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path d:sourceDigest ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[a-f0-9]{64}$" ] ;
+    sh:property [ sh:path d:evidence ; sh:minCount 1 ; sh:pattern "^E[1-9][0-9]*$" ] ;
+    sh:property [ sh:path d:disposition ; sh:minCount 1 ; sh:in ("observed" "supported") ] .
+
+# The legacy shadow graph has only the flat claims above. Scope-bearing
+# claims additionally require typed references and a single evidence origin.
+d:ScopedClaimShape a sh:NodeShape ;
+    sh:targetClass d:ScopedClaim ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path d:context ; sh:minCount 1 ; sh:maxCount 1 ; sh:class d:Context ] ;
+    sh:property [ sh:path d:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class d:Source ] ;
+    sh:property [ sh:path d:subjectRef ; sh:minCount 1 ; sh:maxCount 1 ; sh:class d:Entity ] ;
+    sh:property [ sh:path d:valueRef ; sh:maxCount 1 ; sh:class d:Entity ] ;
+    sh:property [ sh:path d:actorRef ; sh:maxCount 1 ; sh:class d:ActorRef ] ;
+    sh:property [ sh:path d:exceptionRef ; sh:maxCount 1 ; sh:class d:ActorRef ] ;
+    sh:property [ sh:path d:fromState ; sh:maxCount 1 ; sh:class d:StateRef ] ;
+    sh:property [ sh:path (d:source d:context) ; sh:equals d:context ] ;
+    sh:property [ sh:path (d:source d:evidence) ; sh:equals d:evidence ] ;
+    sh:property [ sh:path (d:source d:sourceDigest) ; sh:equals d:sourceDigest ] ;
+    sh:property [ sh:path (d:subjectRef rdfs:label) ; sh:equals d:subject ] ;
+    sh:property [ sh:path (d:subjectRef d:context) ; sh:equals d:context ] ;
+    sh:property [ sh:path (d:subjectRef d:domain) ; sh:equals d:domain ] .
+
+d:EntityShape a sh:NodeShape ;
+    sh:targetClass d:Entity ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path d:context ; sh:class d:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ] .
+
+d:PairShape a sh:NodeShape ;
+    sh:targetSubjectsOf d:valueRef ;
+    sh:property [ sh:path (d:valueRef rdfs:label) ; sh:equals d:value ] ;
+    sh:property [ sh:path (d:valueRef d:context) ; sh:equals d:context ] ;
+    sh:property [ sh:path (d:valueRef d:domain) ; sh:equals d:domain ] .
+
+d:WorkflowShape a sh:NodeShape ;
+    sh:targetClass d:Workflow ;
+    sh:property [ sh:path d:disposition ; sh:hasValue "observed" ] ;
+    sh:property [ sh:path d:subjectRef ; sh:class d:ScreenRef ] ;
+    sh:property [ sh:path d:valueRef ; sh:class d:ScreenRef ] .
+
+d:RelationshipShape a sh:NodeShape ;
+    sh:targetClass d:Relationship ;
+    sh:property [ sh:path d:subjectRef ; sh:class d:ConceptRef ] ;
+    sh:property [ sh:path d:valueRef ; sh:class d:ConceptRef ] .
+
+d:AttributeShape a sh:NodeShape ;
+    sh:targetClass d:Attribute ;
+    sh:property [ sh:path d:subjectRef ; sh:class d:OperationRef ] ;
+    sh:property [ sh:path d:valueRef ; sh:class d:FieldRef ] .
+
+d:RuleShape a sh:NodeShape ;
+    sh:targetClass d:Rule ;
+    sh:property [ sh:path d:disposition ; sh:hasValue "supported" ] .

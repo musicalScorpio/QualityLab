@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "id": "qualitylab-orchestrator",
   "name": "QualityLab Autonomous Quality Orchestrator",
   "sharedContract": "shared/agent-contract.md",
@@ -21,6 +21,7 @@
     "Every conclusion must be traceable to a run ID, test, decision, and evidence artifact."
   ],
   "roles": [
+    { "id": "semantic-discovery", "definition": "semantic-discovery.agent.md", "runtime": "src/semantic/discovery/index.js", "responsibility": "Run separate concept, rule, workflow and challenge workers over approved pre-planning evidence in opt-in shadow mode." },
     { "id": "intake", "definition": "intake.agent.md", "runtime": "src/agents/intake-agent.js", "responsibility": "Interview the run operator one question at a time, persist the complete transcript, understand supplied evidence, and recommend preliminary coverage before test execution." },
     { "id": "discovery", "definition": "discovery.agent.md", "responsibility": "Verify authentication and inventory the runtime state graph, controls, validation constraints, network operations, API contracts, source, roles, data, AI markers, and missing context." },
     { "id": "strategist", "definition": "strategist.agent.md", "responsibility": "Select applicable suites from observed evidence and record why every suite was selected or excluded." },

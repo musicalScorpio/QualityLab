@@ -36,6 +36,17 @@ M2/M3 will design a separate pre-evaluation discovery/planning stage for
 semantic test generation and freeze combined evidence before any answer key is
 opened. No LLM is used by M1.
 
+### Opt-in M2 discovery
+
+The [discovery broker](M2_DISCOVERY.md) projects registered model and manifest
+records under an external source policy. The scoped path starts a new local
+worker for each pass. A separate critic can object. The validator makes the
+support decision and the Python domain compiler checks scoped IDs, RDF
+endpoints, SHACL shapes, entailments and queries. A completion digest binds
+the evidence packet, outputs, and broker identity to a single attempt.
+The operator can use the original finished-run M1 command independently.
+M2.4 release evaluation and M2.5 pilots are pending.
+
 ## Data flow and tooling
 
 1. The CLI opens a finished run in read-only SQLite mode, identifies only the

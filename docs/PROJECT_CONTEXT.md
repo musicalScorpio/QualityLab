@@ -1,7 +1,7 @@
 # QualityLab project context and handoff
 
 **Handoff date:** 2026-12-26. **Status:** M0, M1 and M1.1 implemented and
-independently verified; M2 planned, not started. This document is the durable
+independently verified; M2 in local evaluation with [open qualification gates](M2_DISCOVERY.md). This document is the durable
 context for continuing the project from another machine or coding session.
 It is developer documentation, not an input to an app-testing agent.
 
@@ -96,7 +96,7 @@ must not directly mutate the trusted graph or define arbitrary executable rules.
 | M0 — baseline and research protocol | Read-only baseline capture, source pin, independent comparison protocol; see [benchmarks](../benchmarks/README.md). Historical app baselines still need local capture. |
 | M1 — deterministic semantic foundation | Opt-in projection of registered pre-execution evidence, local compiler, core ontology, SHACL, OWL RL, fixed SPARQL, immutable per-run snapshots. No LLM or new test execution. |
 | M1.1 — evaluation hardening | Independent synthetic golden author, adversarial/metamorphic tester and mutation author; automated regression, goldens, competency queries and mutation gate. |
-| M2 — automatic ontology discovery | Detailed [plan](M2_IMPLEMENTATION_PLAN.md); no implementation yet. |
+| M2 — automatic ontology discovery | [Scoped discovery](M2_DISCOVERY.md) under evaluation, pilot blocked. |
 | M3 — semantic verification | Derive test obligations and integrate with existing execution without replacing regular checks. Planned. |
 | M4 — measurable comparison | Matched-budget and independently scored experiments, using frozen outputs and blind defect evaluation. Planned. |
 | M5 — semantic memory and evolution | Incremental version-aware graphs, retrieval/MCP only if justified. Planned. |

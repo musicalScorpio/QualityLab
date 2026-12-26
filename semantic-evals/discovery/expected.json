@@ -1,0 +1,80 @@
+[
+  [
+    "Parcel|belongsTo|Conveyor"
+  ],
+  [
+    "active exhibits|maxCount|8|curator||Trustees|count"
+  ],
+  [
+    "credits|minCount|2|sponsor|||count"
+  ],
+  [
+    "samples|exactCount|12|producer|||count"
+  ],
+  [
+    "bookings|maxCount|18|pilot|unless suspended||count"
+  ],
+  [
+    "visitor|forbidden|export notes"
+  ],
+  [
+    "custodian|allowed|open cabinets"
+  ],
+  [
+    "Member|obligatory|return badges"
+  ],
+  [
+    "Assignment|transition|Ready||Draft"
+  ],
+  [
+    "Ledger|forbidTransition|Editable||Sealed"
+  ],
+  [
+    "Parcel|requires|label||mode = express"
+  ],
+  [
+    "total|gt|discount|Invoice|||USD"
+  ],
+  [
+    "weight|lt|capacity|Shipment|||kg"
+  ],
+  [],
+  [],
+  [],
+  [],
+  [
+    "crates|maxCount|9|caravan||Drivers|count"
+  ],
+  [
+    "token|requires|expiration"
+  ],
+  [
+    "bookings|maxCount|12|pilot|unless suspended||count"
+  ],
+  [
+    "current|eq|cap|Budget|||EUR"
+  ],
+  [],
+  [],
+  [],
+  [
+    "Account|requires|email",
+    "Account|requires|phone"
+  ],
+  [
+    "Account|requires|email",
+    "Account|requires|phone"
+  ],
+  [
+    "Vessel|belongsTo|Fleet"
+  ],
+  [
+    "ports|maxCount|3|terminal|||count"
+  ],
+  [
+    "ports|maxCount|4|terminal|||count"
+  ],
+  [
+    "ports|maxCount|4|terminal||Contractors|count"
+  ]
+]
