@@ -1,5 +1,6 @@
 # QualityLab — instructions for coding agents
 
+Read [ROADMAP.md](ROADMAP.md) first for each milestone, subphase and status.
 Read [README.md](README.md), [project context](docs/PROJECT_CONTEXT.md),
 [semantic architecture](docs/SEMANTIC_ARCHITECTURE.md), and the
 [M2 plan](docs/M2_IMPLEMENTATION_PLAN.md) before working on the semantic layer.
