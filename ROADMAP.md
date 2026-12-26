@@ -349,6 +349,7 @@ verdicts; no real target defect data.
 | M1.1.3 | Independent adversarial and metamorphic tests for compiler and Node projector. Correct demonstrated implementation problems, never edit expected answers to pass. | Done |
 | M1.1.4 | Curated Python and JavaScript mutation catalogs and automated isolated execution; clean baseline, every mutant killed, no timeout/invalid mutant counted as a kill. | Done |
 | M1.1.5 | Full independent semantic gate, default regression without Python, agent-definition validation, documented initial failures/fixes/limitations. | Done |
+| M1.1.6 | Unified local kickoff, automatic setup, fail-closed sequential verification, immutable per-run engineering results, and GitHub verification workflow using the same command. | Done; 7/7 local stages passed |
 
 | Observed gate | Result |
 | --- | --- |
@@ -496,16 +497,39 @@ if there is no demonstrated need. No M5 implementation has begun.
   Report actual results, negative findings, limitations and unimplemented work.
   Fix implementation weaknesses without changing the oracle to fit the output.
 
-Existing reproducible developer gates (from a source checkout, after installing
-Node dependencies, Playwright Chromium and optional semantic Python environment):
+**Required pre-M2 kickoff:** from a source checkout with Node.js 22.13+ and
+Python 3.10+ installed, execute all gates using one command:
 
 ```bash
-npm run validate:agents
-npm test
-npm run test:semantic:eval
+npm run verify
 ```
 
-See [project instructions](AGENTS.md) and [M1.1 verification](docs/M1_1_VERIFICATION.md).
+| Gate | Automated responsibility |
+| --- | --- |
+| Setup | Install lockfile-pinned Node dependencies, provision semantic Python environment and dependency pins, install/launch Chromium |
+| 1 | Agent definitions, tool contracts and suite registry |
+| 2 | Full default regression with semantic Python deliberately unavailable; no skipped/cancelled/todo Node tests |
+| 3 | Semantic compiler units and Node/Python integration |
+| 4 | Independent exact golden graphs and competency queries |
+| 5 | Independent adversarial/metamorphic compiler and projector tests |
+| 6 | All curated compiler and projector mutations |
+| 7 | M2 discovery evaluation — add to the mandatory kickoff when M2 is implemented; no fake passing gate today |
+
+A failed setup or gate blocks downstream stages. Every kickoff writes a new
+`verification-reports/<run-id>/summary.json`, detailed logs and golden/mutation
+reports. The GitHub workflow runs the same entry point for main pushes and pull
+requests; no external target, paid model or protected holdout is needed.
+The first complete kickoff passed all seven currently implemented stages in
+254.183 seconds, including 149/149 default regression tests, 993/993 golden
+checks and 35/35 curated mutants. See the verification record for the existing
+compatible Chromium used in the restricted development environment; the
+standard browser download and GitHub-hosted execution have not been verified
+by that local run. The separate first GitHub Actions run for `102be4b`
+subsequently completed successfully: [workflow run 52009565941](https://github.com/musicalScorpio/QualityLab/actions/runs/52009565941).
+See [verification gates](docs/VERIFICATION_GATES.md) for exact commands,
+conditions, failure recovery and validation evidence. Previous individual
+commands remain available for diagnosing a failure, but do not replace the
+complete mandatory gate.
 
 ## 11. Where evidence and planning live
 
@@ -525,6 +549,10 @@ publish those directories. See [project context](docs/PROJECT_CONTEXT.md) for
 handoff and safe historic baseline capture commands.
 
 ## 12. Decision record and next action
+
+**Local Codex continuation:** read the [M2–M4 handoff](docs/LOCAL_CODEX_HANDOFF.md)
+for the verified published baseline, reading order, local evidence boundaries
+and precise development sequence.
 
 The current code baseline is the published M0/M1 and M1.1 implementation plus
 planning documentation. No full defect-lift result has been measured. **Start M2.0 by finalizing the structured discovery and independent

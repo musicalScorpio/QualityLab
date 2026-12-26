@@ -1,5 +1,6 @@
 # QualityLab — instructions for coding agents
 
+For a new local Codex session, start with the [M2–M4 local handoff](docs/LOCAL_CODEX_HANDOFF.md).
 Read [ROADMAP.md](ROADMAP.md) first for each milestone, subphase and status.
 Read [README.md](README.md), [project context](docs/PROJECT_CONTEXT.md),
 [semantic architecture](docs/SEMANTIC_ARCHITECTURE.md), and the
@@ -48,19 +49,20 @@ file is for agents developing the QualityLab framework, not a runtime prompt.
   regressions, and use normal non-force Git operations. Do not publish without
   explicit operator authorization.
 
-## Existing verification commands
+## Required engineering verification
+
+From the source checkout, start the whole automated gate with:
 
 ```bash
-npm ci
-npx playwright install chromium
-npm run validate:agents
-npm test
-python3 -m venv .venv-semantic
-.venv-semantic/bin/python -m pip install -r semantic-engine/requirements.txt
-npm run test:semantic:eval
+npm run verify
 ```
 
-The semantic gate requires the optional Python environment; it is a separate
-source-checkout developer gate. Record exact commands, environment, failures,
-fixes and final results. Do not report M2 or application defect lift merely
-because the M1.1 golden suite passes. See [M1.1 verification](docs/M1_1_VERIFICATION.md).
+It provisions dependencies, runs all pre-M2 regression and semantic gates,
+fails closed and saves a timestamped report. Node.js 22.13+ and Python 3.10+
+are the only language-runtime prerequisites. No individual tests or acceptance
+steps need manual execution. Keep the full gate green before moving to M2;
+record actual failures, corrections, final results and limitations. Do not
+substitute passing only one suite for the full gate. GitHub runs the same entry
+point on main pushes and pull requests. See [verification gates](docs/VERIFICATION_GATES.md)
+and [M1.1 verification](docs/M1_1_VERIFICATION.md). Do not report M2 or
+application defect lift merely because the M1.1 golden suite passes.

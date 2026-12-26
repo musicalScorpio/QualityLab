@@ -33,7 +33,8 @@
     "test:semantic:golden": "node tools/semantic-evals.mjs golden",
     "test:semantic:independent": "node tools/semantic-evals.mjs independent",
     "test:semantic:mutation": "node tools/semantic-evals.mjs mutation",
-    "test:semantic:eval": "node tools/semantic-evals.mjs gate"
+    "test:semantic:eval": "node tools/semantic-evals.mjs gate",
+    "verify": "node tools/verify.mjs"
   },
   "dependencies": {
     "@axe-core/playwright": "^4.14.1",

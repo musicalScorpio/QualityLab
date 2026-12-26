@@ -20,3 +20,6 @@ __pycache__/
 
 # Generated semantic evaluation reports (synthetic only).
 semantic-evals/reports/
+
+# Per-kickoff verification logs and machine-readable gate results.
+verification-reports/
