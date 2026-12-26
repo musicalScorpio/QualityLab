@@ -133,3 +133,7 @@ and LLM-generated domain discovery remains an M2 objective.
 
 See [benchmark methodology](../benchmarks/README.md). Neither Neo4j nor a
 cloud knowledge service is required.
+
+For the detailed next-milestone proposal, see [M2 automatic domain ontology
+discovery](M2_IMPLEMENTATION_PLAN.md). See [project context](PROJECT_CONTEXT.md)
+for the local application evidence layout, research decisions and handoff.
