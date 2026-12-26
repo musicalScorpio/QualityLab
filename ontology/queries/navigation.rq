@@ -1,0 +1,6 @@
+PREFIX ql: <https://qualitylab.dev/ontology/core#>
+SELECT ?fromPath ?toPath ?role WHERE {
+  ?from ql:navigatesTo ?to ; ql:path ?fromPath ; ql:role ?role .
+  ?to ql:path ?toPath ; ql:role ?role .
+}
+ORDER BY ?role ?fromPath ?toPath

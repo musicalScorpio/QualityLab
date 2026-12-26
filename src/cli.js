@@ -35,6 +35,8 @@ Commands:
   attack      Run only fuzzing and adversarial suites
   serve       Start the versioned REST API and SSE event service
   runs        List persisted runs
+  baseline    Record a finished run as a historical benchmark (--run <id>)
+  ontology    Build a read-only semantic snapshot from a finished run (--run <id>)
   show        Show one persisted run (--run <id>)
   replay      Re-run a prior test suite, or replay saved generated cases with --generated
   list        List suites
@@ -51,6 +53,7 @@ Options:
   --target <url>    Alias for --web-url when testing a website
   --api-url <url>   Override the API target URL
   --requirements <file>  Import a user-story, AC, PRD, or specification file (repeatable)
+  --ontology         With run/discover --runtime, build an optional M1 snapshot after execution
   --agentic          Require the selected generation provider and a meaningful generated-test floor
   --test-count <n>   Optional minimum of distinct generated cases (1-100)
   --non-interactive  Do not prompt for clarification answers; write them to run artifacts
@@ -85,6 +88,7 @@ function parseArgs(argv) {
     else if (token === "--api-url") args.apiURL = argv[++index];
     else if (token === "--requirements") (args.requirements ||= []).push(argv[++index]);
     else if (token === "--agentic") args.agentic = true;
+    else if (token === "--ontology") args.ontology = true;
     else if (token === "--test-count") args.testCount = Number(argv[++index]);
     else if (token === "--non-interactive") args.nonInteractive = true;
     else if (token === "--runtime") args.runtime = true;
@@ -327,6 +331,19 @@ async function commandRun(args, log, { discoveryOnly = false } = {}) {
       ? null
       : (questions) => answerQuestions(questions.filter(({ required }) => required), log),
   });
+  // Opt-in M1 projection is separate from the regular run and its result. A
+  // missing Python runtime or invalid graph cannot change baseline test outcomes.
+  if (args.ontology) {
+    try {
+      const { buildSemanticSnapshot } = await import("./semantic/bridge.js");
+      const semantic = await buildSemanticSnapshot(projectDir, result.runId);
+      if (args.json) result.semanticSnapshot = semantic;
+      else log(`Semantic snapshot: ${semantic.directory} (${semantic.recordCount} records)`);
+    } catch (error) {
+      if (args.json) result.semanticSnapshot = { status: "failed", diagnostic: error.message };
+      else console.error(`Semantic snapshot unavailable: ${error.message}. Regular run evidence is unchanged.`);
+    }
+  }
   if (args.json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
@@ -714,6 +731,7 @@ export async function main(argv) {
   }
 
   try {
+    if (args.ontology && command !== "run" && !(command === "discover" && args.runtime)) throw new Error("--ontology requires run or discover --runtime");
     switch (command) {
       case "init":
         return await commandInit(args, log);
@@ -729,6 +747,20 @@ export async function main(argv) {
         return commandRuns(args, log);
       case "show":
         return commandShow(args, log);
+      case "ontology": {
+        const { buildSemanticSnapshot } = await import("./semantic/bridge.js");
+        const snapshot = await buildSemanticSnapshot(args.project, args.runId);
+        if (args.json) console.log(JSON.stringify(snapshot, null, 2));
+        else log(`Semantic snapshot: ${snapshot.directory} (${snapshot.recordCount} records, ${snapshot.relationshipCount} relationships)`);
+        return 0;
+      }
+      case "baseline": {
+        const { snapshotBaseline } = await import("./semantic/baseline.js");
+        const snapshot = await snapshotBaseline(args.project, args.runId);
+        if (args.json) console.log(JSON.stringify(snapshot, null, 2));
+        else log(`Baseline: ${snapshot.file} (evidence complete: ${snapshot.evidenceComplete})`);
+        return 0;
+      }
       case "replay":
         return await commandReplay(args, log);
       case "list":

@@ -12,6 +12,11 @@
     "docs/",
     "examples/",
     "src/",
+    "ontology/",
+    "semantic-engine/*.py",
+    "semantic-engine/requirements.txt",
+    "semantic-engine/README.md",
+    "benchmarks/",
     "tools/",
     "README.md"
   ],
@@ -21,6 +26,7 @@
   "scripts": {
     "test": "node --test",
     "test:coverage": "node --test --experimental-test-coverage",
+    "test:semantic": "node tools/semantic-checks.mjs",
     "validate:agents": "node ./tools/validate-agent-definitions.mjs",
     "qualitylab": "node ./bin/qualitylab.js",
     "serve": "node ./bin/qualitylab.js serve"

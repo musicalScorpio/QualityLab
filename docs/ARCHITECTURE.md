@@ -1,5 +1,7 @@
 # QualityLab Architecture
 
+The existing architecture below remains authoritative for regular execution. The optional M0/M1 semantic layer is documented in [Semantic Quality Intelligence](SEMANTIC_ARCHITECTURE.md); it runs separately and does not change the original pipeline.
+
 QualityLab owns discovery, application reasoning, test planning, generation, execution, triage, evidence, history, and API access. Software Factory or CI invokes QualityLab and consumes its final status and evidence.
 
 ```mermaid

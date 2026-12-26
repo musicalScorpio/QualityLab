@@ -1,0 +1,398 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "projectId",
+    "runId",
+    "records",
+    "links",
+    "omissions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,160}$"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 25000,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "links": {
+      "type": "array",
+      "maxItems": 25000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "from",
+          "to",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "navigatesTo",
+              "observedFor",
+              "describesOperation"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      }
+    },
+    "omissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unapprovedRequirement",
+        "invalidRecord",
+        "unresolvedNavigation"
+      ],
+      "properties": {
+        "unapprovedRequirement": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "invalidRecord": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolvedNavigation": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QualityLab M1 evidence projection contract",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact",
+        "sha256",
+        "pointer"
+      ],
+      "properties": {
+        "artifact": {
+          "enum": [
+            "application-model.json",
+            "application-manifest.json"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "pointer": {
+          "type": "string",
+          "pattern": "^/",
+          "maxLength": 1024
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "status",
+        "source",
+        "attributes"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "UserStory",
+            "AcceptanceCriterion",
+            "ApiOperation",
+            "ApiProperty",
+            "Screen",
+            "IdentityAlias"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "status": {
+          "enum": [
+            "specified",
+            "discovered",
+            "observed"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "attributes": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "UserStory"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "specified"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "externalId",
+                  "requirementFile"
+                ],
+                "properties": {
+                  "externalId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,160}$"
+                  },
+                  "requirementFile": {
+                    "type": "string",
+                    "pattern": "^docs/qualitylab-requirements/[A-Za-z0-9_. -]+\\.([mM][dD]|[tT][xX][tT]|[fF][eE][aA][tT][uU][rR][eE])$",
+                    "maxLength": 300
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "AcceptanceCriterion"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "specified"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "externalId",
+                  "requirementFile"
+                ],
+                "properties": {
+                  "externalId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,160}$"
+                  },
+                  "requirementFile": {
+                    "type": "string",
+                    "pattern": "^docs/qualitylab-requirements/[A-Za-z0-9_. -]+\\.([mM][dD]|[tT][xX][tT]|[fF][eE][aA][tT][uU][rR][eE])$",
+                    "maxLength": 300
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ApiOperation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "discovered"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "method"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/(?!/)[A-Za-z0-9/_.~{}:-]*$",
+                    "maxLength": 500
+                  },
+                  "method": {
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "PATCH",
+                      "DELETE",
+                      "HEAD",
+                      "OPTIONS",
+                      "TRACE"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ApiProperty"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "discovered"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "direction",
+                  "dataType"
+                ],
+                "properties": {
+                  "direction": {
+                    "enum": [
+                      "request",
+                      "response"
+                    ]
+                  },
+                  "dataType": {
+                    "enum": [
+                      "string",
+                      "integer",
+                      "number",
+                      "boolean",
+                      "object",
+                      "array",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "Screen"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "discovered",
+                  "observed"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "role"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/(?!/)[A-Za-z0-9/_.~{}:-]*$",
+                    "maxLength": 500
+                  },
+                  "role": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.-]{1,160}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "IdentityAlias"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "observed"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
