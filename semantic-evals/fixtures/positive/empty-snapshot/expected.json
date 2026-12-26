@@ -1,0 +1,87 @@
+{
+  "required_triples": [],
+  "forbidden_triples": [],
+  "competency_questions": [
+    {
+      "id": "q-explicit-record-status",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?kind ?status WHERE {?record a ?kind ; ql:status ?status .}",
+      "rows": []
+    },
+    {
+      "id": "q-inferred-interface-membership",
+      "scope": "inferred",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?label WHERE {?record a ql:Interface ; rdfs:label ?label .}",
+      "rows": []
+    },
+    {
+      "id": "q-inferred-requirement-membership",
+      "scope": "inferred",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?externalId WHERE {?record a ql:Requirement ; ql:externalId ?externalId .}",
+      "rows": []
+    },
+    {
+      "id": "q-inferred-record-count",
+      "scope": "inferred",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT (COUNT(DISTINCT ?record) AS ?count) WHERE {?record a ql:DiscoveryRecord ; ql:source ?source .}",
+      "rows": [
+        {
+          "count": "\"0\"^^<http://www.w3.org/2001/XMLSchema#integer>"
+        }
+      ]
+    },
+    {
+      "id": "q-provenance-per-record",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?artifact ?hash ?pointer WHERE {?record ql:status ?status ; ql:source ?source . ?source ql:artifact ?artifact ; ql:sha256 ?hash ; ql:pointer ?pointer .}",
+      "rows": []
+    },
+    {
+      "id": "q-operation-payload-separation",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?property ?direction ?datatype ?path ?method WHERE {?property ql:describesOperation ?operation ; ql:direction ?direction ; ql:dataType ?datatype . ?operation ql:path ?path ; ql:method ?method .}",
+      "rows": []
+    },
+    {
+      "id": "q-role-alias-associations",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?screen ?role ?identity ?label WHERE {?screen ql:observedFor ?identity ; ql:role ?role . ?identity rdfs:label ?label .}",
+      "rows": []
+    },
+    {
+      "id": "q-no-cross-role-navigation",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?from ?to WHERE {?from ql:navigatesTo ?to ; ql:role ?a . ?to ql:role ?b . FILTER (?a != ?b)}",
+      "rows": []
+    },
+    {
+      "id": "q-no-invented-assertions",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?kind WHERE { VALUES ?kind {ql:BusinessConcept ql:BusinessRule ql:Assertion ql:Finding ql:Observation} ?record a ?kind }",
+      "rows": []
+    },
+    {
+      "id": "q-link-provenance-reification",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?link ?from ?to ?predicate ?pointer WHERE {?link a ql:RelationshipEvidence ; ql:from ?from ; ql:to ?to ; ql:predicate ?predicate ; ql:source ?source . ?source ql:pointer ?pointer .}",
+      "rows": []
+    },
+    {
+      "id": "q-asserted-versus-inferred-class-membership",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record WHERE {?record a ql:DiscoveryRecord .}",
+      "rows": []
+    },
+    {
+      "id": "q-distinct-observed-vs-discovered-screens",
+      "scope": "asserted",
+      "query": "PREFIX ql: <https://qualitylab.dev/ontology/core#>\nPREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?record ?path ?role ?status WHERE {?record a ql:Screen ; ql:path ?path ; ql:role ?role ; ql:status ?status}",
+      "rows": []
+    }
+  ],
+  "production_queries": {
+    "inventory": [],
+    "navigation": [],
+    "requirements-without-semantic-assertions": []
+  }
+}

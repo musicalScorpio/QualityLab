@@ -17,3 +17,6 @@ test-results/
 .venv-semantic/
 __pycache__/
 *.pyc
+
+# Generated semantic evaluation reports (synthetic only).
+semantic-evals/reports/

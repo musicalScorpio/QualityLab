@@ -6,6 +6,7 @@ data over stdin; all ontology and query files are trusted versioned resources.
 """
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -30,6 +31,49 @@ def digest(value):
 
 def text(value):
     return Literal(value, datatype=XSD.string)
+
+
+
+# Defense in depth: a permitted filename alone is not proof that a fact came
+# from the approved part of that artifact. Match the projection's source paths
+# so direct compiler callers cannot relabel arbitrary manifest content.
+PROPERTY_POINTER = r"/api/operations/[0-9]+/(requestSchema|responseSchema)/properties/[A-Za-z0-9_.-]{1,160}"
+RECORD_POINTERS = {
+    "UserStory": r"/requirements/userStories/[0-9]+",
+    "AcceptanceCriterion": r"/requirements/acceptanceCriteria/[0-9]+",
+    "ApiOperation": r"/api/operations/[0-9]+",
+    "ApiProperty": PROPERTY_POINTER,
+    "IdentityAlias": r"/web/runtimeGraph/pages/[0-9]+",
+}
+LINK_POINTERS = {
+    "observedFor": r"/web/runtimeGraph/pages/[0-9]+",
+    "navigatesTo": r"/web/runtimeGraph/edges/[0-9]+",
+    "describesOperation": PROPERTY_POINTER,
+}
+
+
+def validate_record_pointer(record):
+    kind = record["kind"]
+    attributes = record["attributes"]
+    pointer = record["source"]["pointer"]
+    pattern = (r"/web/runtimeGraph/pages/[0-9]+" if record["status"] == "observed"
+               else r"/web/screens/[0-9]+") if kind == "Screen" else RECORD_POINTERS[kind]
+    match = re.fullmatch(pattern, pointer)
+    if not match:
+        raise ValueError("Record pointer is outside its permitted source category")
+    if kind == "ApiProperty" and match.group(1) != attributes["direction"] + "Schema":
+        raise ValueError("API property direction does not match its source pointer")
+    if kind in {"Screen", "ApiOperation"} and any(part in {".", ".."} for part in attributes["path"].split("/")):
+        raise ValueError("Dot segments are not permitted in interface routes")
+
+
+def validate_link_pointer(link, left):
+    pointer = link["source"]["pointer"]
+    if not re.fullmatch(LINK_POINTERS[link["kind"]], pointer):
+        raise ValueError("Relationship pointer is outside its permitted source category")
+    if link["kind"] in {"describesOperation", "observedFor"} and pointer != left["source"]["pointer"]:
+        raise ValueError("Relationship pointer does not match the originating record")
+
 
 
 def compile_graph(document):
@@ -69,6 +113,7 @@ def compile_graph(document):
                 raise ValueError("Requirement provenance does not match its source category")
         elif source["artifact"] != "application-manifest.json":
             raise ValueError("Interface provenance must come from the pre-execution manifest")
+        validate_record_pointer(record)
         subject = node(record["id"])
         graph.add((subject, RDF.type, QL[record["kind"]]))
         graph.add((subject, RDFS.label, text(record["label"])))
@@ -94,6 +139,7 @@ def compile_graph(document):
         if link["kind"] == "navigatesTo" and (left["status"] != "observed" or right["status"] != "observed"
                 or left["attributes"]["role"] != right["attributes"]["role"]):
             raise ValueError("Navigation must connect observed screens in the same identity")
+        validate_link_pointer(link, left)
         predicate = QL[link["kind"]]
         graph.add((node(link["from"]), predicate, node(link["to"])))
         ref = URIRef(scope[f"relationship:{link['id']}"])

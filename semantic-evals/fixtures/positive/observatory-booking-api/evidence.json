@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "projectId": "observatory-booking-api",
+  "runId": "01ARZ3NDEKTSV4RRFFQ69G5FAV",
+  "records": [
+    {
+      "id": "8899d473ec26342d1b3e2d18cf17774c9af70f1d6102d86911b88f4151e1afaf",
+      "kind": "UserStory",
+      "label": "Observers may reserve a telescope time slot.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "d24004ecf587f015bad4951ad2dbeb5084778480587317c9ab9ae5ad875bee1d",
+        "pointer": "/requirements/userStories/0"
+      },
+      "attributes": {
+        "externalId": "OBS-1",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "19aef890b378093cc1c02f2e2ffcc88039f40140780b09c7f59cc2810c46702f",
+      "kind": "AcceptanceCriterion",
+      "label": "The reservation report records the time slot.",
+      "status": "specified",
+      "source": {
+        "artifact": "application-model.json",
+        "sha256": "d24004ecf587f015bad4951ad2dbeb5084778480587317c9ab9ae5ad875bee1d",
+        "pointer": "/requirements/acceptanceCriteria/0"
+      },
+      "attributes": {
+        "externalId": "OBS-1-a",
+        "requirementFile": "docs/qualitylab-requirements/domain.md"
+      }
+    },
+    {
+      "id": "e3a70671064ccfbe40bc9f7c2c1cd7c5a5aa61aceae9cac3fc02c6dfb00c9b13",
+      "kind": "ApiOperation",
+      "label": "GET /reservations/{id}",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0"
+      },
+      "attributes": {
+        "path": "/reservations/{id}",
+        "method": "GET"
+      }
+    },
+    {
+      "id": "e943f244497cb561dd967fb4dfddd85b331f7c6ba7067233fc385d7acfbe9c63",
+      "kind": "ApiOperation",
+      "label": "DELETE /reservations/{id}",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/1"
+      },
+      "attributes": {
+        "path": "/reservations/{id}",
+        "method": "DELETE"
+      }
+    },
+    {
+      "id": "d5eed18559df995b24e6c9c8675e6eb3d11d85a17f8ef792cd0c0eb91f394f3e",
+      "kind": "ApiOperation",
+      "label": "POST /reservations",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/2"
+      },
+      "attributes": {
+        "path": "/reservations",
+        "method": "POST"
+      }
+    },
+    {
+      "id": "cdc753e8979ac3cbf3e7946d8d7c418cfd05bc38c24348ed084fb055cea4f859",
+      "kind": "ApiProperty",
+      "label": "observer",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/2/requestSchema/properties/observer"
+      },
+      "attributes": {
+        "direction": "request",
+        "dataType": "string"
+      }
+    },
+    {
+      "id": "857a09b8847ca0eee2a04bf63474793249875f84188131e1cc7be41c29a26ddb",
+      "kind": "ApiProperty",
+      "label": "durationMinutes",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/2/requestSchema/properties/durationMinutes"
+      },
+      "attributes": {
+        "direction": "request",
+        "dataType": "integer"
+      }
+    },
+    {
+      "id": "6e04ea5ff875ae58b765fccb341e80713624f63ffdb039c9bb66923eaeea5083",
+      "kind": "ApiProperty",
+      "label": "confidence",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/confidence"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "number"
+      }
+    },
+    {
+      "id": "55ff723af86f4be8490329a3a823fcb68ad60769f47208f1b5ec4d9b82957f82",
+      "kind": "ApiProperty",
+      "label": "confirmed",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/confirmed"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "boolean"
+      }
+    },
+    {
+      "id": "adf3d077f152bf9b87d67c840aaf5acc7dac96ffebd0bb849ddd686471e905e8",
+      "kind": "ApiProperty",
+      "label": "equipment",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/equipment"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "array"
+      }
+    },
+    {
+      "id": "d6106a935fc807678d6b24f08297ea783221d034b8ec78e6a007ef04d75496dc",
+      "kind": "ApiProperty",
+      "label": "window",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/window"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "object"
+      }
+    },
+    {
+      "id": "6c5a1bf434ac0908c7354fa763b87c6a0e0bc8dfd003c03ed8194db7b47b138c",
+      "kind": "ApiProperty",
+      "label": "cancellationNote",
+      "status": "discovered",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/1/responseSchema/properties/cancellationNote"
+      },
+      "attributes": {
+        "direction": "response",
+        "dataType": "null"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "a4b7fd58070370776365fe4cebfa4fb9bfcca68b9cd490029ee68a9724f41a46",
+      "kind": "describesOperation",
+      "from": "cdc753e8979ac3cbf3e7946d8d7c418cfd05bc38c24348ed084fb055cea4f859",
+      "to": "d5eed18559df995b24e6c9c8675e6eb3d11d85a17f8ef792cd0c0eb91f394f3e",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/2/requestSchema/properties/observer"
+      }
+    },
+    {
+      "id": "f3fc79d6e88cd493480c36bee742c94ec1127cdd7d659e28a27ea7ede17cc95b",
+      "kind": "describesOperation",
+      "from": "857a09b8847ca0eee2a04bf63474793249875f84188131e1cc7be41c29a26ddb",
+      "to": "d5eed18559df995b24e6c9c8675e6eb3d11d85a17f8ef792cd0c0eb91f394f3e",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/2/requestSchema/properties/durationMinutes"
+      }
+    },
+    {
+      "id": "10f756f49f457243823a8c8e03d37a141c74d83372eae0b4eeca2082f1d9cb9a",
+      "kind": "describesOperation",
+      "from": "6e04ea5ff875ae58b765fccb341e80713624f63ffdb039c9bb66923eaeea5083",
+      "to": "e3a70671064ccfbe40bc9f7c2c1cd7c5a5aa61aceae9cac3fc02c6dfb00c9b13",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/confidence"
+      }
+    },
+    {
+      "id": "a0155b24a864378923f560cfc73bd52e645ded31ccd332f7c1238284417c5b31",
+      "kind": "describesOperation",
+      "from": "55ff723af86f4be8490329a3a823fcb68ad60769f47208f1b5ec4d9b82957f82",
+      "to": "e3a70671064ccfbe40bc9f7c2c1cd7c5a5aa61aceae9cac3fc02c6dfb00c9b13",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/confirmed"
+      }
+    },
+    {
+      "id": "e99cc14afabc0f1a9fb001b2a182ddbc8c352233c33e98bab5c2787c703b58e5",
+      "kind": "describesOperation",
+      "from": "adf3d077f152bf9b87d67c840aaf5acc7dac96ffebd0bb849ddd686471e905e8",
+      "to": "e3a70671064ccfbe40bc9f7c2c1cd7c5a5aa61aceae9cac3fc02c6dfb00c9b13",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/equipment"
+      }
+    },
+    {
+      "id": "151211a837a4e3d07d56cc71f95ec06964d21895ede5b925af99dabba7e71007",
+      "kind": "describesOperation",
+      "from": "d6106a935fc807678d6b24f08297ea783221d034b8ec78e6a007ef04d75496dc",
+      "to": "e3a70671064ccfbe40bc9f7c2c1cd7c5a5aa61aceae9cac3fc02c6dfb00c9b13",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/0/responseSchema/properties/window"
+      }
+    },
+    {
+      "id": "725630750e2bb6912c0b18056d73b046e2fc21caa504981e7df3f204cee9d19b",
+      "kind": "describesOperation",
+      "from": "6c5a1bf434ac0908c7354fa763b87c6a0e0bc8dfd003c03ed8194db7b47b138c",
+      "to": "e943f244497cb561dd967fb4dfddd85b331f7c6ba7067233fc385d7acfbe9c63",
+      "source": {
+        "artifact": "application-manifest.json",
+        "sha256": "fefb5b2bf9b73e3e0ef88ed7906b961efe4d8725a4de436daeaec43ef6329864",
+        "pointer": "/api/operations/1/responseSchema/properties/cancellationNote"
+      }
+    }
+  ],
+  "omissions": {
+    "unapprovedRequirement": 0,
+    "invalidRecord": 0,
+    "unresolvedNavigation": 0
+  }
+}

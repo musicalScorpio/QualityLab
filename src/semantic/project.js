@@ -7,7 +7,7 @@ import { containsCredentialMaterial } from "../tools/secrets.js";
 const list = (value) => Array.isArray(value) ? value : [];
 const identifier = (value) => typeof value === "string" && /^[A-Za-z0-9_.-]{1,160}$/.test(value) ? value : null;
 const route = (value) => typeof value === "string" && value.length <= 500 && /^\/(?!\/)[A-Za-z0-9/_.~{}:-]*$/.test(value) && !value.split("/").some((p) => p === ".." || p === ".") ? value : null;
-const method = (value) => ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE"].includes(String(value).toUpperCase()) ? String(value).toUpperCase() : null;
+const method = (value) => typeof value === "string" && ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "TRACE"].includes(value.toUpperCase()) ? value.toUpperCase() : null;
 const alias = (value) => value == null ? "anonymous" : identifier(value);
 const approvedFile = (value) => typeof value === "string" && /^docs\/qualitylab-requirements\/[A-Za-z0-9_. -]+\.(md|txt|feature)$/i.test(value.replaceAll("\\", "/")) && value.length <= 300 && !value.includes("..");
 const requirementText = (value) => typeof value === "string" && value.trim().length > 0 && value.length <= 8000 && !containsCredentialMaterial(value) ? value.trim() : null;
@@ -47,7 +47,12 @@ export function projectDiscovery({ run, model, manifest, modelHash, manifestHash
     // values. No guessed foreign keys or business constraints are added in M1.
     for (const [field, direction] of [["requestSchema", "request"], ["responseSchema", "response"]]) {
       const schema = op[field];
-      for (const [index, [name, prop]] of Object.entries(schema?.properties || {}).entries()) {
+      const properties = schema?.properties;
+      if (properties == null) continue;
+      // JSON arrays and primitive values are not OpenAPI property maps.
+      // Do not invent semantic property names from numeric array indices.
+      if (typeof properties !== "object" || Array.isArray(properties)) { omissions.invalidRecord++; continue; }
+      for (const [index, [name, prop]] of Object.entries(properties).entries()) {
         if (index >= 200) { omissions.invalidRecord++; break; }
         if (!identifier(name) || !["string", "integer", "number", "boolean", "object", "array", "null"].includes(prop?.type)) { omissions.invalidRecord++; continue; }
         const property = add("ApiProperty", [m, p, direction, name], name, "discovered", "application-manifest.json", manifestHash,
