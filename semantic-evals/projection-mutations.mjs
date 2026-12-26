@@ -81,10 +81,15 @@ const passed = baseline.status === "passed" && unchanged && counts.killed === mu
 const report = { version: 1, scope: "curated evidence projection mutations", passed, originalSourceSha256: original, originalSourceUnchanged: unchanged,
   baseline, configuredMutants: mutations.length, executedMutants: results.length, counts,
   mutationScorePercent: 100 * counts.killed / mutations.length, mutants: results };
-const directory = path.join(root, "semantic-evals/reports");
+// The unified gate passes a run-specific output path; preserve the original
+// default path for the individual mutation command.
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== "--report" || !args[1])) throw new Error("Usage: projection-mutations.mjs [--report <path>]");
+const destination = args.length ? path.resolve(args[1]) : path.join(root, "semantic-evals/reports/projection-mutations.json");
+const directory = path.dirname(destination);
 mkdirSync(directory, { recursive: true });
 const staging = path.join(directory, ".projection-mutations-" + process.pid);
 writeFileSync(staging, JSON.stringify(report, null, 2) + "\n");
-renameSync(staging, path.join(directory, "projection-mutations.json"));
+renameSync(staging, destination);
 console.log(JSON.stringify(report, null, 2));
 process.exitCode = passed ? 0 : 1;

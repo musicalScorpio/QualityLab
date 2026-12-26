@@ -8,3 +8,11 @@ This directory contains executable maintenance and CI tools for engineers workin
 - `test/` contains automated verification and fixtures.
 
 Run all agent-definition checks with `npm run validate:agents`.
+
+- `verify.mjs` — single fail-closed developer kickoff: automatic environment
+  setup and all mandatory regression, semantic, independent evaluation and
+  mutation gates; creates a per-run report. Run `npm run verify`.
+- `verify-browser.mjs` — probe the existing Playwright Chromium installation,
+  provision the pinned browser if missing and verify launch.
+
+See [verification gates](../docs/VERIFICATION_GATES.md).

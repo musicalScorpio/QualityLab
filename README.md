@@ -10,6 +10,8 @@ QualityLab is an agentic testing platform that builds a model of how an applicat
   See the [architecture maturity progression](ROADMAP.md#architecture-maturity-progression)
   for the before/after diagrams, from the original agentic pipeline to the planned
   semantic verification and comparison layers.
+- **[Automated engineering verification gates](docs/VERIFICATION_GATES.md)** —
+  one kickoff, `npm run verify`, for every mandatory pre-M2 check.
 - [Project context and decisions](docs/PROJECT_CONTEXT.md) — research motivation,
   lessons, milestones, application project layout and local handoff.
 - [Agent engineering instructions](AGENTS.md) — development, regression,
@@ -200,6 +202,25 @@ remain in place.
 4. **Report and refine.** The agent can target uncovered requirements with follow-up cases. Each run records findings, screenshots and traces when enabled, and blocked checks. Run history is queryable through SQLite and the REST API. External defect lists are reserved for evaluation after execution.
 
 See the [architecture and run sequence](docs/ARCHITECTURE.md) for the agent roles, handoffs, and evidence model.
+
+## One-command engineering verification
+
+From a QualityLab **source checkout**, with Node.js 22.13+ and Python 3.10+
+installed, kick off every automated pre-M2 gate with one command:
+
+```bash
+npm run verify
+```
+
+The kickoff provisions pinned Node dependencies, creates/updates the local
+semantic Python environment, checks its pinned dependencies, installs Playwright
+Chromium if necessary, and executes every verification gate serially. No manual
+suite selection, application login, paid-model access, or hidden defect inventory
+is needed. A failure blocks subsequent stages and exits nonzero; there is no
+partial-pass option. Inspect the timestamped `verification-reports/<run-id>/`
+summary and stage logs for the exact result. Existing application runs and
+normal `npm test` behavior remain unchanged. See [verification gates](docs/VERIFICATION_GATES.md)
+for all stages, report locations and automated GitHub workflow.
 
 ## Requirements
 
